@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Audit Workbench</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#fff; --ink:#1d2430; --muted:#667085; --line:#e3e6eb;
+  --accent:#2f5bd3; --accent-soft:#e8eefc;
+  --ok:#1f8a4c; --ok-soft:#e3f4ea; --pos:#0f7c86; --pos-soft:#ddf3f4;
+  --ofi:#2f5bd3; --ofi-soft:#e6edfc; --minor:#b45d09; --minor-soft:#fcefdf;
+  --major:#c0262d; --major-soft:#fbe3e4; --obs:#8a6400; --obs-soft:#fbf1cf; --na:#7a5aa8; --na-soft:#efe8f7;
+  --none:#8a93a3; --none-soft:#eef0f3;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:grid;grid-template-columns:270px 1fr;grid-template-rows:auto 1fr;height:100vh}
+header{grid-column:1/3;display:flex;align-items:center;gap:16px;padding:10px 18px;background:#15203a;color:#fff;flex-wrap:wrap}
+header h1{font-size:15px;margin:0;font-weight:600;letter-spacing:.2px}
+header .sub{font-size:12px;opacity:.7}
+.clocks{display:flex;gap:14px;margin-left:auto;font-variant-numeric:tabular-nums}
+.clock{background:rgba(255,255,255,.08);padding:4px 10px;border-radius:6px;font-size:12px}
+.clock b{font-size:15px;display:block;font-weight:600}
+.filebar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.hbtn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:6px;padding:5px 10px;font-size:12px}
+.hbtn:hover{background:rgba(255,255,255,.22)}
+.status{font-size:12px;padding:4px 8px;border-radius:6px;background:#a7302f}
+.status.good{background:#1f7a46}
+.status.warn{background:#9a6700}
+nav{background:var(--panel);border-right:1px solid var(--line);overflow:auto;padding:10px 0}
+.navitem{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 16px;border-left:3px solid transparent}
+.navitem:hover{background:#f2f4f7}
+.navitem.active{background:var(--accent-soft);border-left-color:var(--accent)}
+.navitem .t{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.navitem .n{font-weight:600;font-size:13px}
+.navitem .p{height:4px;background:var(--line);border-radius:2px;margin-top:5px;overflow:hidden}
+.navitem .p i{display:block;height:100%;background:var(--ok)}
+.navitem.now .t::after{content:" · now per agenda";color:var(--accent);font-weight:600}
+.navsep{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);padding:12px 16px 4px}
+main{overflow:auto;padding:20px 26px 80px}
+.wrap{max-width:1050px;margin:0 auto}
+.shead{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.shead h2{margin:0 0 4px;font-size:20px}
+.shead .meta{color:var(--muted);font-size:13px}
+.timer{margin-left:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-width:260px}
+.timer .row{display:flex;align-items:center;gap:10px}
+.timer .big{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.timer .big.over{color:var(--major)}
+.timer .bar{height:6px;background:var(--line);border-radius:3px;margin:8px 0 4px;overflow:hidden}
+.timer .bar i{display:block;height:100%;background:var(--accent)}
+.timer .bar i.over{background:var(--major)}
+.timer small{color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:5px 11px}
+.btn:hover{border-color:#c4c9d2}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--none)}
+.card[data-r="Conforms"]{border-left-color:var(--ok)}
+.card[data-r="Positive"]{border-left-color:var(--pos)}
+.card[data-r="OFI"]{border-left-color:var(--ofi)}
+.card[data-r="Observation"]{border-left-color:var(--obs)}
+.card[data-r="Minor NC"]{border-left-color:var(--minor)}
+.card[data-r="Major NC"]{border-left-color:var(--major)}
+.card[data-r="Not applicable"]{border-left-color:var(--na)}
+.qtop{display:flex;gap:10px;align-items:baseline}
+.qid{font-weight:700;color:var(--muted);font-size:12px;min-width:34px}
+.clause{background:#eef1f6;border-radius:4px;padding:1px 7px;font-size:12px;font-weight:600;white-space:nowrap}
+.qtext{font-weight:500;flex:1}
+.ev{color:var(--muted);font-size:13px;margin:6px 0 10px 44px}
+.ev b{color:var(--ink);font-weight:600}
+.gap{background:var(--minor-soft);color:var(--minor);border-radius:4px;padding:0 6px;font-size:12px;font-weight:600;white-space:nowrap}
+.results{display:flex;gap:6px;flex-wrap:wrap;margin-left:44px}
+.rbtn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 11px;font-size:12.5px}
+.rbtn.on[data-v="Conforms"]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok);font-weight:600}
+.rbtn.on[data-v="Positive"]{background:var(--pos-soft);border-color:var(--pos);color:var(--pos);font-weight:600}
+.rbtn.on[data-v="OFI"]{background:var(--ofi-soft);border-color:var(--ofi);color:var(--ofi);font-weight:600}
+.rbtn.on[data-v="Observation"]{background:var(--obs-soft);border-color:var(--obs);color:var(--obs);font-weight:600}
+.rbtn.on[data-v="Minor NC"]{background:var(--minor-soft);border-color:var(--minor);color:var(--minor);font-weight:600}
+.rbtn.on[data-v="Major NC"]{background:var(--major-soft);border-color:var(--major);color:var(--major);font-weight:600}
+.rbtn.on[data-v="Not applicable"]{background:var(--na-soft);border-color:var(--na);color:var(--na);font-weight:600}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 0 44px}
+.fields label,.draft label{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+textarea,input[type=text],input[type=date]{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fcfcfd;resize:vertical}
+textarea:focus,input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.draft{margin:10px 0 0 44px;padding:10px 12px;border-radius:8px;background:var(--minor-soft)}
+.draft.major{background:var(--major-soft)}
+.draft.ofi{background:var(--ofi-soft)}
+.draft.obs{background:var(--obs-soft)}
+.draft.pos{background:var(--pos-soft)}
+.draft h4{margin:0 0 8px;font-size:13px}
+.draft .g{display:grid;gap:8px}
+.addq{display:flex;gap:8px;margin-top:6px}
+.addq input{flex:1}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.panel h3{margin:0 0 10px;font-size:15px}
+.ticks label{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid #f0f1f4}
+.ticks input{margin-top:3px}
+.ticks label.done span{color:var(--muted);text-decoration:line-through}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border-radius:8px;padding:10px 12px;background:var(--none-soft)}
+.stat b{display:block;font-size:22px}
+.stat.c{background:var(--ok-soft)} .stat.p{background:var(--pos-soft)} .stat.o{background:var(--ofi-soft)} .stat.ob{background:var(--obs-soft)}
+.stat.mi{background:var(--minor-soft)} .stat.ma{background:var(--major-soft)} .stat.na{background:var(--na-soft)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+.finding{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.finding .h{font-weight:600;margin-bottom:4px}
+.finding p{margin:3px 0}
+.finding .warn{color:var(--major);font-size:12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.note{font-size:12.5px;color:var(--muted)}
+.banner{background:#fff4d6;border:1px solid #f0d58a;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:13px}
+.hidden{display:none!important}
+.fbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.fbar input[type=search]{max-width:240px;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12.5px;background:#fff}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chip .n{opacity:.65;margin-left:4px}
+.fcount{margin-left:auto;font-size:12px;color:var(--muted)}
+.blockhead{margin:20px 0 8px;font-size:13px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.ref{font-weight:700;background:#eef1f6;border-radius:4px;padding:0 6px;font-size:12px;white-space:nowrap}
+.pendtag{background:#fff4d6;color:#8a5a00;border-radius:4px;padding:0 6px;font-size:12px;font-weight:600;white-space:nowrap}
+.pend{margin:10px 0 0 44px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.pend input[type=text]{max-width:280px}
+.pend input[type=date]{max-width:160px}
+.checks li{margin:5px 0}
+.checks a{cursor:pointer;color:var(--accent);text-decoration:underline}
+.kbd{font-family:ui-monospace,Consolas,monospace;background:#eef1f6;border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px}
+.empty{padding:16px;color:var(--muted);text-align:center}
+@media (max-width:820px){.app{grid-template-columns:1fr}nav{display:none}.fields{grid-template-columns:1fr}}
+.card.active{box-shadow:0 0 0 3px var(--accent-soft)}
+.card.drop{outline:2px dashed var(--accent);outline-offset:2px}
+.shotwrap{margin:10px 0 0 44px}
+.shotbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.shots{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.shot{width:210px;border:1px solid var(--line);border-radius:8px;padding:6px;background:#fff;position:relative}
+.shot img{width:100%;height:120px;object-fit:cover;object-position:top left;border-radius:4px;cursor:zoom-in;display:block;margin-bottom:6px;background:#f2f4f7}
+.shot input{font-size:12px;padding:4px 6px}
+.shotbtns{display:flex;gap:6px;margin-top:6px}
+.shotbtns .btn{padding:2px 8px;font-size:12px}
+.tag{position:absolute;top:10px;left:10px;background:#111;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px}
+.overlay{position:fixed;inset:0;background:rgba(10,15,25,.85);z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px}
+.overlay img{max-width:95vw;max-height:85vh;background:#fff}
+.overlay canvas{max-width:95vw;max-height:78vh;cursor:crosshair;background:#fff}
+.ovbar{display:flex;gap:8px;align-items:center;color:#fff;flex-wrap:wrap;justify-content:center}
+.ovbar .btn{color:var(--ink)}
+.fshots{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.fshots figure{margin:0;width:240px}.fshots img{width:100%;border:1px solid var(--line);border-radius:4px}.fshots figcaption{font-size:12px;color:var(--muted)}
+@media print{header,nav,.timer,.filters,.btn,.shotbar,.shotbtns,.overlay{display:none!important}.app{display:block;height:auto}main{overflow:visible}.shot input{border:0}}
+
+.qtitle{font-weight:600;display:block}
+.tailored{background:#efe8f7;color:var(--na);border-radius:4px;padding:0 6px;font-size:12px;font-weight:600;white-space:nowrap}
+.guid{color:var(--muted);font-size:12.5px;margin:-4px 0 10px 44px;font-style:italic}
+.edit{margin:10px 0 0 44px;padding:10px 12px;border:1px dashed #c4c9d2;border-radius:8px;background:#fafbfc;display:grid;gap:8px}
+.edit .row{display:flex;gap:8px;flex-wrap:wrap}
+.linkbtn{border:0;background:none;color:var(--accent);padding:0 4px;font-size:12px;text-decoration:underline}
+.packs{display:grid;gap:8px;margin-bottom:12px}
+.pack{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:10px 12px;cursor:pointer;background:#fff}
+.pack.on{border-color:var(--accent);background:var(--accent-soft)}
+.pack input{margin-top:4px}
+.pack .pn{font-weight:600}
+.pack .pd{font-size:12.5px;color:var(--muted)}
+.badge{font-size:11px;border-radius:4px;padding:0 6px;background:#eef1f6;color:var(--muted);font-weight:600;margin-left:6px}
+.form2{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.form2 label,.lbl{font-size:12px;color:var(--muted);display:block;margin-bottom:3px}
+select{width:100%;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:#fcfcfd}
+input[type=time],input[type=number]{border:1px solid var(--line);border-radius:6px;padding:5px 7px;background:#fcfcfd}
+.scopebox label{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+.scopebox .req{color:var(--muted);font-size:12px}
+.plan td{vertical-align:middle}
+.plan input[type=number]{width:70px}
+.plan input[type=text]{min-width:160px}
+.plan tr.day td{background:#f2f4f7;font-weight:600}
+.plan tr.brk td{color:var(--muted)}
+.plan .tt{white-space:nowrap;font-variant-numeric:tabular-nums}
+.plan .alt{color:var(--muted);font-size:12px;white-space:nowrap}
+.errs{background:var(--major-soft);border:1px solid #f0b9bc;border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
+.errs ul{margin:4px 0 0 18px;padding:0}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.hero{max-width:760px}
+.hero h2{margin:0 0 6px;font-size:22px}
+.step{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);margin:4px 0 8px}
+@media (max-width:820px){.form2{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div>
+      <h1 id="hTitle">Audit Workbench</h1>
+      <div class="sub" id="hSub">Offline audit tool. No network access. Your data stays in a file on this computer.</div>
+    </div>
+    <div class="filebar">
+      <button class="hbtn" id="btnNew" title="Create a new audit file on this computer and keep saving to it automatically">New audit file</button>
+      <button class="hbtn" id="btnOpen" title="Open an existing audit file and keep saving to it">Open audit file</button>
+      <button class="hbtn" id="btnExport" title="Download a snapshot copy of all data">Export backup</button>
+      <button class="hbtn" id="btnImport" title="Load a copy of a backup without saving it anywhere. To keep working in a file, use Open audit file instead.">Import backup</button>
+      <button class="hbtn" id="btnCsv" title="Download results as CSV for Excel">Export CSV</button>
+      <button class="hbtn" id="btnReport" title="Download a full audit report (HTML; opens in Word or any browser)">Export report</button>
+      <button class="hbtn" id="btnShots" title="Save every screenshot as a JPG into a folder you choose, named by question">Export screenshots</button>
+      <input type="file" id="fileImport" accept=".json,application/json" class="hidden">
+      <input type="file" id="filePack" accept=".json,application/json" class="hidden">
+      <span class="status" id="saveStatus">Not saved to a file</span>
+    </div>
+    <div class="clocks" id="clocks"></div>
+  </header>
+  <nav id="nav"></nav>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+
+<script>
+"use strict";
+/* ================= Constants ================= */
+const APP = "audit-workbench", VERSION = 1, PACK_FORMAT = "audit-pack/1";
+const BUILTIN_PACKS = [{"format":"audit-pack/1","id":"iso-9001-2015","name":"ISO 9001:2015","title":"Quality management systems - Requirements","version":"1.0.0","refLabel":"Clause","description":"Clause 4 to 10 audit checklist for a quality management system.","notice":"Questions are written for this tool and summarise the requirements in plain words. They are not the text of ISO 9001:2015; use your licensed copy of the standard for the exact wording.","scopeOptions":[{"id":"design","label":"Design and development (8.3)","description":"Turn off only if 8.3 is excluded with justification in the QMS scope.","default":true}],"sections":[{"id":"c4","name":"Clause 4 Context of the organization","minutes":25,"group":"Clauses 4-7"},{"id":"c5","name":"Clause 5 Leadership","minutes":20,"group":"Clauses 4-7"},{"id":"c6","name":"Clause 6 Planning","minutes":25,"group":"Clauses 4-7"},{"id":"c7","name":"Clause 7 Support","minutes":45,"group":"Clauses 4-7"},{"id":"c81","name":"Clause 8.1-8.2 Operational planning and customer requirements","minutes":45,"group":"Clause 8 Operation"},{"id":"c83","name":"Clause 8.3 Design and development","minutes":45,"group":"Clause 8 Operation","scope":"design"},{"id":"c84","name":"Clause 8.4 Externally provided processes, products and services","minutes":35,"group":"Clause 8 Operation"},{"id":"c85","name":"Clause 8.5 Production and service provision","minutes":60,"group":"Clause 8 Operation"},{"id":"c86","name":"Clause 8.6-8.7 Release and nonconforming outputs","minutes":35,"group":"Clause 8 Operation"},{"id":"c9","name":"Clause 9 Performance evaluation","minutes":35,"group":"Clauses 9-10"},{"id":"c10","name":"Clause 10 Improvement","minutes":20,"group":"Clauses 9-10"}],"questions":[{"id":"Q01","ref":"4.1","section":"c4","text":"What internal and external issues affect the organization's ability to achieve the intended results of its QMS? How are they monitored and reviewed?","evidence":"Context analysis or issues register; date of last review"},{"id":"Q02","ref":"4.2","section":"c4","text":"Who are the relevant interested parties, what are their relevant requirements, and how is this information monitored and reviewed?","evidence":"Interested parties register with requirements and review dates"},{"id":"Q03","ref":"4.3","section":"c4","text":"Is the QMS scope maintained as documented information, stating the products and services covered and justifying any requirement treated as not applicable?","evidence":"Scope statement; quality manual; justification for any exclusions"},{"id":"Q04","ref":"4.4","section":"c4","text":"Are the QMS processes determined with their inputs, outputs, sequence and interaction, criteria, resources, responsibilities, risks and opportunities?","evidence":"Process map or descriptions; process owners; KPIs"},{"id":"Q05","ref":"5.1","section":"c5","text":"How does top management show leadership and commitment: accountability for QMS effectiveness, integration into business processes, resources, and customer focus?","evidence":"Leadership meeting records; resource approvals; customer feedback reviewed by management"},{"id":"Q06","ref":"5.2","section":"c5","text":"Is the quality policy appropriate to the organization, a framework for objectives, and committed to meeting requirements and continual improvement? Is it communicated, understood and available to relevant interested parties?","evidence":"Approved quality policy; communication records; staff interviews"},{"id":"Q07","ref":"5.3","section":"c5","text":"Are QMS roles, responsibilities and authorities assigned, communicated and understood, including reporting on QMS performance to top management?","evidence":"Organization chart; roles and responsibilities; appointment letters"},{"id":"Q08","ref":"6.1","section":"c6","text":"Are risks and opportunities determined from the context and interested parties, with proportionate actions built into processes? Sample two: what was done and how was effectiveness evaluated?","evidence":"Risk and opportunity register; action records; effectiveness reviews"},{"id":"Q09","ref":"6.2","section":"c6","text":"Are quality objectives measurable, consistent with the policy, monitored and communicated? For two objectives: what will be done, resources, who, when, how results are evaluated, and current status?","evidence":"Quality objectives plan; monitoring results"},{"id":"Q10","ref":"6.3","section":"c6","text":"When the QMS changes, are the purpose, consequences, integrity of the QMS, resources and responsibilities considered before the change? Trace one change.","evidence":"Change records; change procedure"},{"id":"Q11","ref":"7.1.1, 7.1.2","section":"c7","text":"How are the resources and people needed for the QMS determined and provided, considering internal capability and what must come from external providers?","evidence":"Resource or capacity plans; hiring approvals; organization chart"},{"id":"Q12","ref":"7.1.3, 7.1.4","section":"c7","text":"Are the infrastructure and the environment for operating processes (including social and psychological factors) determined, provided and maintained?","evidence":"Infrastructure lists; maintenance records; workplace or wellbeing arrangements"},{"id":"Q13","ref":"7.1.5","section":"c7","text":"Where monitoring or measuring is used to verify conformity, are the resources suitable and maintained, with records of fitness for purpose? Where traceability is required, is equipment calibrated or verified?","evidence":"Calibration or verification records; equipment register; validation of test tools"},{"id":"Q14","ref":"7.1.6","section":"c7","text":"How is the knowledge needed to operate processes determined, maintained and made available, including how knowledge is retained when people leave?","evidence":"Knowledge base; procedures; lessons learned; handover records"},{"id":"Q15","ref":"7.2","section":"c7","text":"Is the competence needed for each role determined? Are people competent on the basis of education, training or experience, are gaps addressed and the effectiveness of actions evaluated, with records kept?","evidence":"Job descriptions; competence matrix; training records"},{"id":"Q16","ref":"7.2","section":"c7","text":"Sample three people in roles that affect conformity: does the evidence show they meet the role's competence requirements?","evidence":"Personnel or training files for the sampled people"},{"id":"Q17","ref":"7.3","section":"c7","text":"Are people aware of the quality policy, relevant quality objectives, their contribution to QMS effectiveness, and the implications of not conforming?","evidence":"Induction and awareness records; staff interviews"},{"id":"Q18","ref":"7.4","section":"c7","text":"Is internal and external communication relevant to the QMS determined (what, when, with whom, how, who communicates), and does practice match?","evidence":"Communication plan or matrix; examples of communications"},{"id":"Q19","ref":"7.5","section":"c7","text":"Is documented information created and updated with suitable identification, format and approval, and controlled for availability, protection, distribution, version, retention and disposal, including external documents? Sample three documents.","evidence":"Document master list; document control procedure; sampled documents and records"},{"id":"Q20","ref":"8.1","section":"c81","text":"Are the processes to provide products and services planned: requirements, criteria for processes and acceptance, resources, controls and records? Are outsourced processes controlled?","evidence":"Operational plans; service or production plans; acceptance criteria"},{"id":"Q21","ref":"8.2.1","section":"c81","text":"How does the organization communicate with customers about products and services, enquiries, contracts and changes, feedback and complaints, customer property, and contingency actions?","evidence":"Customer communication records; complaints log"},{"id":"Q22","ref":"8.2.2","section":"c81","text":"How are requirements for products and services defined, including statutory and regulatory ones? Can the organization meet the claims it makes about its products and services?","evidence":"Requirement definitions; marketing material, website or capability statements checked against capability"},{"id":"Q23","ref":"8.2.3","section":"c81","text":"Before committing to supply, are customer requirements reviewed, including unstated and statutory ones, and are differences from earlier orders resolved? Are review results and new requirements recorded? Sample two.","evidence":"Quotes, tenders or orders with review records"},{"id":"Q24","ref":"8.2.4","section":"c81","text":"When requirements change, are documents amended and relevant people made aware? Sample one change.","evidence":"Contract or order amendments; change notices"},{"id":"Q25","ref":"8.3.1, 8.3.2","section":"c83","text":"Is design and development planned: stages, reviews, verification, validation, responsibilities, interfaces, customer and user involvement, and required records?","evidence":"Design and development procedure; project or sprint plans"},{"id":"Q26","ref":"8.3.3","section":"c83","text":"For a sampled design: are inputs (functional, performance, statutory, standards, previous designs, consequences of failure) adequate, complete and unambiguous, with conflicts resolved?","evidence":"Requirements specification; user stories; design input records"},{"id":"Q27","ref":"8.3.4","section":"c83","text":"Are design reviews, verification and validation carried out and recorded, with actions on problems found?","evidence":"Review minutes; test results; validation or acceptance records"},{"id":"Q28","ref":"8.3.5","section":"c83","text":"Do design outputs meet the inputs, suit later processes, and state monitoring requirements and acceptance criteria?","evidence":"Design outputs; specifications; release documentation"},{"id":"Q29","ref":"8.3.6","section":"c83","text":"Are design changes identified, reviewed, authorised and controlled, with actions to prevent adverse impact recorded?","evidence":"Design change records with approvals and impact assessment"},{"id":"Q30","ref":"8.4.1","section":"c84","text":"How are external providers evaluated, selected, monitored and re-evaluated against defined criteria? Check the register for overdue re-evaluations.","evidence":"Approved supplier list; evaluation and re-evaluation records"},{"id":"Q31","ref":"8.4.2","section":"c84","text":"Are the type and extent of controls on external providers set according to their impact, and is what they supply verified before use or payment? Trace one purchase.","evidence":"Purchase order; receipt or acceptance record; invoice approval"},{"id":"Q32","ref":"8.4.3","section":"c84","text":"Do purchase documents and agreements give providers the requirements for products and services, approval, competence, interactions, and verification activities?","evidence":"Purchase orders; contracts; supplier agreements"},{"id":"Q33","ref":"8.5.1","section":"c85","text":"Are products and services provided under controlled conditions: documented information, monitoring and measurement, suitable infrastructure and people, validation of special processes, and prevention of human error? Sample one job or service.","evidence":"Work instructions; job or service records; checklists"},{"id":"Q34","ref":"8.5.1","section":"c85","text":"Where outputs cannot be verified afterwards, are the processes validated and periodically revalidated?","evidence":"Process validation records; qualified personnel"},{"id":"Q35","ref":"8.5.2","section":"c85","text":"Are outputs identified and their status known throughout provision, with traceability recorded where required?","evidence":"Labels, job numbers, ticket or batch IDs; traceability records"},{"id":"Q36","ref":"8.5.3","section":"c85","text":"How is property belonging to customers or external providers (including data and intellectual property) identified, protected, and reported if lost or damaged?","evidence":"Customer property register; incident or loss reports"},{"id":"Q37","ref":"8.5.4","section":"c85","text":"How are outputs preserved during production and service provision (handling, storage, packaging, protection, backups)?","evidence":"Storage and handling procedures; backup and restore records"},{"id":"Q38","ref":"8.5.5","section":"c85","text":"What post-delivery activities are required (warranty, support, maintenance) and how are they met?","evidence":"Warranty or support records; customer agreements"},{"id":"Q39","ref":"8.5.6","section":"c85","text":"Are changes to production or service provision reviewed and controlled, with records of the review, who authorised the change, and actions taken?","evidence":"Change records with approvals"},{"id":"Q40","ref":"8.6","section":"c86","text":"Is release of products and services done only after planned checks are completed, with evidence of conformity and traceability to who authorised release? Was anything released early, and if so, approved?","evidence":"Inspection or test records; release approvals"},{"id":"Q41","ref":"8.7.1","section":"c86","text":"How are nonconforming outputs, including those found after delivery, identified and controlled (correction, segregation, informing the customer, concession)?","evidence":"Nonconforming output records; customer notifications"},{"id":"Q42","ref":"8.7.2","section":"c86","text":"For a sampled nonconforming output: is there a record of the nonconformity, the actions taken, any concession, and who decided?","evidence":"Nonconformance register entries"},{"id":"Q43","ref":"9.1.1","section":"c9","text":"What is monitored and measured, by which methods, when, and when are results analysed and evaluated?","evidence":"Monitoring and measurement plan; KPI reports"},{"id":"Q44","ref":"9.1.2","section":"c9","text":"How are customers' perceptions of how well their needs are met monitored and reviewed? What was done with the results?","evidence":"Customer satisfaction surveys or ratings; feedback reviews"},{"id":"Q45","ref":"9.1.3","section":"c9","text":"Is data analysed to evaluate conformity, customer satisfaction, QMS performance, effectiveness of planning and risk actions, external provider performance, and improvement needs?","evidence":"Analysis reports; management review inputs"},{"id":"Q46","ref":"9.2","section":"c9","text":"Is there an audit programme based on the importance of processes, changes and previous results, with defined criteria and scope, objective and impartial auditors, results reported, and follow-up?","evidence":"Audit programme; audit reports; corrective action follow-up"},{"id":"Q47","ref":"9.3","section":"c9","text":"Is management review held at planned intervals, covering all required inputs and producing decisions on improvement, QMS changes and resources?","evidence":"Management review minutes and actions"},{"id":"Q48","ref":"10.1, 10.3","section":"c10","text":"How are opportunities for improvement determined and selected, and how is continual improvement of the QMS shown?","evidence":"Improvement register; examples of completed improvements"},{"id":"Q49","ref":"10.2","section":"c10","text":"For two nonconformities or complaints: reaction and correction, root cause, check for similar cases, corrective action, effectiveness review, and updates to risks or the QMS?","evidence":"Corrective action records; root cause analysis"}]},{"format":"audit-pack/1","id":"iso-27001-2022","name":"ISO/IEC 27001:2022","title":"Information security management systems - Requirements","version":"1.0.0","description":"ISMS clauses 4 to 10 and all 93 Annex A controls. Turn Annex A themes on or off to match the audit scope.","notice":"Questions are written for this tool and summarise each requirement in plain words. Control numbers and titles follow ISO/IEC 27001:2022 Annex A; the requirement text is not reproduced. Use your licensed copy of the standard for the exact wording.","refLabel":"Clause","scopeOptions":[{"id":"clauses","label":"ISMS clauses 4-10","default":true},{"id":"a5","label":"Annex A 5 Organizational controls (37)","default":true},{"id":"a6","label":"Annex A 6 People controls (8)","default":true},{"id":"a7","label":"Annex A 7 Physical controls (14)","default":true},{"id":"a8","label":"Annex A 8 Technological controls (34)","default":true}],"sections":[{"id":"c4","name":"Clause 4 Context of the organization","minutes":25,"group":"ISMS clauses 4-10","scope":"clauses","refLabel":"Clause"},{"id":"c5","name":"Clause 5 Leadership","minutes":20,"group":"ISMS clauses 4-10","scope":"clauses","refLabel":"Clause"},{"id":"c6","name":"Clause 6 Planning: risk assessment, treatment and SoA","minutes":50,"group":"ISMS clauses 4-10","scope":"clauses","refLabel":"Clause"},{"id":"c7","name":"Clause 7 Support","minutes":30,"group":"ISMS clauses 4-10","scope":"clauses","refLabel":"Clause"},{"id":"c8","name":"Clause 8 Operation","minutes":20,"group":"ISMS clauses 4-10","scope":"clauses","refLabel":"Clause"},{"id":"c9","name":"Clause 9 Performance evaluation","minutes":30,"group":"ISMS clauses 4-10","scope":"clauses","refLabel":"Clause"},{"id":"c10","name":"Clause 10 Improvement","minutes":15,"group":"ISMS clauses 4-10","scope":"clauses","refLabel":"Clause"},{"id":"a5a","name":"A.5.1-5.8 Governance, roles and threat intelligence","minutes":35,"group":"Annex A Organizational controls","scope":"a5","refLabel":"Control"},{"id":"a5b","name":"A.5.9-5.14 Assets and information handling","minutes":30,"group":"Annex A Organizational controls","scope":"a5","refLabel":"Control"},{"id":"a5c","name":"A.5.15-5.18 Access control and identity","minutes":25,"group":"Annex A Organizational controls","scope":"a5","refLabel":"Control"},{"id":"a5d","name":"A.5.19-5.23 Suppliers and cloud services","minutes":30,"group":"Annex A Organizational controls","scope":"a5","refLabel":"Control"},{"id":"a5e","name":"A.5.24-5.30 Incidents and continuity","minutes":35,"group":"Annex A Organizational controls","scope":"a5","refLabel":"Control"},{"id":"a5f","name":"A.5.31-5.37 Compliance and procedures","minutes":30,"group":"Annex A Organizational controls","scope":"a5","refLabel":"Control"},{"id":"a6","name":"A.6 People controls","minutes":35,"group":"Annex A People controls","scope":"a6","refLabel":"Control"},{"id":"a7","name":"A.7 Physical controls","minutes":40,"group":"Annex A Physical controls","scope":"a7","refLabel":"Control"},{"id":"a8a","name":"A.8.1-8.5 Endpoints and access","minutes":30,"group":"Annex A Technological controls","scope":"a8","refLabel":"Control"},{"id":"a8b","name":"A.8.6-8.14 Operations and data protection","minutes":40,"group":"Annex A Technological controls","scope":"a8","refLabel":"Control"},{"id":"a8c","name":"A.8.15-8.23 Logging, monitoring and networks","minutes":40,"group":"Annex A Technological controls","scope":"a8","refLabel":"Control"},{"id":"a8d","name":"A.8.24-8.34 Cryptography, development and change","minutes":45,"group":"Annex A Technological controls","scope":"a8","refLabel":"Control"}],"questions":[{"id":"C01","ref":"4.1","section":"c4","text":"What internal and external issues are relevant to the ISMS and its intended outcomes? How are they kept current?","evidence":"Context analysis or issues register; review date"},{"id":"C02","ref":"4.2","section":"c4","text":"Who are the interested parties relevant to the ISMS, what are their relevant requirements (legal, regulatory, contractual), and which of these are addressed through the ISMS?","evidence":"Interested parties register; legal and contractual requirements register"},{"id":"C03","ref":"4.3","section":"c4","text":"Is the ISMS scope documented, taking account of issues, requirements, and interfaces and dependencies with activities done by others (cloud providers, outsourced IT, group companies)?","evidence":"ISMS scope statement; boundary diagram; list of interfaces and dependencies"},{"id":"C04","ref":"4.4","section":"c4","text":"Are the ISMS processes and their interactions established, implemented, maintained and improved?","evidence":"ISMS manual or process map; process owners"},{"id":"C05","ref":"5.1","section":"c5","text":"How does top management show leadership: policy and objectives aligned with strategy, ISMS integrated into business processes, resources provided, importance communicated, outcomes achieved?","evidence":"Management meeting records; budget and resource approvals; communications from leadership"},{"id":"C06","ref":"5.2","section":"c5","text":"Is the information security policy appropriate, a framework for objectives, committed to meeting requirements and continual improvement, documented, communicated internally and available to interested parties as appropriate?","evidence":"Approved information security policy; communication and acknowledgement records"},{"id":"C07","ref":"5.3","section":"c5","text":"Are responsibilities and authorities assigned and communicated for making sure the ISMS conforms to the standard and for reporting ISMS performance to top management?","evidence":"Roles and responsibilities; RACI; appointment of ISMS owner or CISO"},{"id":"C08","ref":"6.1.1","section":"c6","text":"When planning the ISMS, were risks and opportunities from the context and interested parties determined, with actions planned, integrated into processes and evaluated for effectiveness?","evidence":"ISMS risk and opportunity plan; action records"},{"id":"C09","ref":"6.1.2","section":"c6","text":"Is there a defined information security risk assessment process with risk acceptance criteria and criteria for performing assessments, producing consistent, valid and comparable results? Are risk owners identified, and are likelihood and consequences analysed and risks prioritised?","evidence":"Risk assessment methodology; risk acceptance criteria; risk register"},{"id":"C10","ref":"6.1.2","section":"c6","text":"Sample two risks from the register: are the asset or scenario, owner, likelihood, consequence, level and evaluation recorded and consistent with the method?","evidence":"Risk register entries for the sampled risks"},{"id":"C11","ref":"6.1.3","section":"c6","text":"Were treatment options chosen and the necessary controls determined, then compared with Annex A so nothing necessary is missed? Is there a risk treatment plan approved by risk owners, with residual risks accepted?","evidence":"Risk treatment plan; risk owner approvals; residual risk acceptance records"},{"id":"C12","ref":"6.1.3","section":"c6","text":"Does the Statement of Applicability list the necessary controls, justify including them, state whether they are implemented, and justify any Annex A control left out? Is it consistent with the risk treatment plan?","evidence":"Statement of Applicability (version, approval date); cross-check with the treatment plan"},{"id":"C13","ref":"6.2","section":"c6","text":"Are information security objectives consistent with the policy, measurable where practicable, monitored, communicated and updated? For two objectives: what, resources, who, when, how results are evaluated?","evidence":"Information security objectives plan; monitoring results"},{"id":"C14","ref":"6.3","section":"c6","text":"When changes to the ISMS are needed, are they carried out in a planned way? Trace one change.","evidence":"ISMS change records"},{"id":"C15","ref":"7.1","section":"c7","text":"Are the resources needed for the ISMS determined and provided (people, budget, tools)?","evidence":"Resource plan; budget approvals; staffing of security roles"},{"id":"C16","ref":"7.2","section":"c7","text":"Is the competence needed for roles affecting information security determined and achieved, with actions to fill gaps and records kept? Sample two people.","evidence":"Competence matrix; training and certification records for the sampled people"},{"id":"C17","ref":"7.3","section":"c7","text":"Are people aware of the policy, their contribution to the ISMS, and the implications of not conforming?","evidence":"Awareness programme; completion records; staff interviews"},{"id":"C18","ref":"7.4","section":"c7","text":"Is it determined what to communicate about information security, when, with whom, how, and who communicates? Does practice match?","evidence":"Communication plan or matrix; examples"},{"id":"C19","ref":"7.5","section":"c7","text":"Is ISMS documented information identified, reviewed, approved, version controlled, protected, distributed and retained as planned, including documents of external origin? Sample three documents.","evidence":"Document register; document control procedure; sampled documents"},{"id":"C20","ref":"8.1","section":"c8","text":"Are the processes needed to meet ISMS requirements planned, implemented and controlled, with criteria, records, planned changes controlled and externally provided processes, products or services controlled?","evidence":"Operational procedures; supplier controls; change records"},{"id":"C21","ref":"8.2","section":"c8","text":"Are risk assessments performed at planned intervals and when significant changes are proposed or occur, with results retained?","evidence":"Dated risk assessment records; change-triggered assessments"},{"id":"C22","ref":"8.3","section":"c8","text":"Is the risk treatment plan being implemented, with results retained? Check progress on two treatment actions.","evidence":"Treatment plan status; evidence for the sampled actions"},{"id":"C23","ref":"9.1","section":"c9","text":"Is it determined what is monitored and measured, the methods, when, who does it, and when results are analysed and evaluated? Are results retained and used to evaluate performance and effectiveness?","evidence":"Metrics or KPI plan; dashboards; analysis records"},{"id":"C24","ref":"9.2","section":"c9","text":"Is there an internal audit programme with frequency, methods, responsibilities and reporting, based on the importance of processes and previous results? Are audits objective and impartial, and results reported to management?","evidence":"Audit programme; audit plans and reports; auditor independence"},{"id":"C25","ref":"9.3","section":"c9","text":"Is management review held at planned intervals, covering previous actions, changes in issues and interested party needs, performance feedback (nonconformities, monitoring, audit results, objectives), interested party feedback, risk results and treatment status, and improvement opportunities? Are decisions recorded?","evidence":"Management review minutes and action log"},{"id":"C26","ref":"10.1","section":"c10","text":"How is continual improvement of the suitability, adequacy and effectiveness of the ISMS shown?","evidence":"Improvement register; examples of completed improvements"},{"id":"C27","ref":"10.2","section":"c10","text":"For two nonconformities: reaction and correction, root cause, check for similar cases, corrective action, effectiveness review, and ISMS changes where needed? Are records kept?","evidence":"Nonconformity and corrective action log; root cause analysis"},{"id":"A.5.1","ref":"A.5.1","section":"a5a","title":"Policies for information security","text":"Is there an information security policy and topic-specific policies, approved by management, published, communicated, acknowledged by relevant people, and reviewed at planned intervals or after significant changes?","evidence":"Policy set with approval and review dates; acknowledgement records"},{"id":"A.5.2","ref":"A.5.2","section":"a5a","title":"Information security roles and responsibilities","text":"Are information security roles and responsibilities defined and allocated according to the organization's needs?","evidence":"Roles and responsibilities document; job descriptions; RACI"},{"id":"A.5.3","ref":"A.5.3","section":"a5a","title":"Segregation of duties","text":"Are conflicting duties and areas of responsibility separated? Where separation isn't possible, what compensating controls exist?","evidence":"Segregation of duties matrix; access reviews for conflicting roles"},{"id":"A.5.4","ref":"A.5.4","section":"a5a","title":"Management responsibilities","text":"Does management require all personnel to apply information security in line with the policies and procedures?","evidence":"Management communications; contract clauses; enforcement examples"},{"id":"A.5.5","ref":"A.5.5","section":"a5a","title":"Contact with authorities","text":"Is contact established and maintained with relevant authorities (regulators, law enforcement, data protection authority, CERT)?","evidence":"List of authority contacts; who contacts them and when"},{"id":"A.5.6","ref":"A.5.6","section":"a5a","title":"Contact with special interest groups","text":"Is contact maintained with special interest groups, security forums or professional associations?","evidence":"Memberships; advisories subscribed to"},{"id":"A.5.7","ref":"A.5.7","section":"a5a","title":"Threat intelligence","text":"Is threat intelligence collected and analysed, and does it lead to action?","evidence":"Threat intelligence sources; analysis notes; resulting actions"},{"id":"A.5.8","ref":"A.5.8","section":"a5a","title":"Information security in project management","text":"Is information security built into project management for all project types (requirements, risk assessment, sign-off)?","evidence":"Project methodology; security checklist in a sampled project"},{"id":"A.5.9","ref":"A.5.9","section":"a5b","title":"Inventory of information and other associated assets","text":"Is there an inventory of information and other associated assets, with owners assigned, kept accurate?","evidence":"Asset inventory; owner assignments; last review date"},{"id":"A.5.10","ref":"A.5.10","section":"a5b","title":"Acceptable use of information and other associated assets","text":"Are rules for acceptable use and handling of information and assets identified, documented and implemented?","evidence":"Acceptable use policy; acknowledgement records"},{"id":"A.5.11","ref":"A.5.11","section":"a5b","title":"Return of assets","text":"Do personnel and other parties return the organization's assets when employment, contract or agreement changes or ends?","evidence":"Leaver checklist; asset return records for a sampled leaver"},{"id":"A.5.12","ref":"A.5.12","section":"a5b","title":"Classification of information","text":"Is information classified by confidentiality, integrity, availability and interested party requirements?","evidence":"Classification scheme; examples of classified information"},{"id":"A.5.13","ref":"A.5.13","section":"a5b","title":"Labelling of information","text":"Are there labelling procedures that match the classification scheme, and are they used?","evidence":"Labelling procedure; labelled documents or system labels"},{"id":"A.5.14","ref":"A.5.14","section":"a5b","title":"Information transfer","text":"Are information transfer rules, procedures or agreements in place for all transfer methods (email, file transfer, physical media, verbal)?","evidence":"Information transfer policy; transfer agreements; secure transfer tools"},{"id":"A.5.15","ref":"A.5.15","section":"a5c","title":"Access control","text":"Are access control rules for physical and logical access set and implemented based on business and security requirements?","evidence":"Access control policy; role definitions"},{"id":"A.5.16","ref":"A.5.16","section":"a5c","title":"Identity management","text":"Is the full life cycle of identities managed (creation, change, removal), with unique identities and shared accounts justified?","evidence":"Identity management procedure; joiner, mover and leaver samples"},{"id":"A.5.17","ref":"A.5.17","section":"a5c","title":"Authentication information","text":"Is the allocation and management of authentication information controlled, including telling people how to handle it?","evidence":"Password or authentication policy; secure credential issuing process"},{"id":"A.5.18","ref":"A.5.18","section":"a5c","title":"Access rights","text":"Are access rights provisioned, reviewed, changed and removed according to the access control policy? Check a recent access review.","evidence":"Access requests and approvals; periodic access review records"},{"id":"A.5.19","ref":"A.5.19","section":"a5d","title":"Information security in supplier relationships","text":"Are processes defined to manage the information security risks of using suppliers' products and services?","evidence":"Supplier security policy; supplier risk assessments"},{"id":"A.5.20","ref":"A.5.20","section":"a5d","title":"Addressing information security within supplier agreements","text":"Are relevant information security requirements agreed with each supplier based on the type of relationship?","evidence":"Supplier contracts or DPAs with security clauses"},{"id":"A.5.21","ref":"A.5.21","section":"a5d","title":"Managing information security in the information and communication technology (ICT) supply chain","text":"Are the information security risks in the ICT products and services supply chain managed?","evidence":"ICT supply chain requirements; vendor assessments for software and hardware"},{"id":"A.5.22","ref":"A.5.22","section":"a5d","title":"Monitoring, review and change management of supplier services","text":"Are supplier security practices and service delivery monitored, reviewed, evaluated and changes managed?","evidence":"Supplier review records; assurance reports reviewed (for example SOC 2)"},{"id":"A.5.23","ref":"A.5.23","section":"a5d","title":"Information security for use of cloud services","text":"Are processes for acquiring, using, managing and exiting cloud services defined according to security requirements?","evidence":"Cloud security policy; cloud service register; exit plans"},{"id":"A.5.24","ref":"A.5.24","section":"a5e","title":"Information security incident management planning and preparation","text":"Is incident management planned and prepared, with processes, roles and responsibilities defined and communicated?","evidence":"Incident response plan; roles; contact lists"},{"id":"A.5.25","ref":"A.5.25","section":"a5e","title":"Assessment and decision on information security events","text":"Are information security events assessed to decide whether they are incidents?","evidence":"Triage criteria; event log with decisions"},{"id":"A.5.26","ref":"A.5.26","section":"a5e","title":"Response to information security incidents","text":"Are incidents responded to according to documented procedures? Trace one incident.","evidence":"Incident record for the sampled incident; timeline; communications"},{"id":"A.5.27","ref":"A.5.27","section":"a5e","title":"Learning from information security incidents","text":"Is knowledge from incidents used to strengthen controls?","evidence":"Post-incident reviews; resulting actions"},{"id":"A.5.28","ref":"A.5.28","section":"a5e","title":"Collection of evidence","text":"Are there procedures to identify, collect, acquire and preserve evidence about information security events?","evidence":"Evidence handling procedure; chain of custody form"},{"id":"A.5.29","ref":"A.5.29","section":"a5e","title":"Information security during disruption","text":"Is information security maintained at an appropriate level during disruption?","evidence":"Business continuity plan security provisions; test results"},{"id":"A.5.30","ref":"A.5.30","section":"a5e","title":"ICT readiness for business continuity","text":"Is ICT readiness planned, implemented, maintained and tested against business continuity objectives?","evidence":"ICT continuity plans; recovery objectives; test reports"},{"id":"A.5.31","ref":"A.5.31","section":"a5f","title":"Legal, statutory, regulatory and contractual requirements","text":"Are legal, statutory, regulatory and contractual requirements relevant to information security identified, documented and kept up to date?","evidence":"Legal and regulatory register; review records"},{"id":"A.5.32","ref":"A.5.32","section":"a5f","title":"Intellectual property rights","text":"Are procedures in place to protect intellectual property rights, including software licensing?","evidence":"Licence register; software compliance checks"},{"id":"A.5.33","ref":"A.5.33","section":"a5f","title":"Protection of records","text":"Are records protected from loss, destruction, falsification, unauthorised access and release?","evidence":"Records retention schedule; storage protections"},{"id":"A.5.34","ref":"A.5.34","section":"a5f","title":"Privacy and protection of PII","text":"Are privacy and PII protection requirements identified and met according to laws, regulations and contracts?","evidence":"Privacy policy; records of processing; DPIAs"},{"id":"A.5.35","ref":"A.5.35","section":"a5f","title":"Independent review of information security","text":"Is the approach to information security independently reviewed at planned intervals or after significant changes?","evidence":"Independent review or audit reports"},{"id":"A.5.36","ref":"A.5.36","section":"a5f","title":"Compliance with policies, rules and standards for information security","text":"Is compliance with the policy, topic-specific policies, rules and standards regularly reviewed?","evidence":"Compliance checks; management reviews of compliance"},{"id":"A.5.37","ref":"A.5.37","section":"a5f","title":"Documented operating procedures","text":"Are operating procedures for information processing facilities documented and available to those who need them?","evidence":"Operating procedures; runbooks; access to them"},{"id":"A.6.1","ref":"A.6.1","section":"a6","title":"Screening","text":"Are background checks carried out before joining and on an ongoing basis where relevant, in proportion to laws, business needs, classification and risks?","evidence":"Screening policy; screening records for sampled hires"},{"id":"A.6.2","ref":"A.6.2","section":"a6","title":"Terms and conditions of employment","text":"Do employment contracts state the employee's and the organization's information security responsibilities?","evidence":"Employment contract template; signed samples"},{"id":"A.6.3","ref":"A.6.3","section":"a6","title":"Information security awareness, education and training","text":"Do personnel receive suitable awareness, education and training, with regular updates relevant to their role?","evidence":"Training programme; completion rates; role-based training"},{"id":"A.6.4","ref":"A.6.4","section":"a6","title":"Disciplinary process","text":"Is there a formal, communicated disciplinary process for policy violations?","evidence":"Disciplinary procedure; HR policy references"},{"id":"A.6.5","ref":"A.6.5","section":"a6","title":"Responsibilities after termination or change of employment","text":"Are security responsibilities that remain after termination or change of employment defined, communicated and enforced?","evidence":"Leaver letters; NDA continuation clauses"},{"id":"A.6.6","ref":"A.6.6","section":"a6","title":"Confidentiality or non-disclosure agreements","text":"Are confidentiality or non-disclosure agreements in place, reviewed, and signed by personnel and relevant parties?","evidence":"NDA template; signed NDAs for sampled people"},{"id":"A.6.7","ref":"A.6.7","section":"a6","title":"Remote working","text":"Are security measures in place for people working remotely?","evidence":"Remote working policy; VPN or zero trust controls; device requirements"},{"id":"A.6.8","ref":"A.6.8","section":"a6","title":"Information security event reporting","text":"Is there a way for personnel to report observed or suspected security events promptly through appropriate channels?","evidence":"Reporting channel; examples of reported events"},{"id":"A.7.1","ref":"A.7.1","section":"a7","title":"Physical security perimeters","text":"Are security perimeters defined and used to protect areas containing information and other assets?","evidence":"Site plans; perimeter controls"},{"id":"A.7.2","ref":"A.7.2","section":"a7","title":"Physical entry","text":"Are secure areas protected by appropriate entry controls and access points?","evidence":"Badge system; visitor log; access lists"},{"id":"A.7.3","ref":"A.7.3","section":"a7","title":"Securing offices, rooms and facilities","text":"Is physical security designed and implemented for offices, rooms and facilities?","evidence":"Site security assessment; locked rooms"},{"id":"A.7.4","ref":"A.7.4","section":"a7","title":"Physical security monitoring","text":"Are premises monitored continuously for unauthorised physical access?","evidence":"CCTV; alarm monitoring; review logs"},{"id":"A.7.5","ref":"A.7.5","section":"a7","title":"Protecting against physical and environmental threats","text":"Is protection against physical and environmental threats (fire, flood, power, unrest) designed and implemented?","evidence":"Fire suppression; environmental monitoring; risk assessment"},{"id":"A.7.6","ref":"A.7.6","section":"a7","title":"Working in secure areas","text":"Are security measures for working in secure areas designed and implemented?","evidence":"Secure area rules; supervision of third parties"},{"id":"A.7.7","ref":"A.7.7","section":"a7","title":"Clear desk and clear screen","text":"Are clear desk rules for papers and removable media and clear screen rules defined and enforced?","evidence":"Clear desk and screen policy; screen lock settings; spot checks"},{"id":"A.7.8","ref":"A.7.8","section":"a7","title":"Equipment siting and protection","text":"Is equipment sited securely and protected?","evidence":"Equipment placement; server room photos"},{"id":"A.7.9","ref":"A.7.9","section":"a7","title":"Security of assets off-premises","text":"Are assets used off-site protected?","evidence":"Off-site equipment policy; laptop encryption"},{"id":"A.7.10","ref":"A.7.10","section":"a7","title":"Storage media","text":"Is storage media managed through acquisition, use, transport and disposal according to classification and handling rules?","evidence":"Media handling procedure; media register; destruction certificates"},{"id":"A.7.11","ref":"A.7.11","section":"a7","title":"Supporting utilities","text":"Are processing facilities protected from power failures and other disruptions caused by supporting utilities?","evidence":"UPS; generator; maintenance and test records"},{"id":"A.7.12","ref":"A.7.12","section":"a7","title":"Cabling security","text":"Are cables carrying power, data or supporting services protected from interception, interference or damage?","evidence":"Cabling layout; protected conduits"},{"id":"A.7.13","ref":"A.7.13","section":"a7","title":"Equipment maintenance","text":"Is equipment maintained correctly to ensure its availability, integrity and confidentiality?","evidence":"Maintenance schedule and records"},{"id":"A.7.14","ref":"A.7.14","section":"a7","title":"Secure disposal or re-use of equipment","text":"Are items with storage media checked so sensitive data and licensed software are removed or securely overwritten before disposal or re-use?","evidence":"Disposal procedure; wipe or destruction certificates"},{"id":"A.8.1","ref":"A.8.1","section":"a8a","title":"User end point devices","text":"Is information stored on, processed by or accessible through user endpoint devices protected?","evidence":"Endpoint policy; MDM enrolment; encryption status reports"},{"id":"A.8.2","ref":"A.8.2","section":"a8a","title":"Privileged access rights","text":"Is the allocation and use of privileged access rights restricted and managed?","evidence":"Privileged account list; approvals; PAM tool; review records"},{"id":"A.8.3","ref":"A.8.3","section":"a8a","title":"Information access restriction","text":"Is access to information and other associated assets restricted according to the access control policy?","evidence":"Role-based permissions; sampled access checks"},{"id":"A.8.4","ref":"A.8.4","section":"a8a","title":"Access to source code","text":"Is read and write access to source code, development tools and software libraries managed appropriately?","evidence":"Repository permissions; branch protection"},{"id":"A.8.5","ref":"A.8.5","section":"a8a","title":"Secure authentication","text":"Are secure authentication technologies and procedures in place, based on access restrictions and the access control policy?","evidence":"MFA coverage; SSO configuration; lockout settings"},{"id":"A.8.6","ref":"A.8.6","section":"a8b","title":"Capacity management","text":"Is the use of resources monitored and adjusted in line with current and expected capacity needs?","evidence":"Capacity monitoring; capacity plans"},{"id":"A.8.7","ref":"A.8.7","section":"a8b","title":"Protection against malware","text":"Is protection against malware implemented and supported by user awareness?","evidence":"Anti-malware or EDR coverage; alert handling"},{"id":"A.8.8","ref":"A.8.8","section":"a8b","title":"Management of technical vulnerabilities","text":"Is information about technical vulnerabilities obtained, exposure evaluated, and appropriate measures taken? Check patch timelines for a sample of critical vulnerabilities.","evidence":"Vulnerability scans; patch SLAs; remediation records"},{"id":"A.8.9","ref":"A.8.9","section":"a8b","title":"Configuration management","text":"Are security configurations of hardware, software, services and networks established, documented, implemented, monitored and reviewed?","evidence":"Configuration baselines; hardening standards; drift monitoring"},{"id":"A.8.10","ref":"A.8.10","section":"a8b","title":"Information deletion","text":"Is information deleted when no longer required in systems, devices or other storage media?","evidence":"Data deletion procedure; deletion logs"},{"id":"A.8.11","ref":"A.8.11","section":"a8b","title":"Data masking","text":"Is data masking used according to the access control policy, business needs and legal requirements?","evidence":"Masking rules; examples in non-production"},{"id":"A.8.12","ref":"A.8.12","section":"a8b","title":"Data leakage prevention","text":"Are data leakage prevention measures applied to systems, networks and devices that process, store or transmit sensitive information?","evidence":"DLP policy and tool configuration; incident examples"},{"id":"A.8.13","ref":"A.8.13","section":"a8b","title":"Information backup","text":"Are backup copies of information, software and systems maintained and regularly tested according to the backup policy?","evidence":"Backup policy; backup job reports; restore test records"},{"id":"A.8.14","ref":"A.8.14","section":"a8b","title":"Redundancy of information processing facilities","text":"Are information processing facilities implemented with enough redundancy to meet availability requirements?","evidence":"Architecture diagrams; failover tests"},{"id":"A.8.15","ref":"A.8.15","section":"a8c","title":"Logging","text":"Are logs recording activities, exceptions, faults and other relevant events produced, stored, protected and analysed?","evidence":"Logging standard; log retention; SIEM configuration"},{"id":"A.8.16","ref":"A.8.16","section":"a8c","title":"Monitoring activities","text":"Are networks, systems and applications monitored for anomalous behaviour, with action taken to evaluate potential incidents?","evidence":"Monitoring alerts; SOC tickets; review records"},{"id":"A.8.17","ref":"A.8.17","section":"a8c","title":"Clock synchronization","text":"Are the clocks of information processing systems synchronised to approved time sources?","evidence":"NTP configuration"},{"id":"A.8.18","ref":"A.8.18","section":"a8c","title":"Use of privileged utility programs","text":"Is the use of utility programs that can override system and application controls restricted and tightly controlled?","evidence":"List of privileged utilities; access restrictions"},{"id":"A.8.19","ref":"A.8.19","section":"a8c","title":"Installation of software on operational systems","text":"Are procedures and measures in place to securely manage software installation on operational systems?","evidence":"Software installation policy; allow-listing; change records"},{"id":"A.8.20","ref":"A.8.20","section":"a8c","title":"Networks security","text":"Are networks and network devices secured, managed and controlled to protect information in systems and applications?","evidence":"Network diagrams; firewall rules; device hardening"},{"id":"A.8.21","ref":"A.8.21","section":"a8c","title":"Security of network services","text":"Are security mechanisms, service levels and service requirements of network services identified, implemented and monitored?","evidence":"Network service agreements; monitoring"},{"id":"A.8.22","ref":"A.8.22","section":"a8c","title":"Segregation of networks","text":"Are groups of information services, users and information systems segregated in the networks?","evidence":"Network segmentation design; VLANs or security groups"},{"id":"A.8.23","ref":"A.8.23","section":"a8c","title":"Web filtering","text":"Is access to external websites managed to reduce exposure to malicious content?","evidence":"Web filtering configuration; blocked categories"},{"id":"A.8.24","ref":"A.8.24","section":"a8d","title":"Use of cryptography","text":"Are rules for the effective use of cryptography, including key management, defined and implemented?","evidence":"Cryptography policy; key management procedure; encryption settings"},{"id":"A.8.25","ref":"A.8.25","section":"a8d","title":"Secure development life cycle","text":"Are rules for secure development of software and systems established and applied?","evidence":"Secure SDLC policy; evidence in a sampled project"},{"id":"A.8.26","ref":"A.8.26","section":"a8d","title":"Application security requirements","text":"Are information security requirements identified, specified and approved when developing or acquiring applications?","evidence":"Security requirements in user stories or specifications"},{"id":"A.8.27","ref":"A.8.27","section":"a8d","title":"Secure system architecture and engineering principles","text":"Are principles for engineering secure systems established, documented, maintained and applied?","evidence":"Secure architecture principles; design reviews"},{"id":"A.8.28","ref":"A.8.28","section":"a8d","title":"Secure coding","text":"Are secure coding principles applied to software development?","evidence":"Secure coding standard; code review records; SAST results"},{"id":"A.8.29","ref":"A.8.29","section":"a8d","title":"Security testing in development and acceptance","text":"Are security testing processes defined and implemented in the development life cycle?","evidence":"Security test plans; DAST or penetration test results"},{"id":"A.8.30","ref":"A.8.30","section":"a8d","title":"Outsourced development","text":"Are outsourced development activities directed, monitored and reviewed?","evidence":"Contracts with developers; code review and acceptance records"},{"id":"A.8.31","ref":"A.8.31","section":"a8d","title":"Separation of development, test and production environments","text":"Are development, testing and production environments separated and secured?","evidence":"Environment architecture; access lists for each environment"},{"id":"A.8.32","ref":"A.8.32","section":"a8d","title":"Change management","text":"Are changes to information processing facilities and systems subject to change management procedures? Trace one change.","evidence":"Change records with approval, testing and rollback plan"},{"id":"A.8.33","ref":"A.8.33","section":"a8d","title":"Test information","text":"Is test information appropriately selected, protected and managed?","evidence":"Test data policy; masking of production data used in testing"},{"id":"A.8.34","ref":"A.8.34","section":"a8d","title":"Protection of information systems during audit testing","text":"Are audit tests and other assurance activities on operational systems planned and agreed between the tester and management?","evidence":"Agreements for audits and penetration tests; scheduling records"}]},{"format":"audit-pack/1","id":"soc2-tsc-2017","name":"SOC 2 (2017 TSC)","title":"Trust Services Criteria for Security, Availability, Processing Integrity, Confidentiality and Privacy","version":"1.0.0","description":"Readiness and internal control review against the Trust Services Criteria. Security (common criteria) is always in scope; choose any other categories.","notice":"Questions are written for this tool and summarise each criterion in plain words. Criterion numbers follow the AICPA 2017 Trust Services Criteria (revised points of focus, 2022); the criteria text is not reproduced. Use the AICPA publication for the exact wording and points of focus.","refLabel":"Criterion","scopeOptions":[{"id":"security","label":"Security (common criteria CC1-CC9)","required":true,"default":true},{"id":"availability","label":"Availability (A1)","default":false},{"id":"pi","label":"Processing integrity (PI1)","default":false},{"id":"confidentiality","label":"Confidentiality (C1)","default":false},{"id":"privacy","label":"Privacy (P1-P8)","default":false}],"results":{"Conforms":{"label":"No exception"},"Positive":{"label":"Good practice","prefix":"GP"},"OFI":{"label":"Improvement","prefix":"IMP"},"Observation":{"label":"Observation","prefix":"OBS"},"Minor NC":{"label":"Exception","prefix":"EXC"},"Major NC":{"label":"Control gap","prefix":"GAP"}},"sections":[{"id":"sd","name":"System description and boundaries","minutes":25,"group":"Scope","scope":"security","refLabel":"Description criteria"},{"id":"cc1","name":"CC1 Control environment","minutes":30,"group":"Common criteria (Security)","scope":"security"},{"id":"cc2","name":"CC2 Communication and information","minutes":20,"group":"Common criteria (Security)","scope":"security"},{"id":"cc3","name":"CC3 Risk assessment","minutes":30,"group":"Common criteria (Security)","scope":"security"},{"id":"cc4","name":"CC4 Monitoring activities","minutes":15,"group":"Common criteria (Security)","scope":"security"},{"id":"cc5","name":"CC5 Control activities","minutes":20,"group":"Common criteria (Security)","scope":"security"},{"id":"cc6","name":"CC6 Logical and physical access controls","minutes":60,"group":"Common criteria (Security)","scope":"security"},{"id":"cc7","name":"CC7 System operations","minutes":45,"group":"Common criteria (Security)","scope":"security"},{"id":"cc8","name":"CC8 Change management","minutes":30,"group":"Common criteria (Security)","scope":"security"},{"id":"cc9","name":"CC9 Risk mitigation","minutes":20,"group":"Common criteria (Security)","scope":"security"},{"id":"a1","name":"A1 Availability","minutes":25,"group":"Additional criteria","scope":"availability"},{"id":"pi1","name":"PI1 Processing integrity","minutes":30,"group":"Additional criteria","scope":"pi"},{"id":"c1","name":"C1 Confidentiality","minutes":15,"group":"Additional criteria","scope":"confidentiality"},{"id":"p12","name":"P1-P2 Notice, choice and consent","minutes":15,"group":"Privacy","scope":"privacy"},{"id":"p3","name":"P3 Collection","minutes":10,"group":"Privacy","scope":"privacy"},{"id":"p4","name":"P4 Use, retention and disposal","minutes":15,"group":"Privacy","scope":"privacy"},{"id":"p5","name":"P5 Access by data subjects","minutes":10,"group":"Privacy","scope":"privacy"},{"id":"p6","name":"P6 Disclosure and notification","minutes":30,"group":"Privacy","scope":"privacy"},{"id":"p78","name":"P7-P8 Quality, monitoring and enforcement","minutes":15,"group":"Privacy","scope":"privacy"}],"questions":[{"id":"DC-1","ref":"DC 200","section":"sd","title":"System description","text":"Is there a current system description covering services, principal service commitments and system requirements, components (infrastructure, software, people, procedures, data) and system boundaries?","evidence":"System description draft; architecture and data flow diagrams"},{"id":"DC-2","ref":"DC 200","section":"sd","title":"Subservice organizations","text":"Which subservice organizations (cloud hosting, payment, support tools) are used, are they carved out or included, and what controls are expected of them?","evidence":"Vendor list; subservice organization assurance reports; carve-out decisions"},{"id":"DC-3","ref":"DC 200","section":"sd","title":"User entity controls","text":"What complementary user entity controls do customers need to operate, and are they communicated to customers?","evidence":"List of complementary user entity controls; customer-facing documentation"},{"id":"CC1.1","ref":"CC1.1","section":"cc1","title":"Integrity and ethics","text":"Is there a code of conduct that sets expectations for integrity and ethical values? Do staff and contractors acknowledge it, and are deviations identified and dealt with?","evidence":"Code of conduct; acknowledgement records; disciplinary examples"},{"id":"CC1.2","ref":"CC1.2","section":"cc1","title":"Board oversight","text":"Does a board or equivalent body, independent of management, oversee internal control and security? How often does it meet and what does it review?","evidence":"Board or governance committee charter; minutes showing security oversight"},{"id":"CC1.3","ref":"CC1.3","section":"cc1","title":"Structure and authority","text":"Are reporting lines, authorities and responsibilities for security and internal control defined and kept up to date?","evidence":"Organization chart; roles and responsibilities; delegation of authority"},{"id":"CC1.4","ref":"CC1.4","section":"cc1","title":"Competence","text":"How does the entity attract, develop and retain competent people: job requirements, hiring, background checks, training, performance reviews, succession?","evidence":"Job descriptions; background check records; training records; performance review evidence"},{"id":"CC1.5","ref":"CC1.5","section":"cc1","title":"Accountability","text":"Are people held accountable for their control responsibilities through performance measures, incentives and corrective action?","evidence":"Performance objectives with control duties; review records"},{"id":"CC2.1","ref":"CC2.1","section":"cc2","title":"Quality information","text":"Does the entity identify the information it needs to support internal control and make sure it is complete, accurate and timely (asset inventories, data flows, logs)?","evidence":"Information requirements; system inventories; data flow diagrams"},{"id":"CC2.2","ref":"CC2.2","section":"cc2","title":"Internal communication","text":"Are security objectives, policies and responsibilities communicated internally, including how to report failures, incidents and concerns (whistleblowing)?","evidence":"Policy portal; onboarding communications; whistleblower or reporting channel"},{"id":"CC2.3","ref":"CC2.3","section":"cc2","title":"External communication","text":"Are commitments, system changes, incidents and responsibilities communicated to customers, vendors and other external parties? Can outsiders report issues?","evidence":"Customer agreements; status page; security contact; external notifications"},{"id":"CC3.1","ref":"CC3.1","section":"cc3","title":"Objectives","text":"Are objectives specified clearly enough (service commitments, system requirements) to identify and assess the risks to them?","evidence":"Documented objectives; service commitments; system requirements"},{"id":"CC3.2","ref":"CC3.2","section":"cc3","title":"Risk identification and analysis","text":"Is there a risk assessment covering the entity, its systems, vendors and business partners, analysing likelihood and impact and deciding how each risk will be handled?","evidence":"Risk assessment methodology; risk register; date of last assessment"},{"id":"CC3.3","ref":"CC3.3","section":"cc3","title":"Fraud risk","text":"Does the risk assessment consider fraud: incentives, pressures, opportunities, management override, and misuse of systems or data?","evidence":"Fraud risk section of the risk assessment"},{"id":"CC3.4","ref":"CC3.4","section":"cc3","title":"Significant changes","text":"Are significant changes (new systems, acquisitions, leadership, regulations, vendors) identified and assessed for their impact on internal control?","evidence":"Change impact assessments; risk register updates"},{"id":"CC4.1","ref":"CC4.1","section":"cc4","title":"Ongoing and separate evaluations","text":"Are ongoing monitoring and separate evaluations (internal audits, control testing, penetration tests) performed to confirm controls are present and working?","evidence":"Monitoring plan; internal audit reports; penetration test reports"},{"id":"CC4.2","ref":"CC4.2","section":"cc4","title":"Deficiency communication","text":"Are control deficiencies evaluated and communicated in time to those who must fix them, including senior management and the board, and tracked to closure?","evidence":"Deficiency log; remediation tracking; reports to management"},{"id":"CC5.1","ref":"CC5.1","section":"cc5","title":"Control selection","text":"Are control activities chosen and developed to reduce identified risks to acceptable levels, mixing manual and automated, preventive and detective controls?","evidence":"Risk-to-control mapping; control matrix"},{"id":"CC5.2","ref":"CC5.2","section":"cc5","title":"Technology general controls","text":"Are general controls over technology (infrastructure, security management, acquisition, development and maintenance) selected and developed?","evidence":"IT general controls list; technology policies"},{"id":"CC5.3","ref":"CC5.3","section":"cc5","title":"Policies and procedures","text":"Are controls deployed through policies that say what is expected and procedures that put them into action, with owners, reviews and corrective action?","evidence":"Policy set with owners and review dates; procedures"},{"id":"CC6.1","ref":"CC6.1","section":"cc6","title":"Logical access security","text":"Are logical access controls in place over protected information assets: asset inventory, access restricted by role, strong authentication, network segmentation, encryption of data at rest, and protected credentials and keys?","evidence":"Access control policy; asset inventory; MFA and SSO configuration; encryption settings; key management"},{"id":"CC6.2","ref":"CC6.2","section":"cc6","title":"User registration","text":"Before credentials are issued, are new internal and external users registered and authorized? Are credentials removed when no longer needed? Sample new joiners and leavers.","evidence":"Access request tickets; approvals; leaver deprovisioning evidence"},{"id":"CC6.3","ref":"CC6.3","section":"cc6","title":"Role-based access changes","text":"Is access granted, changed and removed based on roles and least privilege, with segregation of duties and periodic access reviews?","evidence":"Role matrix; access review records; segregation of duties analysis"},{"id":"CC6.4","ref":"CC6.4","section":"cc6","title":"Physical access","text":"Is physical access to facilities and protected assets (data centres, offices, backup media) restricted to authorized people and reviewed? For cloud-hosted systems, how is reliance on the provider covered?","evidence":"Badge access lists and reviews; visitor logs; provider assurance report"},{"id":"CC6.5","ref":"CC6.5","section":"cc6","title":"Asset disposal","text":"Are protections removed from physical assets only after data and software on them can no longer be recovered?","evidence":"Disposal procedure; wipe or destruction certificates"},{"id":"CC6.6","ref":"CC6.6","section":"cc6","title":"External threats","text":"Are logical access security measures in place against threats from outside the system boundary (firewalls, VPN or zero trust, intrusion detection, hardened external endpoints)?","evidence":"Firewall and security group rules; WAF; IDS or IPS configuration; external scan results"},{"id":"CC6.7","ref":"CC6.7","section":"cc6","title":"Data in transit and removal","text":"Is transmission, movement and removal of information restricted to authorized users and processes and protected (TLS, DLP, removable media controls, mobile device management)?","evidence":"TLS configuration; DLP settings; MDM policy; removable media controls"},{"id":"CC6.8","ref":"CC6.8","section":"cc6","title":"Malicious software","text":"Are controls in place to prevent or detect and act on unauthorized or malicious software (EDR, application allow-listing, software installation restrictions)?","evidence":"EDR or anti-malware coverage report; alert handling records"},{"id":"CC7.1","ref":"CC7.1","section":"cc7","title":"Vulnerability and configuration monitoring","text":"Are configuration changes that introduce vulnerabilities, and newly discovered vulnerabilities, detected through baselines, scanning and monitoring, then fixed on time?","evidence":"Configuration baselines; vulnerability scan reports; remediation SLAs and tickets"},{"id":"CC7.2","ref":"CC7.2","section":"cc7","title":"Anomaly monitoring","text":"Are system components monitored for anomalies that point to malicious acts, natural disasters or errors, and are the anomalies analysed?","evidence":"SIEM or logging configuration; alert rules; reviewed alerts"},{"id":"CC7.3","ref":"CC7.3","section":"cc7","title":"Event evaluation","text":"Are security events evaluated to decide whether they are incidents, with criteria and records?","evidence":"Triage procedure; event and incident log"},{"id":"CC7.4","ref":"CC7.4","section":"cc7","title":"Incident response","text":"Is there a defined incident response programme to contain, remediate and communicate incidents, with roles, playbooks and testing? Trace one incident.","evidence":"Incident response plan; tabletop exercise records; sampled incident ticket"},{"id":"CC7.5","ref":"CC7.5","section":"cc7","title":"Incident recovery","text":"Are activities identified and carried out to recover from incidents, including restoring systems, communicating, and learning lessons?","evidence":"Recovery procedures; post-incident reviews; resulting changes"},{"id":"CC8.1","ref":"CC8.1","section":"cc8","title":"Change management","text":"Are changes to infrastructure, data, software and procedures authorized, designed, tested, approved, documented and implemented through a controlled process? Trace two changes from request to deployment.","evidence":"Change management policy; change tickets with approval, testing and deployment evidence"},{"id":"CC8.1-2","ref":"CC8.1","section":"cc8","title":"Emergency changes and segregation","text":"How are emergency changes handled and approved after the fact? Can a developer deploy their own change to production without review?","evidence":"Emergency change records; branch protection and deployment permissions"},{"id":"CC9.1","ref":"CC9.1","section":"cc9","title":"Business disruption","text":"Are risks from potential business disruptions identified, with mitigation such as business continuity plans and insurance?","evidence":"Business continuity plan; business impact analysis; insurance coverage"},{"id":"CC9.2","ref":"CC9.2","section":"cc9","title":"Vendor and partner risk","text":"Are risks from vendors and business partners assessed and managed: due diligence, contracts with security requirements, ongoing monitoring, and termination?","evidence":"Vendor management policy; vendor risk assessments; contracts; assurance report reviews"},{"id":"A1.1","ref":"A1.1","section":"a1","title":"Capacity","text":"Is current processing capacity and usage of system components monitored and evaluated so that capacity can be added to meet commitments?","evidence":"Capacity monitoring dashboards; scaling policies; capacity reviews"},{"id":"A1.2","ref":"A1.2","section":"a1","title":"Environmental protection, backup and recovery","text":"Are environmental protections, backup processes and recovery infrastructure designed, implemented, operated and monitored to meet availability commitments?","evidence":"Backup configuration and job reports; redundancy design; provider environmental controls"},{"id":"A1.3","ref":"A1.3","section":"a1","title":"Recovery testing","text":"Are recovery plan procedures tested to show systems can be restored within objectives? When was the last test and what did it find?","evidence":"Disaster recovery test report; restore test records; RTO and RPO results"},{"id":"PI1.1","ref":"PI1.1","section":"pi1","title":"Processing specifications","text":"Are processing objectives, data definitions and product or service specifications defined and communicated to support correct use?","evidence":"Data dictionary; product specifications; processing objectives"},{"id":"PI1.2","ref":"PI1.2","section":"pi1","title":"Input controls","text":"Are there controls over system inputs for completeness and accuracy (validation, required fields, reconciliation)?","evidence":"Input validation rules; reconciliation records"},{"id":"PI1.3","ref":"PI1.3","section":"pi1","title":"Processing controls","text":"Are there controls over processing so that it is complete, accurate and timely, with errors detected and corrected?","evidence":"Job monitoring; error handling and exception reports"},{"id":"PI1.4","ref":"PI1.4","section":"pi1","title":"Output controls","text":"Are outputs delivered completely, accurately and on time to the intended recipients, in line with specifications?","evidence":"Output reconciliation; delivery logs; distribution controls"},{"id":"PI1.5","ref":"PI1.5","section":"pi1","title":"Storage of inputs and outputs","text":"Are inputs, items in processing and outputs stored completely, accurately and on time in line with specifications?","evidence":"Storage and retention configuration; integrity checks"},{"id":"C1.1","ref":"C1.1","section":"c1","title":"Identify and protect confidential information","text":"Is confidential information identified, classified and protected according to confidentiality commitments, including retention periods?","evidence":"Data classification policy; confidential data inventory; retention schedule"},{"id":"C1.2","ref":"C1.2","section":"c1","title":"Dispose of confidential information","text":"Is confidential information disposed of when retention ends or on request, and is disposal recorded?","evidence":"Disposal procedure; deletion logs or certificates"},{"id":"P1.1","ref":"P1.1","section":"p12","title":"Privacy notice","text":"Is a privacy notice provided to data subjects, kept current, and updated and communicated in good time when practices change?","evidence":"Privacy notice with version history; communication of changes"},{"id":"P2.1","ref":"P2.1","section":"p12","title":"Choice and consent","text":"Are choices about collection, use, retention, disclosure and disposal communicated to data subjects, with consequences explained and explicit consent obtained where required?","evidence":"Consent flows; preference centre; consent records"},{"id":"P3.1","ref":"P3.1","section":"p3","title":"Collection limitation","text":"Is personal information collected only as needed for the stated privacy objectives?","evidence":"Data inventory; collection points reviewed against purposes"},{"id":"P3.2","ref":"P3.2","section":"p3","title":"Explicit consent at collection","text":"Where explicit consent is required, is the need for it and the effect of refusing explained, and consent obtained before collection?","evidence":"Consent capture screens; consent logs"},{"id":"P4.1","ref":"P4.1","section":"p4","title":"Use limitation","text":"Is the use of personal information limited to the purposes identified in the privacy objectives?","evidence":"Records of processing; purpose mapping"},{"id":"P4.2","ref":"P4.2","section":"p4","title":"Retention","text":"Is personal information retained only as long as the privacy objectives require?","evidence":"Retention schedule; retention job evidence"},{"id":"P4.3","ref":"P4.3","section":"p4","title":"Secure disposal","text":"Is personal information securely disposed of when no longer needed?","evidence":"Disposal procedure; deletion records"},{"id":"P5.1","ref":"P5.1","section":"p5","title":"Data subject access","text":"Can identified and authenticated data subjects access their personal information and receive copies on request?","evidence":"Data subject request procedure; request log with response times"},{"id":"P5.2","ref":"P5.2","section":"p5","title":"Correction","text":"Is personal information corrected, amended or appended when data subjects ask, with changes passed on to third parties where committed or required?","evidence":"Correction requests and how they were handled"},{"id":"P6.1","ref":"P6.1","section":"p6","title":"Disclosure with consent","text":"Is personal information disclosed to third parties only with data subjects' consent obtained beforehand, where required?","evidence":"Third-party sharing register; consent evidence"},{"id":"P6.2","ref":"P6.2","section":"p6","title":"Record of authorized disclosures","text":"Is a complete, accurate and timely record kept of authorized disclosures of personal information?","evidence":"Disclosure log"},{"id":"P6.3","ref":"P6.3","section":"p6","title":"Record of unauthorized disclosures","text":"Is a complete, accurate and timely record kept of detected or reported unauthorized disclosures, including breaches?","evidence":"Breach register; incident records"},{"id":"P6.4","ref":"P6.4","section":"p6","title":"Third-party commitments","text":"Are privacy commitments obtained from vendors and third parties with access to personal information, and is their compliance assessed periodically?","evidence":"Data processing agreements; vendor privacy assessments"},{"id":"P6.5","ref":"P6.5","section":"p6","title":"Third-party breach notification","text":"Are vendors and third parties required to notify the entity of actual or suspected unauthorized disclosures, and is that requirement met?","evidence":"Contract clauses on breach notification; examples of notifications"},{"id":"P6.6","ref":"P6.6","section":"p6","title":"Breach notification","text":"Are breaches and incidents notified to affected data subjects, regulators and others as required?","evidence":"Breach notification procedure; notification records"},{"id":"P6.7","ref":"P6.7","section":"p6","title":"Accounting of disclosures","text":"Can data subjects obtain an account of the personal information held and of its disclosure on request?","evidence":"Procedure and examples of disclosure accounting"},{"id":"P7.1","ref":"P7.1","section":"p78","title":"Data quality","text":"Is personal information kept accurate, current, complete and relevant?","evidence":"Data quality checks; update mechanisms for data subjects"},{"id":"P8.1","ref":"P8.1","section":"p78","title":"Inquiries, complaints and monitoring","text":"Is there a process to receive, handle, resolve and report back on privacy inquiries, complaints and disputes, with compliance monitored periodically?","evidence":"Complaint log; resolution records; privacy compliance reviews"}]}];
+const RESULTS = ["Conforms","Positive","OFI","Observation","Minor NC","Major NC","Not applicable"];
+const FINDINGS = ["Major NC","Minor NC","Observation","OFI","Positive"];
+const NCS = ["Minor NC","Major NC"];
+const DEFAULT_PREFIX = {"Major NC":"MAJ","Minor NC":"MIN","Observation":"OBS","OFI":"OFI","Positive":"POS"};
+const AUDIT_TYPES = ["Internal audit (first party)","Supplier or second-party audit","Readiness assessment","Gap assessment","Pre-certification review","Other"];
+const DEFAULT_OPENING = [
+  "Introductions and attendance recorded",
+  "Audit objective, criteria and scope confirmed",
+  "Auditor impartiality confirmed: the auditor has not built or run what is being audited",
+  "Agenda and timings confirmed; guides and contacts for each session named",
+  "Remote rules agreed: live screen share of records; screenshots only with the auditee's agreement and redacted before saving; no recording without consent",
+  "Confidentiality and handling of evidence confirmed",
+  "Finding grades explained",
+  "Backup contact method agreed if the call drops",
+  "Closing meeting time confirmed"];
+const DEFAULT_CLOSING = [
+  "Thank auditees; restate the scope and the limits of sampling",
+  "Present positive findings",
+  "Present each nonconformity with the requirement and evidence; confirm the auditee understands",
+  "Present observations and opportunities for improvement",
+  "State areas not covered or not verifiable remotely",
+  "Agree corrective action timelines",
+  "Confirm when the report will be issued",
+  "Record any disagreements with findings"];
+const CACHE_KEY = "audit-workbench-v1", PACKS_KEY = "audit-workbench-packs-v1", PREFS_KEY = "audit-workbench-prefs-v1";
+const ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/;
+const LOCAL_TZ = (()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC"; }catch(e){ return "UTC"; } })();
+const fsSupported = typeof window.showSaveFilePicker === "function";
+
+/* ================= Pack validation ================= */
+function isStr(v, max){ return typeof v === "string" && v.trim() !== "" && v.length <= max; }
+function optStr(v, max){ return v == null || (typeof v === "string" && v.length <= max); }
+function validatePack(p){
+  const e = [];
+  if(!p || typeof p !== "object" || Array.isArray(p)) return ["The file is not a JSON object."];
+  if(p.format !== PACK_FORMAT) e.push('"format" must be "' + PACK_FORMAT + '".');
+  if(!isStr(p.id, 40) || !ID_RE.test(p.id)) e.push('"id" must be a short identifier (letters, numbers, dot, dash, underscore; up to 40 characters).');
+  if(!isStr(p.name, 120)) e.push('"name" is required (up to 120 characters).');
+  ["title","version","refLabel"].forEach(k=>{ if(!optStr(p[k], 200)) e.push('"' + k + '" must be text up to 200 characters.'); });
+  ["description","notice"].forEach(k=>{ if(!optStr(p[k], 3000)) e.push('"' + k + '" must be text up to 3000 characters.'); });
+  const scopeIds = new Set();
+  if(p.scopeOptions != null){
+    if(!Array.isArray(p.scopeOptions)) e.push('"scopeOptions" must be a list.');
+    else p.scopeOptions.forEach((o,i)=>{
+      const at = "scopeOptions[" + i + "]";
+      if(!o || typeof o !== "object" || !ID_RE.test(o.id || "")) { e.push(at + ' needs a valid "id".'); return; }
+      if(scopeIds.has(o.id)) e.push('Scope option id "' + o.id + '" is used twice.'); scopeIds.add(o.id);
+      if(!isStr(o.label, 200)) e.push(at + ' needs a "label".');
+      if(!optStr(o.description, 1000)) e.push(at + ' "description" must be text.');
+      ["default","required"].forEach(k=>{ if(o[k] != null && typeof o[k] !== "boolean") e.push(at + ' "' + k + '" must be true or false.'); });
+    });
+  }
+  const secIds = new Set();
+  if(!Array.isArray(p.sections) || !p.sections.length) e.push('"sections" must be a list with at least one section.');
+  else p.sections.forEach((s,i)=>{
+    const at = "sections[" + i + "]";
+    if(!s || typeof s !== "object" || !ID_RE.test(s.id || "")) { e.push(at + ' needs a valid "id".'); return; }
+    if(secIds.has(s.id)) e.push('Section id "' + s.id + '" is used twice.'); secIds.add(s.id);
+    if(["open","close","prep","setup","plan","all","summary","start"].includes(s.id) || /^brk-/.test(s.id)) e.push(at + ': "' + s.id + '" is a reserved id.');
+    if(!isStr(s.name, 200)) e.push(at + ' needs a "name".');
+    if(s.minutes != null && !(Number.isFinite(s.minutes) && s.minutes >= 0 && s.minutes <= 1440)) e.push(at + ' "minutes" must be a number from 0 to 1440.');
+    if(s.scope != null && !scopeIds.has(s.scope)) e.push(at + ' uses scope "' + s.scope + '", which is not listed in "scopeOptions".');
+    ["group","who","refLabel"].forEach(k=>{ if(!optStr(s[k], 200)) e.push(at + ' "' + k + '" must be text.'); });
+  });
+  const qIds = new Set();
+  if(!Array.isArray(p.questions) || !p.questions.length) e.push('"questions" must be a list with at least one question.');
+  else p.questions.forEach((q,i)=>{
+    const at = "questions[" + i + "]" + (q && typeof q.id === "string" ? " (" + q.id.slice(0,40) + ")" : "");
+    if(!q || typeof q !== "object" || !ID_RE.test(q.id || "")) { e.push(at + ' needs a valid "id".'); return; }
+    if(/^X\d+$/.test(q.id)) e.push(at + ': ids like X101 are kept for questions added during an audit.');
+    if(qIds.has(q.id)) e.push('Question id "' + q.id + '" is used twice.'); qIds.add(q.id);
+    if(!secIds.has(q.section)) e.push(at + ' refers to section "' + q.section + '", which does not exist.');
+    if(!isStr(q.text, 4000)) e.push(at + ' needs "text".');
+    if(!optStr(q.ref, 60)) e.push(at + ' "ref" must be text up to 60 characters.');
+    ["title"].forEach(k=>{ if(!optStr(q[k], 300)) e.push(at + ' "' + k + '" must be text up to 300 characters.'); });
+    ["evidence","guidance"].forEach(k=>{ if(!optStr(q[k], 4000)) e.push(at + ' "' + k + '" must be text.'); });
+    if(q.scope != null && !scopeIds.has(q.scope)) e.push(at + ' uses scope "' + q.scope + '", which is not listed in "scopeOptions".');
+  });
+  if(p.results != null){
+    if(typeof p.results !== "object" || Array.isArray(p.results)) e.push('"results" must be an object.');
+    else {
+      const seen = {};
+      Object.keys(p.results).forEach(k=>{
+        const o = p.results[k];
+        if(!RESULTS.includes(k)) { e.push('"results" has an unknown key "' + k + '". Allowed: ' + RESULTS.join(", ") + "."); return; }
+        if(!o || typeof o !== "object") { e.push('"results.' + k + '" must be an object.'); return; }
+        if(o.label != null && !isStr(o.label, 40)) e.push('"results.' + k + '.label" must be text up to 40 characters.');
+        if(o.prefix != null && !/^[A-Za-z]{1,6}$/.test(o.prefix)) e.push('"results.' + k + '.prefix" must be 1 to 6 letters.');
+      });
+      FINDINGS.forEach(k=>{ const pf = ((p.results[k]||{}).prefix || DEFAULT_PREFIX[k]).toUpperCase(); if(seen[pf]) e.push('Finding prefix "' + pf + '" is used for both ' + seen[pf] + ' and ' + k + '.'); seen[pf] = k; });
+    }
+  }
+  ["opening","closing"].forEach(k=>{ if(p[k] != null && (!Array.isArray(p[k]) || p[k].length > 40 || p[k].some(t=>!isStr(t, 500)))) e.push('"' + k + '" must be a list of text items.'); });
+  if(e.length > 20) return e.slice(0,20).concat(["…and " + (e.length - 20) + " more problems."]);
+  return e;
+}
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function cleanPack(p){
+  const c = clone(p);
+  c.scopeOptions = Array.isArray(c.scopeOptions) ? c.scopeOptions : [];
+  return c;
+}
+
+/* ================= Prefs and custom packs ================= */
+function loadJSON(key, fallback){ try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }catch(e){ return fallback; } }
+function saveJSON(key, v){ try{ localStorage.setItem(key, JSON.stringify(v)); return true; }catch(e){ return false; } }
+let prefs = Object.assign({cache:true}, loadJSON(PREFS_KEY, {}));
+function savePrefs(){ saveJSON(PREFS_KEY, prefs); }
+let customPacks = (loadJSON(PACKS_KEY, []) || []).filter(p=>validatePack(p).length === 0);
+function allPacks(){ return BUILTIN_PACKS.map(p=>({pack:p, builtin:true})).concat(customPacks.map(p=>({pack:p, builtin:false}))); }
+
+/* ================= State ================= */
+function blankState(){
+  return {app:APP, version:VERSION, pack:null, scope:{},
+    meta:{auditee:"", auditType:AUDIT_TYPES[0], date:"", period:"", auditor:"", team:"", contacts:"", scopeStatement:"",
+      method:"Remote audit by interview, screen share and sampling", tzAuditee:LOCAL_TZ, tzAuditor:LOCAL_TZ, startTime:"09:00"},
+    plan:{opening:15, prep:30, closing:30, openWho:"", closeWho:"", sections:{}, breaks:{}, newDay:{}, dayDates:{}},
+    items:{}, extra:[], removed:[], ticks:{}, timers:{}, current:"start", filter:{results:[], text:"", pending:false}, created:null, updated:null};
+}
+let state = blankState();
+let fileHandle = null, fileName = "", saveTimer = null, lastFileSave = null, dirtySinceFile = false, restoredFromCache = false;
+let activeQ = null, startChoice = null, startErrors = [], startScope = null, lastHandleName = "";
+
+function item(id){ if(!state.items[id]) state.items[id] = {result:"", evidence:"", notes:"", req:"", objev:"", stmt:""}; return state.items[id]; }
+function pk(){ return state.pack; }
+function L(r){ if(!r) return "Not audited"; const o = pk() && pk().results && pk().results[r]; return (o && o.label) || r; }
+function P(r){ const o = pk() && pk().results && pk().results[r]; return ((o && o.prefix) || DEFAULT_PREFIX[r] || "").toUpperCase(); }
+function sec(id){ return pk() ? pk().sections.find(s=>s.id===id) : null; }
+function scopeOn(id){ if(!id) return true; const o = pk().scopeOptions.find(x=>x.id===id); if(o && o.required) return true; return !!state.scope[id]; }
+function sectionInScope(s){ return !!s && scopeOn(s.scope); }
+function refLabel(q){ const s = sec(q.section); return (s && s.refLabel) || pk().refLabel || "Ref"; }
+function refText(q){ return q.ref ? refLabel(q) + " " + q.ref : q.id; }
+function view(q, builtin){
+  const it = state.items[q.id];
+  const text = builtin ? ((it && it.qText) || q.text) : q.text;
+  const ev = builtin && it && it.evHint ? it.evHint : (q.evidence || "");
+  return {id:q.id, ref:q.ref || "", section:q.section, title:q.title || "", text, evidence:ev, guidance:q.guidance || "",
+    builtin, tailored: builtin && !!(it && (it.qText || it.evHint)), origText:q.text, origEv:q.evidence || ""};
+}
+function allQuestions(){
+  if(!pk()) return [];
+  const rm = new Set(state.removed), out = [];
+  pk().sections.forEach(s=>{
+    if(!sectionInScope(s)) return;
+    pk().questions.forEach(q=>{ if(q.section===s.id && scopeOn(q.scope) && !rm.has(q.id)) out.push(view(q, true)); });
+    state.extra.forEach(q=>{ if(q.section===s.id && !rm.has(q.id)) out.push(view(q, false)); });
+  });
+  return out;
+}
+function everyQuestion(){ return pk() ? pk().questions.map(q=>view(q,true)).concat(state.extra.map(q=>view(q,false))) : []; }
+function qById(id){ return allQuestions().find(q=>q.id===id); }
+
+/* ================= Time ================= */
+const fmtCache = new Map();
+function validTz(tz){ if(typeof tz !== "string" || !tz) return false; try{ new Intl.DateTimeFormat("en",{timeZone:tz}); return true; }catch(e){ return false; } }
+function dtf(tz){ let f = fmtCache.get(tz); if(!f){ f = new Intl.DateTimeFormat("en-CA",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"}); fmtCache.set(tz,f); } return f; }
+function partsAt(tz, ms){
+  const o = {}; dtf(tz).formatToParts(new Date(ms)).forEach(p=>o[p.type]=p.value);
+  const hh = o.hour === "24" ? "00" : o.hour;
+  return {date:o.year+"-"+o.month+"-"+o.day, hm:hh+":"+o.minute, y:+o.year, mo:+o.month, d:+o.day, h:+hh, mi:+o.minute, s:+o.second};
+}
+function tzOffset(tz, ms){ const p = partsAt(tz, ms); return Date.UTC(p.y, p.mo-1, p.d, p.h, p.mi, p.s) - Math.floor(ms/1000)*1000; }
+function wallToUtc(dateStr, minutes, tz){
+  const [y,m,d] = dateStr.split("-").map(Number);
+  const guess = Date.UTC(y, m-1, d) + minutes*60000;
+  const off = tzOffset(tz, guess); let ms = guess - off;
+  const off2 = tzOffset(tz, ms); if(off2 !== off) ms = guess - off2;
+  return ms;
+}
+function tzA(){ return canonTz(validTz(state.meta.tzAuditee) ? state.meta.tzAuditee : LOCAL_TZ); }
+function tzB(){ return canonTz(validTz(state.meta.tzAuditor) ? state.meta.tzAuditor : LOCAL_TZ); }
+const TZ_NAMES = {"Asia/Calcutta":"Asia/Kolkata","Asia/Saigon":"Asia/Ho Chi Minh","Asia/Katmandu":"Asia/Kathmandu","Asia/Rangoon":"Asia/Yangon","Europe/Kiev":"Europe/Kyiv","America/Godthab":"America/Nuuk","America/Buenos_Aires":"America/Argentina/Buenos Aires","America/Indianapolis":"America/Indiana/Indianapolis"};
+function tzLabel(tz){ return (TZ_NAMES[tz] || tz).replace(/_/g," "); }
+function canonTz(tz){ try{ return new Intl.DateTimeFormat("en",{timeZone:tz}).resolvedOptions().timeZone; }catch(e){ return tz; } }
+function city(tz){ return tzLabel(tz).split("/").pop(); }
+function mins(hm){ const m = /^(\d{1,2}):(\d{2})$/.exec(hm||""); return m ? (+m[1])*60 + (+m[2]) : 540; }
+function fmt(m){ m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,"0") + ":" + String(m%60).padStart(2,"0"); }
+function addDays(ds, n){ const [y,m,d] = ds.split("-").map(Number); return new Date(Date.UTC(y, m-1, d+n)).toISOString().slice(0,10); }
+function isDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(s||""); }
+function num(v, d){ v = Number(v); return Number.isFinite(v) && v >= 0 ? Math.min(v, 1440) : d; }
+function mmss(ms){ const neg = ms<0; ms = Math.abs(ms); const s = Math.floor(ms/1000); return (neg?"-":"") + Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function dayDate(d){ const pl = state.plan; if(pl.dayDates && isDate(pl.dayDates[d])) return pl.dayDates[d]; return isDate(state.meta.date) ? addDays(state.meta.date, d) : ""; }
+
+function sessions(){
+  if(!pk()) return [];
+  const pl = state.plan, out = [], start = mins(state.meta.startTime);
+  let day = 0, t = start;
+  const push = (o, len)=>{ if(o.id !== "open" && pl.newDay[o.id] && out.length){ day++; t = start; } out.push(Object.assign(o, {day, start:t, end:t+len, len})); t += len; };
+  push({id:"open", name:"Opening meeting", kind:"ticks", who:pl.openWho||""}, num(pl.opening, 15));
+  pk().sections.filter(sectionInScope).forEach(s=>{
+    const ps = pl.sections[s.id] || {};
+    push({id:s.id, name:s.name, kind:"questions", who: ps.who != null ? ps.who : (s.who||""), group:s.group||"", sec:s}, num(ps.minutes, s.minutes != null ? s.minutes : 30));
+    const b = num(pl.breaks[s.id], 0);
+    if(b > 0){ out.push({id:"brk-"+s.id, name:"Break", kind:"break", who:"", day, start:t, end:t+b, len:b}); t += b; }
+  });
+  push({id:"prep", name:"Auditor review of findings", kind:"summary", who:"Auditor only"}, num(pl.prep, 30));
+  push({id:"close", name:"Closing meeting", kind:"ticks", who:pl.closeWho||""}, num(pl.closing, 30));
+  return out;
+}
+function sessionById(id){ return sessions().find(s=>s.id===id); }
+function altTimes(s){
+  const A = tzA(), B = tzB(); if(A === B) return "";
+  const ds = dayDate(s.day) || partsAt(A, Date.now()).date;
+  const a = partsAt(B, wallToUtc(ds, s.start, A)), b = partsAt(B, wallToUtc(ds, s.end, A));
+  return a.hm + "–" + b.hm + (a.date !== ds ? (a.date > ds ? " (+1 day)" : " (−1 day)") : "");
+}
+function agendaNow(){
+  if(!pk()) return null;
+  const p = partsAt(tzA(), Date.now()), n = mins(p.hm);
+  const s = sessions().find(s=>dayDate(s.day) === p.date && n >= s.start && n < s.end);
+  return s ? s.id : null;
+}
+function autoPlan(){
+  const pl = state.plan; pl.newDay = {}; pl.breaks = {}; pl.dayDates = {};
+  const CAP = 420; let used = num(pl.opening,15), lunch = false, first = true;
+  pk().sections.filter(sectionInScope).forEach(s=>{
+    const ps = pl.sections[s.id] || {}; const m = num(ps.minutes, s.minutes != null ? s.minutes : 30);
+    if(!first && used + m > CAP){ pl.newDay[s.id] = true; used = 0; lunch = false; }
+    first = false; used += m;
+    if(!lunch && used >= 180){ pl.breaks[s.id] = 30; lunch = true; }
+  });
+  if(used + num(pl.prep,30) + num(pl.closing,30) > CAP + 90) pl.newDay.prep = true;
+}
+
+/* ================= Persistence ================= */
+function touch(){
+  state.updated = new Date().toISOString();
+  dirtySinceFile = true;
+  clearTimeout(saveTimer); saveTimer = setTimeout(persist, 700);
+  renderStatus();
+}
+function persist(){ cacheLocal(); if(fileHandle) writeFile(); else renderStatus(); }
+// The browser copy never holds screenshots (they would overflow it). Screenshots live only in the audit file.
+function stripImages(k, v){ return (k==="data" && typeof v==="string" && v.startsWith("data:image")) ? undefined : v; }
+function cacheLocal(){ if(!prefs.cache || !pk()) return; try{ localStorage.setItem(CACHE_KEY, JSON.stringify(state, stripImages)); }catch(e){} }
+function clearCache(){ try{ localStorage.removeItem(CACHE_KEY); }catch(e){} kvDel("lastFile"); lastHandleName = ""; }
+function shotCount(){ let n=0; for(const k in state.items){ n += (state.items[k].shots||[]).length; } return n; }
+async function writeFile(){
+  if(!fileHandle) return;
+  try{
+    const w = await fileHandle.createWritable();
+    await w.write(JSON.stringify(state, null, 2));
+    await w.close();
+    lastFileSave = new Date(); dirtySinceFile = false;
+  }catch(e){
+    fileHandle = null;
+    alert("Could not save to the file: " + e.message + "\nUse Export backup now so you don't lose work, then reopen the file.");
+  }
+  renderStatus();
+}
+function renderStatus(){
+  const s = document.getElementById("saveStatus");
+  s.className = "status";
+  if(!pk()){ s.classList.add("good"); s.textContent = "No audit open"; return; }
+  if(fileHandle){
+    if(dirtySinceFile){ s.classList.add("warn"); s.textContent = "Saving to " + fileName + "…"; }
+    else { s.classList.add("good"); s.textContent = "Saved to " + fileName + (lastFileSave ? " at " + lastFileSave.toLocaleTimeString() : ""); }
+  } else {
+    const n = shotCount();
+    s.textContent = n ? ("Not saved: " + n + " screenshot" + (n>1?"s":"") + " will be lost on reload. " + (fsSupported ? "Click New audit file" : "Export backup now"))
+      : (fsSupported ? "Not saved to a file. Click New audit file" : "This browser can't auto-save to a file. Use Export backup often");
+  }
+}
+function sanitizeState(o){
+  if(!o || typeof o !== "object") return "That file is not valid JSON data.";
+  if(o.app === "agilerank-iso9001-audit") return "This file comes from the AgileRank-only version of the tool. Open it in that version.";
+  if(o.app !== APP) return "This isn't an Audit Workbench file.";
+  if(o.version !== VERSION) return "This file was made by version " + o.version + " of Audit Workbench, which this page can't read.";
+  if(!o.pack) return "The file has no standard pack inside it.";
+  const errs = validatePack(o.pack);
+  if(errs.length) return "The standard pack inside the file has problems:\n- " + errs.slice(0,6).join("\n- ");
+  if(!o.items || typeof o.items !== "object") return "The file has no audit results in it.";
+  return "";
+}
+function loadState(o){
+  const b = blankState();
+  state = Object.assign(b, o);
+  state.pack = cleanPack(o.pack);
+  state.meta = Object.assign(blankState().meta, o.meta || {});
+  for(const k in state.meta) if(typeof state.meta[k] !== "string") state.meta[k] = String(state.meta[k] == null ? "" : state.meta[k]);
+  const pl = o.plan || {}; const bp = blankState().plan;
+  state.plan = {opening:num(pl.opening,bp.opening), prep:num(pl.prep,bp.prep), closing:num(pl.closing,bp.closing), openWho:String(pl.openWho||""), closeWho:String(pl.closeWho||""),
+    sections: pl.sections && typeof pl.sections==="object" ? pl.sections : {}, breaks: pl.breaks && typeof pl.breaks==="object" ? pl.breaks : {},
+    newDay: pl.newDay && typeof pl.newDay==="object" ? pl.newDay : {}, dayDates: pl.dayDates && typeof pl.dayDates==="object" ? pl.dayDates : {}};
+  state.scope = {}; (state.pack.scopeOptions||[]).forEach(x=>{ state.scope[x.id] = !!(o.scope && o.scope[x.id]); });
+  const secIds = new Set(state.pack.sections.map(s=>s.id));
+  state.extra = Array.isArray(o.extra) ? o.extra.filter(x=>x && /^X\d+$/.test(x.id) && secIds.has(x.section) && typeof x.text==="string").map(x=>({id:x.id, ref:String(x.ref||""), section:x.section, text:x.text, evidence:String(x.evidence||"")})) : [];
+  state.removed = Array.isArray(o.removed) ? o.removed.filter(x=>typeof x==="string") : [];
+  const f = o.filter || {}; state.filter = {results:Array.isArray(f.results)?f.results.filter(x=>typeof x==="string"):[], text:typeof f.text==="string"?f.text:"", pending:!!f.pending};
+  state.ticks = o.ticks && typeof o.ticks==="object" ? o.ticks : {}; state.timers = o.timers && typeof o.timers==="object" ? o.timers : {};
+  for(const k in state.items){ const it = state.items[k]; if(!it || typeof it !== "object"){ delete state.items[k]; continue; }
+    it.shots = Array.isArray(it.shots) ? it.shots.filter(x=>x && typeof x.data==="string" && /^data:image\/(jpeg|png|webp);base64,/.test(x.data)) : []; }
+  const valid = ["start","setup","plan","all","summary"].concat(sessions().map(s=>s.id));
+  if(!valid.includes(state.current)) state.current = "setup";
+}
+async function openHandle(h){
+  const o = JSON.parse(await (await h.getFile()).text());
+  const err = sanitizeState(o);
+  if(err){ alert(err); return false; }
+  loadState(o);
+  if((await h.requestPermission({mode:"readwrite"})) !== "granted"){ alert("Write permission was not granted, so changes won't save to the file. Use Export backup."); fileHandle = null; }
+  else { fileHandle = h; fileName = h.name; lastFileSave = new Date(); dirtySinceFile = false; rememberHandle(h); }
+  cacheLocal(); restoredFromCache = false;
+  renderAll();
+  return true;
+}
+async function newAuditFile(){
+  if(!fsSupported){ alert("This browser can't save directly to a file. Use Chrome or Edge, or use Export backup regularly."); return; }
+  if(!pk()){ alert("Start an audit first."); return; }
+  if(restoredFromCache && !confirm("These notes came from the browser's copy and have no screenshots. If you already have an audit file, use Open audit file instead.\n\nCreate a new file anyway?")) return;
+  try{
+    const h = await window.showSaveFilePicker({suggestedName: fname((state.meta.auditee || "Audit") + " " + pk().name + " audit") + ".json",
+      types:[{description:"Audit file", accept:{"application/json":[".json"]}}]});
+    restoredFromCache = false; fileHandle = h; fileName = h.name; rememberHandle(h); await writeFile(); renderAll();
+  }catch(e){ if(e.name !== "AbortError") alert(e.message); }
+}
+document.getElementById("btnNew").onclick = newAuditFile;
+async function openAuditFile(){
+  if(!fsSupported){ alert("This browser can't open files for auto-save. Use Import backup instead."); return; }
+  try{
+    const [h] = await window.showOpenFilePicker({types:[{description:"Audit file", accept:{"application/json":[".json"]}}]});
+    if(pk() && fileHandle && !confirm("Close " + fileName + " and open " + h.name + "? " + fileName + " stays as it is.")) return;
+    clearTimeout(saveTimer); if(fileHandle && dirtySinceFile) await writeFile();
+    await openHandle(h);
+  }catch(e){ if(e.name !== "AbortError") alert("Could not open: " + e.message); }
+}
+document.getElementById("btnOpen").onclick = openAuditFile;
+
+/* Remember the last audit file (only the file handle, never its contents) so it can be reopened with one click. */
+function idb(){ return new Promise((res, rej)=>{ try{ const r = indexedDB.open("audit-workbench", 1); r.onupgradeneeded = ()=>r.result.createObjectStore("kv"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); }catch(e){ rej(e); } }); }
+async function kvSet(k, v){ try{ const db = await idb(); await new Promise((res, rej)=>{ const t = db.transaction("kv","readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = res; t.onerror = ()=>rej(t.error); }); db.close(); }catch(e){} }
+async function kvGet(k){ try{ const db = await idb(); const v = await new Promise((res, rej)=>{ const t = db.transaction("kv","readonly"); const r = t.objectStore("kv").get(k); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); }); db.close(); return v; }catch(e){ return null; } }
+async function kvDel(k){ try{ const db = await idb(); await new Promise((res)=>{ const t = db.transaction("kv","readwrite"); t.objectStore("kv").delete(k); t.oncomplete = res; t.onerror = res; }); db.close(); }catch(e){} }
+function rememberHandle(h){ if(!prefs.cache) return; lastHandleName = h.name; kvSet("lastFile", h); }
+async function reopenLast(){
+  const h = await kvGet("lastFile");
+  if(!h || typeof h.requestPermission !== "function"){ alert("No recent audit file is remembered in this browser."); lastHandleName = ""; renderView(); return; }
+  try{
+    if((await h.requestPermission({mode:"readwrite"})) !== "granted"){ alert("Permission to open " + h.name + " was not given."); return; }
+    await openHandle(h);
+  }catch(e){ alert("Could not reopen " + h.name + ": " + e.message + "\nUse Open audit file instead."); }
+}
+
+function download(name, text, type){
+  const blob = text instanceof Blob ? text : new Blob([text], {type});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function stamp(){ const d = new Date(); const p = n=>String(n).padStart(2,"0"); return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+p(d.getMinutes()); }
+function fname(s){ return String(s).replace(/[\/\\:]+/g,"-").replace(/[^\p{L}\p{N} ._-]+/gu,"").replace(/\s+/g," ").trim().slice(0,120) || "Audit"; }
+function typeShort(){ return state.meta.auditType.replace(/\s*\(.*\)\s*/g," ").trim().toLowerCase(); }
+function base(){ return fname((state.meta.auditee || "Audit") + " " + (pk() ? pk().name : "")); }
+document.getElementById("btnExport").onclick = ()=>{ if(!pk()) return alert("No audit open."); download(base() + " audit backup " + stamp() + ".json", JSON.stringify(state, null, 2), "application/json"); };
+document.getElementById("btnImport").onclick = ()=> document.getElementById("fileImport").click();
+document.getElementById("fileImport").onchange = async (ev)=>{
+  const f = ev.target.files[0]; ev.target.value = ""; if(!f) return;
+  try{
+    const o = JSON.parse(await f.text());
+    if(o && o.format === PACK_FORMAT){ alert(f.name + " is a standard pack, not an audit. Load it on the Start page with Load a standard pack."); return; }
+    const err = sanitizeState(o); if(err){ alert(f.name + ": " + err); return; }
+    const msg = "Load " + f.name + "?\n\n" + (fileHandle ? "Your open audit file (" + fileName + ") will be closed first and left exactly as it is. " : "") +
+      "The loaded data is not saved to any file until you click New audit file.\n\nTo keep working in this file directly, cancel and use Open audit file instead.";
+    if(!confirm(msg)) return;
+    clearTimeout(saveTimer); fileHandle = null; fileName = ""; restoredFromCache = false;
+    loadState(o); cacheLocal(); dirtySinceFile = true; renderAll();
+  }catch(e){ alert("Could not read that file: " + e.message); }
+};
+function csvCell(v){ v = v==null ? "" : String(v); if(/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+function toCsv(rows){ return "\ufeff" + rows.map(r=>r.map(csvCell).join(",")).join("\r\n"); }
+document.getElementById("btnCsv").onclick = ()=>{
+  if(!pk()) return alert("No audit open.");
+  const refs = findingRefs();
+  const head = ["ID","Ref","Section","Title","Question","Expected evidence","Result","Finding ref","Evidence seen","Notes","Requirement","Objective evidence","Finding statement","Screenshots","Evidence pending","Pending: what","Pending: from","Pending: due"];
+  const rows = allQuestions().map(q=>{ const it = item(q.id); const s = sec(q.section);
+    const sh = (it.shots||[]).map((x,i)=>shotName(q.id,i) + (x.caption ? " (" + x.caption + ")" : "")).join("; ");
+    return [q.id, q.ref, s ? s.name : q.section, q.title, q.text, q.evidence, L(it.result), refs[q.id]||"", it.evidence, it.notes, it.req, it.objev, it.stmt, sh, it.pending?"Yes":"", it.pendWhat||"", it.pendFrom||"", it.pendDue||""]; });
+  download(base() + " audit results " + stamp() + ".csv", toCsv([head].concat(rows)), "text/csv");
+};
+window.addEventListener("beforeunload", e=>{ cacheLocal(); if(pk() && (dirtySinceFile || !fileHandle)){ e.preventDefault(); e.returnValue = ""; } });
+
+/* ================= Standard packs ================= */
+let packTarget = "start";
+document.getElementById("filePack").onchange = async (ev)=>{
+  const f = ev.target.files[0]; ev.target.value = ""; if(!f) return;
+  let p;
+  try{ p = JSON.parse(await f.text()); }catch(e){ startErrors = [f.name + " is not valid JSON: " + e.message]; renderView(); return; }
+  if(p && p.app === APP){ startErrors = [f.name + " is an audit file, not a standard pack. Use Open audit file or Import backup."]; renderView(); return; }
+  const errs = validatePack(p);
+  if(errs.length){ startErrors = [f.name + " can't be used as a standard pack:"].concat(errs); renderView(); return; }
+  p = cleanPack(p);
+  const clash = BUILTIN_PACKS.find(b=>b.id===p.id);
+  if(clash){ p.id = p.id.slice(0,33) + "-custom"; }
+  customPacks = customPacks.filter(c=>c.id !== p.id).concat([p]);
+  if(!saveJSON(PACKS_KEY, customPacks)) alert("The pack is loaded for now, but this browser couldn't remember it for next time.");
+  startErrors = []; startChoice = p.id; startScope = null; renderView();
+};
+function packTemplate(){
+  return {format:PACK_FORMAT, id:"my-standard", name:"My standard", title:"Full title of the standard or framework", version:"1.0.0",
+    description:"One line shown on the start page.", notice:"Where the questions come from, and any copyright note.", refLabel:"Clause",
+    scopeOptions:[{id:"core", label:"Core requirements", required:true, default:true}, {id:"optional-part", label:"Optional part", description:"Turn on if the auditee has this part in scope.", default:false}],
+    results:{"Minor NC":{label:"Minor nonconformity", prefix:"MIN"}, "Major NC":{label:"Major nonconformity", prefix:"MAJ"}},
+    opening:["Introductions","Scope and criteria confirmed"], closing:["Findings presented","Next steps agreed"],
+    sections:[{id:"s1", name:"Section 1 Governance", minutes:30, group:"Core requirements", scope:"core", who:"Management"},
+      {id:"s2", name:"Section 2 Optional part", minutes:20, group:"Optional", scope:"optional-part", refLabel:"Control"}],
+    questions:[{id:"Q1", ref:"1.1", section:"s1", title:"Policy", text:"Is there an approved policy, and is it communicated?", evidence:"Policy document; approval record", guidance:"Optional hint shown under the question."},
+      {id:"Q2", ref:"1.2", section:"s1", text:"Are roles and responsibilities assigned?", evidence:"Organization chart"},
+      {id:"Q3", ref:"2.1", section:"s2", text:"Question that only appears when the optional part is in scope.", evidence:""}]};
+}
+function downloadPack(p, name){ download(fname(name || p.name) + " pack.json", JSON.stringify(p, null, 2), "application/json"); }
+function packFromAudit(){
+  const name = prompt("Name for the new pack. It will contain this audit's questions with your edits and added questions, without removed questions and without any results or notes.\n\nCheck the questions don't contain client-confidential details before you share the pack.", pk().name + " (tailored)");
+  if(!name || !name.trim()) return;
+  const p = clone(pk()), rm = new Set(state.removed);
+  p.id = (fname(name).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "tailored").slice(0,40);
+  p.name = name.trim().slice(0,120); p.version = "1.0.0"; p.description = "Tailored from " + pk().name + " on " + new Date().toISOString().slice(0,10) + ".";
+  p.questions = p.questions.filter(q=>!rm.has(q.id)).map(q=>{ const it = state.items[q.id]; const o = Object.assign({}, q); if(it && it.qText) o.text = it.qText; if(it && it.evHint) o.evidence = it.evHint; return o; });
+  state.extra.filter(x=>!rm.has(x.id)).forEach(x=>{
+    const nq = {id:"ADD-" + x.id.slice(1), section:x.section, text:x.text}; if(x.ref) nq.ref = x.ref; if(x.evidence) nq.evidence = x.evidence;
+    let idx = -1; p.questions.forEach((q,i)=>{ if(q.section===x.section) idx = i; });
+    if(idx < 0){ const order = p.sections.map(s=>s.id); idx = p.questions.findIndex(q=>order.indexOf(q.section) > order.indexOf(x.section)) - 1; if(idx < -1) idx = p.questions.length - 1; }
+    p.questions.splice(idx + 1, 0, nq);
+  });
+  const errs = validatePack(p);
+  if(errs.length){ alert("Could not build the pack:\n- " + errs.join("\n- ")); return; }
+  downloadPack(p);
+}
+
+/* ================= Screenshots ================= */
+function shotName(qid, i){ return qid + " " + (i+1) + ".jpg"; }
+function cardEl(id){ return document.querySelector('.card[data-q="' + CSS.escape(id) + '"]'); }
+function refreshCard(id){ const el = cardEl(id); const q = qById(id); if(el && q) el.replaceWith(card(q)); renderStatus(); }
+function compressImage(file){
+  return new Promise((resolve, reject)=>{
+    if(!file || !/^image\//.test(file.type)) return reject(new Error("That isn't an image file."));
+    const r = new FileReader();
+    r.onerror = ()=>reject(new Error("Could not read the image."));
+    r.onload = ()=>{
+      const img = new Image();
+      img.onerror = ()=>reject(new Error("Could not open the image."));
+      img.onload = ()=>{
+        const max = 1920, k = Math.min(1, max / img.naturalWidth);
+        const w = Math.max(1, Math.round(img.naturalWidth*k)), hh = Math.max(1, Math.round(img.naturalHeight*k));
+        const cv = document.createElement("canvas"); cv.width = w; cv.height = hh;
+        const x = cv.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0,0,w,hh); x.drawImage(img,0,0,w,hh);
+        resolve(cv.toDataURL("image/jpeg", 0.86));
+      };
+      img.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+async function addShots(qid, files){
+  const it = item(qid); it.shots = it.shots || [];
+  const added = [];
+  for(const f of files){
+    try{ const data = await compressImage(f); const s = {id:Date.now()+"-"+Math.random().toString(36).slice(2,7), data, caption:"", at:new Date().toISOString(), redacted:false}; it.shots.push(s); added.push(s); }
+    catch(e){ alert(e.message); }
+  }
+  if(!added.length) return;
+  touch(); refreshCard(qid); renderNav();
+  for(const s of added){ await redact(qid, s, true); }
+}
+document.addEventListener("paste", e=>{
+  const files = [...((e.clipboardData && e.clipboardData.items) || [])].filter(i=>i.kind==="file" && i.type.startsWith("image/")).map(i=>i.getAsFile());
+  if(!files.length) return;
+  e.preventDefault();
+  if(!activeQ || !qById(activeQ)){ alert("Click the question card the screenshot belongs to, then paste again."); return; }
+  addShots(activeQ, files);
+});
+function closeOverlay(){ const o = document.getElementById("overlay"); if(o) o.remove(); document.onkeydown = null; }
+function viewShot(s){
+  closeOverlay();
+  const ov = h("div",{class:"overlay",id:"overlay",onclick:closeOverlay}, h("img",{src:s.data,alt:s.caption||"Screenshot"}),
+    h("div",{class:"ovbar"}, s.caption||"", h("span",{class:"note",style:"color:#cbd2dc"},"Click anywhere or press Esc to close")));
+  document.body.append(ov); document.onkeydown = e=>{ if(e.key==="Escape") closeOverlay(); };
+}
+function redact(qid, s, isNew){
+  return new Promise(resolve=>{
+    closeOverlay();
+    const img = new Image();
+    img.onload = ()=>{
+      const cv = h("canvas"); cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+      const x = cv.getContext("2d"); const rects = []; let drag = null;
+      const draw = ()=>{ x.drawImage(img,0,0); x.fillStyle="#000"; rects.forEach(r=>x.fillRect(r[0],r[1],r[2],r[3]));
+        if(drag){ x.fillStyle="rgba(0,0,0,.6)"; x.fillRect(drag[0],drag[1],drag[2],drag[3]); x.strokeStyle="#ff3b3b"; x.lineWidth=Math.max(2,cv.width/600); x.strokeRect(drag[0],drag[1],drag[2],drag[3]); } };
+      const pt = e=>{ const b = cv.getBoundingClientRect(); return [(e.clientX-b.left)*cv.width/b.width, (e.clientY-b.top)*cv.height/b.height]; };
+      let start = null;
+      cv.onmousedown = e=>{ start = pt(e); drag = [start[0],start[1],0,0]; };
+      cv.onmousemove = e=>{ if(!start) return; const p = pt(e); drag = [Math.min(start[0],p[0]), Math.min(start[1],p[1]), Math.abs(p[0]-start[0]), Math.abs(p[1]-start[1])]; draw(); };
+      cv.onmouseup = ()=>{ if(drag && drag[2]>3 && drag[3]>3) rects.push(drag); start=null; drag=null; draw(); };
+      cv.onmouseleave = ()=>{ if(start){ cv.onmouseup(); } };
+      const done = save=>{
+        if(save && rects.length){ drag=null; draw(); s.data = cv.toDataURL("image/jpeg", 0.86); s.redacted = true; touch(); refreshCard(qid); }
+        closeOverlay(); resolve();
+      };
+      const ov = h("div",{class:"overlay",id:"overlay"},
+        h("div",{class:"ovbar"}, h("b",null, isNew ? "Check this screenshot for personal or sensitive data" : "Redact screenshot"),
+          h("span",{style:"color:#cbd2dc"},"Drag boxes over anything that must not be kept: personal data, customer data, credentials, meeting links.")),
+        cv,
+        h("div",{class:"ovbar"},
+          h("button",{class:"btn",onclick:()=>{ rects.pop(); draw(); }},"Undo box"),
+          isNew ? h("button",{class:"btn",onclick:()=>{ const it=item(qid); it.shots=it.shots.filter(z=>z!==s); touch(); refreshCard(qid); renderNav(); closeOverlay(); resolve(); }},"Discard screenshot")
+                : h("button",{class:"btn",onclick:()=>done(false)},"Cancel"),
+          h("button",{class:"btn primary",onclick:()=>done(true)}, isNew ? "Keep screenshot" : "Save redactions")));
+      document.body.append(ov); draw();
+      document.onkeydown = e=>{ if(e.key==="Escape" && !isNew) done(false); if((e.ctrlKey||e.metaKey) && e.key==="z"){ rects.pop(); draw(); } };
+    };
+    img.src = s.data;
+  });
+}
+function dataToBlob(d){ const i = d.indexOf(","); const bin = atob(d.slice(i+1)); const u = new Uint8Array(bin.length); for(let j=0;j<bin.length;j++) u[j]=bin.charCodeAt(j); return new Blob([u],{type:d.slice(5,d.indexOf(";"))}); }
+document.getElementById("btnShots").onclick = async ()=>{
+  if(!pk()) return alert("No audit open.");
+  const list = [];
+  allQuestions().forEach(q=>(item(q.id).shots||[]).forEach((s,i)=>list.push({q, s, name:shotName(q.id,i)})));
+  if(!list.length){ alert("No screenshots yet."); return; }
+  const index = toCsv([["File","Question","Ref","Result","Caption","Redacted","Added"]].concat(list.map(x=>[x.name,x.q.id,x.q.ref,L(item(x.q.id).result),x.s.caption,x.s.redacted?"Yes":"No",x.s.at])));
+  if(typeof window.showDirectoryPicker === "function"){
+    try{
+      const dir = await window.showDirectoryPicker({mode:"readwrite"});
+      for(const x of list){ const fh = await dir.getFileHandle(x.name,{create:true}); const w = await fh.createWritable(); await w.write(dataToBlob(x.s.data)); await w.close(); }
+      const fh = await dir.getFileHandle("screenshot index.csv",{create:true}); const w = await fh.createWritable(); await w.write(index); await w.close();
+      alert("Saved " + list.length + " screenshot" + (list.length>1?"s":"") + " and screenshot index.csv to " + dir.name + ".");
+    }catch(e){ if(e.name!=="AbortError") alert("Could not save: " + e.message); }
+  } else {
+    if(!confirm("This browser will download " + list.length + " separate files. Continue?")) return;
+    list.forEach((x,i)=>setTimeout(()=>download(x.name, dataToBlob(x.s.data)), i*300));
+    setTimeout(()=>download("screenshot index.csv", index, "text/csv"), list.length*300);
+  }
+};
+
+/* ================= DOM helper ================= */
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  if(attrs) for(const k in attrs){
+    const v = attrs[k];
+    if(k==="class") e.className=v; else if(k.startsWith("on")) e[k]=v;
+    else if(k==="value") e.value=v; else if(k==="checked") e.checked=v;
+    else if(v!==false && v!=null) e.setAttribute(k, v===true?"":v);
+  }
+  kids.flat(Infinity).forEach(c=>{ if(c==null||c===false) return; e.append(c.nodeType?c:document.createTextNode(String(c))); });
+  return e;
+}
+function ta(val, set, rows){ const t = h("textarea",{rows:rows}); t.value = val||""; t.oninput = ()=>{ set(t.value); touch(); }; return t; }
+function inp(val, set, attrs){ const i = h("input", Object.assign({type:"text"}, attrs||{})); i.value = val==null ? "" : val; i.oninput = ()=>{ set(i.value); touch(); }; return i; }
+function tzSelect(val, set){
+  let list = []; try{ list = Intl.supportedValuesOf("timeZone").slice(); }catch(e){}
+  if(!list.includes("UTC")) list.push("UTC");
+  const v = canonTz(val);
+  if(v && !list.includes(v)) list.push(v);
+  list.sort((a,b)=>tzLabel(a).localeCompare(tzLabel(b)));
+  const s = h("select", null, list.map(z=>h("option",{value:z}, tzLabel(z))));
+  s.value = v; s.onchange = ()=>set(s.value);
+  return s;
+}
+function go(id){ state.current = id; touch(); renderAll(); document.querySelector("main").scrollTop = 0; }
+
+/* ================= Rendering ================= */
+function sessionQs(sid){ return allQuestions().filter(q=>q.section===sid); }
+function progress(sid){ const qs = sessionQs(sid); if(!qs.length) return null; const d = qs.filter(q=>item(q.id).result).length; return [d, qs.length]; }
+function renderHeader(){
+  document.getElementById("hTitle").textContent = pk() ? ((state.meta.auditee || "Untitled audit") + " · " + pk().name) : "Audit Workbench";
+  document.getElementById("hSub").textContent = pk() ? (state.meta.auditType + (state.meta.date ? " · " + state.meta.date : "") + " · offline, no network access") : "Offline audit tool. No network access. Your data stays in a file on this computer.";
+  document.title = pk() ? (state.meta.auditee || "Audit") + " · " + pk().name + " · Audit Workbench" : "Audit Workbench";
+  const c = document.getElementById("clocks"); c.innerHTML = "";
+  const zones = pk() ? [[tzA(),"Auditee"],[tzB(),"Auditor"]] : [[LOCAL_TZ,"Local"]];
+  if(zones.length===2 && zones[0][0]===zones[1][0]) zones.pop();
+  zones.forEach(([z,role])=>c.append(h("div",{class:"clock",title:role+" time zone: "+tzLabel(z)}, city(z), h("b",{"data-tz":z},"--:--"))));
+  tickClocks();
+}
+function renderNav(){
+  const nav = document.getElementById("nav"); nav.innerHTML = "";
+  if(!pk()){ nav.append(h("div",{class:"navsep"},"Audit Workbench"), navBtn({id:"start", name:"Start"}, null)); return; }
+  const now = agendaNow(), ss = sessions(), multi = ss.some(s=>s.day>0);
+  nav.append(h("div",{class:"navsep"},"Audit"));
+  nav.append(navBtn({id:"setup", name:"Audit details and scope"}, now));
+  nav.append(navBtn({id:"plan", name:"Audit plan and agenda"}, now));
+  nav.append(h("div",{class:"navsep"},"Agenda · " + city(tzA()) + (tzA()!==tzB() ? " (" + city(tzB()) + ")" : "")));
+  let lastDay = -1, lastGroup = null;
+  ss.forEach(s=>{
+    if(multi && s.day !== lastDay){ lastDay = s.day; lastGroup = null; nav.append(h("div",{class:"navsep",style:"color:var(--ink)"},"Day " + (s.day+1) + (dayDate(s.day) ? " · " + dayDate(s.day) : ""))); }
+    if(s.kind==="questions" && s.group && s.group !== lastGroup){ lastGroup = s.group; nav.append(h("div",{class:"navsep",style:"color:var(--accent)"}, s.group)); }
+    if(s.kind!=="questions" && s.kind!=="break" && s.id!=="open") lastGroup = null;
+    nav.append(navBtn(s, now));
+  });
+  nav.append(h("div",{class:"navsep"},"Results"));
+  nav.append(navBtn({id:"all", name:"All questions (" + allQuestions().length + ")"}, now));
+  const pend = allQuestions().filter(q=>item(q.id).pending).length;
+  nav.append(navBtn({id:"summary", name:"Findings and summary" + (pend ? " · " + pend + " pending" : "")}, now));
+  nav.append(h("div",{class:"navsep"},"Other"));
+  nav.append(navBtn({id:"start", name:"Start or switch audit"}, now));
+}
+function navBtn(s, now){
+  const p = s.kind==="questions" ? progress(s.id) : null;
+  const alt = s.start != null ? altTimes(s) : "";
+  const b = h("button",{class:"navitem"+(state.current===s.id?" active":"")+(now===s.id?" now":""), onclick:()=>go(s.id)},
+    s.start != null ? h("div",{class:"t"}, fmt(s.start) + "–" + fmt(s.end) + (alt ? "  (" + alt + ")" : "")) : null,
+    h("div",{class:"n"}, s.name),
+    p ? h("div",{class:"p"}, h("i",{style:"width:" + (p[0]/p[1]*100) + "%"})) : null);
+  if(p) b.title = p[0] + " of " + p[1] + " questions answered";
+  return b;
+}
+function renderAll(){ renderHeader(); renderNav(); renderView(); renderStatus(); }
+function saveBanner(v){
+  if(!fileHandle && restoredFromCache) v.append(h("div",{class:"banner"},
+    "Notes were restored from this browser's copy, without screenshots. Click Open audit file and pick your audit file to get the screenshots back. Don't click New audit file over your existing file."));
+  else if(!fileHandle) v.append(h("div",{class:"banner"},
+    fsSupported ? "This audit isn't saved to a file yet, and screenshots aren't kept anywhere else. Click New audit file (or Open audit file) so everything saves to disk as you type." :
+    "This browser can't auto-save to a file. Click Export backup regularly, or open this tool in Chrome or Edge."));
+}
+function renderView(){
+  const v = document.getElementById("view"); v.innerHTML = "";
+  if(!pk() || state.current==="start") return renderStart(v);
+  if(state.current==="setup") return renderSetup(v);
+  if(state.current==="plan") return renderPlan(v);
+  if(state.current==="summary") return renderSummary(v, false);
+  if(state.current==="all") return renderAllView(v);
+  const s = sessionById(state.current);
+  if(!s){ state.current = "setup"; return renderSetup(v); }
+  saveBanner(v);
+  v.append(sessionHeader(s));
+  if(s.kind==="ticks") return renderTicks(v, s);
+  if(s.kind==="break") return v.append(h("div",{class:"panel"}, h("p",null,"Break. Use it to tidy notes, check the pending evidence list, and review draft findings in Findings and summary.")));
+  if(s.kind==="summary") return renderSummary(v, true);
+  const list = h("div");
+  v.append(filterBar(()=>fillList(list, sessionQs(s.id), false)), list, addQuestion(s));
+  fillList(list, sessionQs(s.id), false);
+}
+
+/* ---------- Start page ---------- */
+function renderStart(v){
+  const wrap = h("div",{class:"hero"});
+  wrap.append(h("h2",null,"Audit Workbench"),
+    h("p",{class:"note"},"A checklist tool for running audits against any standard. It works offline: the page can't make network connections, and your notes save to a file you choose on this computer."));
+  const cont = h("div",{class:"panel"}, h("div",{class:"step"},"Continue an audit"));
+  const row = h("div",{class:"btnrow",style:"margin-top:0"});
+  if(pk()) row.append(h("button",{class:"btn primary",onclick:()=>go("setup")},"Back to " + (state.meta.auditee || "the current audit")));
+  if(lastHandleName && fsSupported) row.append(h("button",{class:"btn" + (pk() ? "" : " primary"),onclick:reopenLast},"Reopen " + lastHandleName));
+  row.append(h("button",{class:"btn",onclick:openAuditFile},"Open audit file"), h("button",{class:"btn",onclick:()=>document.getElementById("fileImport").click()},"Import backup"));
+  cont.append(row);
+  if(!fsSupported) cont.append(h("p",{class:"note"},"This browser can't save straight to a file. Chrome and Edge can; in other browsers use Export backup and Import backup."));
+  wrap.append(cont);
+
+  const packs = allPacks();
+  if(!startChoice || !packs.find(x=>x.pack.id===startChoice)) startChoice = packs.length ? packs[0].pack.id : null;
+  const chosen = (packs.find(x=>x.pack.id===startChoice) || {}).pack;
+  if(chosen && (!startScope || startScope._for !== chosen.id)){ startScope = {_for:chosen.id}; (chosen.scopeOptions||[]).forEach(o=>startScope[o.id] = o.required ? true : !!o.default); }
+  const np = h("div",{class:"panel"}, h("div",{class:"step"},"Start a new audit"), h("h3",null,"1. Standard"));
+  const list = h("div",{class:"packs"});
+  packs.forEach(({pack:p, builtin})=>{
+    const radio = h("input",{type:"radio",name:"pack",checked:p.id===startChoice});
+    const lab = h("label",{class:"pack"+(p.id===startChoice?" on":"")}, radio,
+      h("div",{style:"flex:1"}, h("div",{class:"pn"}, p.name, h("span",{class:"badge"}, builtin ? "built in" : "loaded"), p.version ? h("span",{class:"badge"},"v"+p.version) : null),
+        h("div",{class:"pd"}, (p.description || p.title || "") + " " + p.questions.length + " questions in " + p.sections.length + " sections.")),
+      builtin ? null : h("button",{class:"linkbtn",onclick:e=>{ e.preventDefault(); if(!confirm("Forget the loaded pack " + p.name + " in this browser?")) return; customPacks = customPacks.filter(c=>c.id!==p.id); saveJSON(PACKS_KEY, customPacks); renderView(); }},"Remove"));
+    radio.onchange = ()=>{ startChoice = p.id; startScope = null; renderView(); };
+    list.append(lab);
+  });
+  np.append(list, h("div",{class:"btnrow",style:"margin-top:0"},
+    h("button",{class:"btn",onclick:()=>document.getElementById("filePack").click()},"Load a standard pack (.json)"),
+    chosen ? h("button",{class:"btn",onclick:()=>downloadPack(chosen)},"Download this pack to edit") : null,
+    h("button",{class:"btn",onclick:()=>downloadPack(packTemplate(),"Pack template")},"Download pack template")));
+  if(startErrors.length) np.append(h("div",{class:"errs"}, startErrors[0], h("ul",null, startErrors.slice(1).map(x=>h("li",null,x)))));
+  if(chosen && (chosen.scopeOptions||[]).length){
+    np.append(h("h3",{style:"margin-top:16px"},"2. What's in scope"));
+    const box = h("div",{class:"scopebox"});
+    chosen.scopeOptions.forEach(o=>{
+      const cb = h("input",{type:"checkbox",checked:!!startScope[o.id],disabled:!!o.required});
+      cb.onchange = ()=>{ startScope[o.id] = cb.checked; renderView(); };
+      box.append(h("label",null, cb, h("span",null, o.label, o.required ? h("span",{class:"req"}," (always in scope)") : null, o.description ? h("div",{class:"note"},o.description) : null)));
+    });
+    const tmp = {pack:chosen, scope:startScope};
+    const n = chosen.questions.filter(q=>{ const s = chosen.sections.find(x=>x.id===q.section); const on = id=>!id || (chosen.scopeOptions.find(x=>x.id===id)||{}).required || !!tmp.scope[id]; return on(s.scope) && on(q.scope); }).length;
+    box.append(h("p",{class:"note"}, n + " questions selected."));
+    np.append(box);
+  }
+  const m = {auditee:"", auditType:AUDIT_TYPES[0], date:"", auditor:"", startTime:"09:00", tzAuditee:LOCAL_TZ, tzAuditor:LOCAL_TZ};
+  const fAuditee = h("input",{type:"text",placeholder:"Organization being audited"});
+  const fType = h("select",null, AUDIT_TYPES.map(t=>h("option",{value:t},t)));
+  const fDate = h("input",{type:"date"}); const fAuditor = h("input",{type:"text",placeholder:"Your name"});
+  const fStart = h("input",{type:"time",value:"09:00"});
+  const fTzA = tzSelect(LOCAL_TZ, z=>m.tzAuditee=z), fTzB = tzSelect(LOCAL_TZ, z=>m.tzAuditor=z);
+  np.append(h("h3",{style:"margin-top:16px"}, (chosen && (chosen.scopeOptions||[]).length ? "3" : "2") + ". Audit details"),
+    h("div",{class:"form2"},
+      h("div",null,h("label",null,"Auditee"),fAuditee), h("div",null,h("label",null,"Type of audit"),fType),
+      h("div",null,h("label",null,"Audit date (first day, auditee's date)"),fDate), h("div",null,h("label",null,"Auditor"),fAuditor),
+      h("div",null,h("label",null,"Start time (auditee's time)"),fStart), h("div",null),
+      h("div",null,h("label",null,"Auditee's time zone"),fTzA), h("div",null,h("label",null,"Your time zone"),fTzB)),
+    h("p",{class:"note"},"You can change all of this later, except the standard."));
+  const create = h("button",{class:"btn primary",onclick:async ()=>{
+    if(!chosen){ alert("Choose a standard first."); return; }
+    if(pk() && (Object.keys(state.items).length || state.extra.length) && !confirm("This replaces the audit on screen with a new one." + (fileHandle ? " " + fileName + " stays as it is." : " The current audit isn't saved to a file, so export a backup first if you need it.") + "\n\nStart the new audit?")) return;
+    clearTimeout(saveTimer); if(fileHandle && dirtySinceFile) await writeFile();
+    fileHandle = null; fileName = ""; restoredFromCache = false;
+    state = blankState(); state.pack = cleanPack(chosen);
+    (state.pack.scopeOptions||[]).forEach(o=>state.scope[o.id] = !!startScope[o.id]);
+    Object.assign(state.meta, {auditee:fAuditee.value.trim(), auditType:fType.value, date:fDate.value, auditor:fAuditor.value.trim(), startTime:fStart.value||"09:00", tzAuditee:fTzA.value, tzAuditor:fTzB.value});
+    state.created = new Date().toISOString(); autoPlan(); state.current = "plan"; dirtySinceFile = true;
+    cacheLocal(); renderAll();
+    if(fsSupported) await newAuditFile();
+  }}, fsSupported ? "Create audit and choose where to save it" : "Create audit");
+  np.append(h("div",{class:"btnrow"}, create));
+  wrap.append(np);
+  wrap.append(h("div",{class:"panel"}, h("h3",null,"Adding other standards"),
+    h("p",null,"Each standard is a pack: a JSON file listing its sections, questions and scope options. Download the template or any built-in pack, edit it in a text editor, then load it with Load a standard pack. Loaded packs are remembered in this browser. Every audit file keeps a copy of its pack, so it opens anywhere even without the pack file."),
+    h("p",{class:"note"},"If you publish a pack, write the questions in your own words. Most standards are copyrighted, so don't paste their requirement text.")));
+  v.append(wrap);
+}
+
+/* ---------- Filters and lists ---------- */
+function resultKey(it){ return it.result || "Not audited"; }
+function filterActive(){ const f = state.filter; return f.results.length>0 || f.pending || !!f.text.trim(); }
+function matches(q){
+  const f = state.filter, it = item(q.id);
+  if(f.results.length && !f.results.includes(resultKey(it))) return false;
+  if(f.pending && !it.pending) return false;
+  const t = f.text.trim().toLowerCase();
+  if(t){
+    const hay = [q.id,q.ref,q.title,q.text,q.evidence,it.evidence,it.notes,it.req,it.objev,it.stmt,it.pendWhat,it.pendFrom,(it.shots||[]).map(x=>x.caption).join(" ")].join(" ").toLowerCase();
+    if(!t.split(/\s+/).every(w=>hay.includes(w))) return false;
+  }
+  return true;
+}
+function filterBar(onChange){
+  const f = state.filter, qs = allQuestions();
+  const bar = h("div",{class:"fbar"});
+  const cnt = k => qs.filter(q=>resultKey(item(q.id))===k).length;
+  const chip = (label, on, n, click)=>h("button",{class:"chip"+(on?" on":""),onclick:click}, label, n!=null ? h("span",{class:"n"},n) : null);
+  const redraw = ()=>{ touch(); bar.replaceWith(filterBar(onChange)); onChange(); };
+  bar.append(chip("All", !filterActive(), null, ()=>{ state.filter = {results:[], text:"", pending:false}; redraw(); }));
+  ["Not audited"].concat(RESULTS).forEach(k=>bar.append(chip(k==="Not audited" ? k : L(k), f.results.includes(k), cnt(k), ()=>{
+    f.results = f.results.includes(k) ? f.results.filter(x=>x!==k) : f.results.concat(k); redraw(); })));
+  bar.append(chip("Evidence pending", f.pending, qs.filter(q=>item(q.id).pending).length, ()=>{ f.pending = !f.pending; redraw(); }));
+  const search = h("input",{type:"search",placeholder:"Search questions, notes, evidence",value:f.text});
+  search.oninput = ()=>{ f.text = search.value; touch(); onChange(); };
+  bar.append(search, h("span",{class:"fcount",id:"fcount"},""));
+  bar._onChange = onChange;
+  return bar;
+}
+function fillList(list, qs, grouped){
+  list.innerHTML = "";
+  const shown = qs.filter(matches);
+  if(!shown.length) list.append(h("div",{class:"empty"}, filterActive() ? "No questions match these filters." : "No questions here."));
+  const refs = findingRefs();
+  let last = null;
+  shown.forEach(q=>{
+    if(grouped && q.section!==last){ last = q.section; const s = sec(q.section); list.append(h("div",{class:"blockhead"}, s ? s.name : q.section)); }
+    list.append(card(q, refs));
+  });
+  const fc = document.getElementById("fcount"); if(fc) fc.textContent = filterActive() ? shown.length + " of " + qs.length + " shown" : qs.length + " questions";
+}
+function renderAllView(v){
+  saveBanner(v);
+  v.append(h("div",{class:"shead"}, h("div",null, h("h2",null,"All questions"),
+    h("div",{class:"meta"},"Every question in scope, in agenda order. Use the filters to find what still needs work."))));
+  const list = h("div");
+  v.append(filterBar(()=>fillList(list, allQuestions(), true)), list);
+  fillList(list, allQuestions(), true);
+}
+function goTo(qid){
+  const q = qById(qid); if(!q) return;
+  if(!matches(q)) state.filter = {results:[], text:"", pending:false};
+  state.current = q.section; activeQ = qid; touch(); renderAll();
+  setTimeout(()=>{ const el = cardEl(qid); if(el){ el.scrollIntoView({block:"center"}); el.classList.add("active"); } }, 30);
+}
+function findingRefs(){
+  const refs = {}, n = {};
+  allQuestions().forEach(q=>{ const r = item(q.id).result; if(!FINDINGS.includes(r)) return; const p = P(r); n[p] = (n[p]||0)+1; refs[q.id] = p + "-" + String(n[p]).padStart(2,"0"); });
+  return refs;
+}
+function setResult(q, r){
+  const it = item(q.id);
+  it.result = it.result===r ? "" : r;
+  if(FINDINGS.includes(it.result) && !it.objev && it.evidence) it.objev = it.evidence;
+  touch(); const el = cardEl(q.id); if(el) el.replaceWith(card(q)); renderNav();
+  const fb = document.querySelector(".fbar");
+  if(fb && fb._onChange){ const keep = (document.getElementById("fcount")||{}).textContent || ""; const nb = filterBar(fb._onChange); fb.replaceWith(nb); nb.querySelector("#fcount").textContent = keep; }
+}
+
+/* ---------- Session header and timer ---------- */
+function sessionHeader(s){
+  const alt = altTimes(s);
+  const left = h("div",null, h("h2",null,s.name),
+    h("div",{class:"meta"}, (dayDate(s.day) ? "Day " + (s.day+1) + " · " + dayDate(s.day) + " · " : (s.day ? "Day " + (s.day+1) + " · " : "")) + fmt(s.start) + "–" + fmt(s.end) + " " + city(tzA()) + (alt ? " · " + alt + " " + city(tzB()) : "") + " · " + s.len + " min"),
+    s.who ? h("div",{class:"meta"},"With: " + s.who) : null);
+  const t = state.timers[s.id] || {};
+  const big = h("div",{class:"big",id:"tBig"},"0:00");
+  const bar = h("i",{id:"tBar",style:"width:0%"});
+  const sub = h("small",{id:"tSub"},"Not started");
+  const btn = h("button",{class:"btn"+(t.start&&!t.end?"":" primary"), onclick:()=>{
+      const cur = state.timers[s.id] || {};
+      if(!cur.start || cur.end) state.timers[s.id] = {start:Date.now(), end:null};
+      else cur.end = Date.now();
+      touch(); renderView();
+    }}, t.start && !t.end ? "Stop" : (t.end ? "Restart" : "Start session timer"));
+  return h("div",{class:"shead"}, left, h("div",{class:"timer"}, h("div",{class:"row"}, big, btn), h("div",{class:"bar"},bar), sub));
+}
+function tickTimer(){
+  const s = pk() ? sessionById(state.current) : null; if(!s) return;
+  const big = document.getElementById("tBig"), bar = document.getElementById("tBar"), sub = document.getElementById("tSub"); if(!big) return;
+  const t = state.timers[s.id]; const planned = s.len*60000;
+  if(!t || !t.start){ big.textContent = mmss(planned); sub.textContent = "Planned length. Start the timer when the session begins."; return; }
+  const used = (t.end||Date.now()) - t.start, left = planned - used;
+  big.textContent = mmss(left) + (left<0 ? " over" : " left");
+  big.classList.toggle("over", left<0);
+  bar.style.width = (planned ? Math.min(100, used/planned*100) : 100) + "%"; bar.classList.toggle("over", left<0);
+  const p = progress(s.id);
+  sub.textContent = (t.end ? "Finished. Took " : "Running for ") + mmss(used) + " of " + mmss(planned) + (p ? " · " + p[0] + "/" + p[1] + " answered" : "");
+}
+
+/* ---------- Question card ---------- */
+function card(q, refs){
+  const it = item(q.id);
+  const c = h("div",{class:"card"+(activeQ===q.id?" active":""),"data-r":it.result||"none","data-q":q.id});
+  const activate = ()=>{ if(activeQ!==q.id){ document.querySelectorAll(".card.active").forEach(x=>x.classList.remove("active")); activeQ = q.id; } c.classList.add("active"); };
+  c.addEventListener("mousedown", activate); c.addEventListener("focusin", activate);
+  c.ondragover = e=>{ if([...e.dataTransfer.types].includes("Files")){ e.preventDefault(); c.classList.add("drop"); } };
+  c.ondragleave = e=>{ if(!c.contains(e.relatedTarget)) c.classList.remove("drop"); };
+  c.ondrop = e=>{ e.preventDefault(); c.classList.remove("drop"); activate(); const f = [...e.dataTransfer.files].filter(x=>x.type.startsWith("image/")); if(f.length) addShots(q.id, f); };
+  const ref = (refs || findingRefs())[q.id];
+  const top = h("div",{class:"qtop"}, q.ref !== q.id ? h("span",{class:"qid"},q.id) : null, q.ref ? h("span",{class:"clause",title:refLabel(q)},q.ref) : null,
+    h("span",{class:"qtext"}, q.title ? h("span",{class:"qtitle"},q.title) : null, q.text),
+    q.tailored ? h("span",{class:"tailored",title:"Question or expected evidence edited for this audit"},"edited") : null,
+    ref ? h("span",{class:"ref",title:"Finding reference, numbered in agenda order"},ref) : null,
+    it.pending ? h("span",{class:"pendtag",title:(it.pendWhat||"Evidence pending")+(it.pendFrom?" · from "+it.pendFrom:"")+(it.pendDue?" · due "+it.pendDue:"")},"Evidence pending") : null,
+    h("button",{class:"linkbtn",title:"Edit the question or expected evidence for this audit, or remove it",onclick:()=>{ c.querySelector(".edit") ? refreshCard(q.id) : c.insertBefore(editBlock(q), c.children[1]); }},"Edit"));
+  c.append(top);
+  if(q.evidence) c.append(h("div",{class:"ev"}, h("b",null,"Evidence: "), q.evidence));
+  if(q.guidance) c.append(h("div",{class:"guid"}, q.guidance));
+  const res = h("div",{class:"results"});
+  RESULTS.forEach((r,i)=>res.append(h("button",{class:"rbtn"+(it.result===r?" on":""),"data-v":r, title:"Shortcut: "+(i+1)+" (click the card first)", onclick:()=>setResult(q, r)}, L(r))));
+  c.append(res);
+  c.append(h("div",{class:"fields"},
+    h("div",null,h("label",null,"Evidence seen (record IDs, dates, roles. No contents or personal data)"), ta(it.evidence, v=>it.evidence=v, 3)),
+    h("div",null,h("label",null,"Notes"), ta(it.notes, v=>it.notes=v, 3))));
+  c.append(shotsBlock(q, it));
+  c.append(pendingBlock(q, it));
+  const rt = refText(q);
+  if(NCS.includes(it.result)){
+    c.append(h("div",{class:"draft"+(it.result==="Major NC"?" major":"")}, h("h4",null, L(it.result) + (ref?" "+ref:"") + " · " + rt),
+      h("div",{class:"g"},
+        h("div",null,h("label",null,"Requirement (what " + pk().name + " " + rt + " or the auditee's own procedure requires)"), ta(it.req, v=>it.req=v, 2)),
+        h("div",null,h("label",null,"Objective evidence (what you saw or didn't see, with record references)"), ta(it.objev, v=>it.objev=v, 2)),
+        h("div",null,h("label",null,"Finding statement (the gap between the two, in one or two sentences)"), ta(it.stmt, v=>it.stmt=v, 2)))));
+  } else if(["OFI","Observation","Positive"].includes(it.result)){
+    const kind = {OFI:["ofi","What could be done better, and why it would help"], Observation:["obs","What could become a nonconformity if left as it is, and what to watch"], Positive:["pos","Good practice worth keeping or sharing"]}[it.result];
+    c.append(h("div",{class:"draft "+kind[0]}, h("h4",null, L(it.result) + (ref?" "+ref:"") + " · " + rt),
+      h("div",{class:"g"}, h("div",null,h("label",null,"Statement for the report: " + kind[1]), ta(it.stmt, v=>it.stmt=v, 2)))));
+  }
+  return c;
+}
+function editBlock(q){
+  const it = item(q.id);
+  const t = h("textarea",{rows:3}); t.value = q.text;
+  const ev = h("textarea",{rows:2}); ev.value = q.evidence;
+  const ref = h("input",{type:"text",value:q.ref,style:"max-width:140px",disabled:q.builtin});
+  const save = ()=>{
+    if(!t.value.trim()){ alert("The question can't be empty."); return; }
+    if(q.builtin){ it.qText = t.value.trim() === q.origText ? "" : t.value.trim(); it.evHint = ev.value.trim() === q.origEv ? "" : ev.value.trim(); }
+    else { const x = state.extra.find(z=>z.id===q.id); x.text = t.value.trim(); x.evidence = ev.value.trim(); x.ref = ref.value.trim(); }
+    touch(); refreshCard(q.id);
+  };
+  const remove = ()=>{
+    if(q.builtin){ if(!confirm("Remove " + q.id + " from this audit? Its notes are kept and you can restore it from Audit details.")) return; state.removed = state.removed.concat(q.id); }
+    else { if(!confirm("Delete " + q.id + " and its notes?")) return; state.extra = state.extra.filter(x=>x.id!==q.id); delete state.items[q.id]; }
+    touch(); renderAll();
+  };
+  return h("div",{class:"edit"},
+    h("div",null,h("label",{class:"lbl"}, q.builtin ? "Question text for this audit" : "Question"), t),
+    h("div",null,h("label",{class:"lbl"},"Expected evidence"), ev),
+    q.builtin ? null : h("div",null,h("label",{class:"lbl"},"Ref"), ref),
+    h("div",{class:"row"},
+      h("button",{class:"btn primary",onclick:save},"Save"),
+      q.builtin && q.tailored ? h("button",{class:"btn",onclick:()=>{ it.qText = ""; it.evHint = ""; touch(); refreshCard(q.id); }},"Reset to pack wording") : null,
+      h("button",{class:"btn",onclick:()=>refreshCard(q.id)},"Cancel"),
+      h("button",{class:"btn",style:"margin-left:auto",onclick:remove}, q.builtin ? "Remove from this audit" : "Delete question")),
+    q.builtin ? h("div",{class:"note"},"Edits apply to this audit only. Use Save checklist as a pack (in Audit details) to reuse them.") : null);
+}
+function pendingBlock(q, it){
+  const cb = h("input",{type:"checkbox",checked:!!it.pending});
+  const what = h("input",{type:"text",placeholder:"What's needed",value:it.pendWhat||""});
+  const from = h("input",{type:"text",placeholder:"From whom",value:it.pendFrom||"",style:"max-width:180px"});
+  const due = h("input",{type:"date",value:it.pendDue||""});
+  const extra = h("span",{style:"display:contents"}, what, from, h("span",{class:"note"},"due"), due);
+  if(!it.pending) extra.classList.add("hidden");
+  cb.onchange = ()=>{ it.pending = cb.checked; touch(); refreshCard(q.id); renderNav(); };
+  what.oninput = ()=>{ it.pendWhat = what.value; touch(); };
+  from.oninput = ()=>{ it.pendFrom = from.value; touch(); };
+  due.onchange = ()=>{ it.pendDue = due.value; touch(); };
+  return h("div",{class:"pend"}, h("label",{style:"display:flex;gap:6px;align-items:center"}, cb, "Evidence pending"), extra);
+}
+function shotsBlock(q, it){
+  const fi = h("input",{type:"file",accept:"image/*",multiple:true,class:"hidden"});
+  fi.onchange = ()=>{ const f = [...fi.files]; fi.value = ""; if(f.length) addShots(q.id, f); };
+  const grid = h("div",{class:"shots"});
+  (it.shots||[]).forEach((s,i)=>{
+    const img = h("img",{src:s.data,alt:s.caption||"Screenshot "+(i+1),title:"Click to enlarge"}); img.onclick = ()=>viewShot(s);
+    const cap = h("input",{type:"text",placeholder:"Caption: what this shows"}); cap.value = s.caption||""; cap.oninput = ()=>{ s.caption = cap.value; touch(); };
+    grid.append(h("div",{class:"shot"}, img, s.redacted ? h("span",{class:"tag"},"Redacted") : null, cap,
+      h("div",{class:"shotbtns"}, h("span",{class:"note",style:"margin-right:auto"}, shotName(q.id,i)),
+        h("button",{class:"btn",onclick:()=>redact(q.id, s, false)},"Redact"),
+        h("button",{class:"btn",onclick:()=>{ if(!confirm("Delete " + shotName(q.id,i) + "?")) return; it.shots = it.shots.filter(z=>z!==s); touch(); refreshCard(q.id); renderNav(); }},"Delete"))));
+  });
+  return h("div",{class:"shotwrap"},
+    h("div",{class:"shotbar"}, h("button",{class:"btn",onclick:()=>fi.click()},"Add screenshot"),
+      h("span",{class:"note"},"or click this card and paste (Ctrl+V), or drag an image onto it"), fi),
+    grid);
+}
+function addQuestion(s){
+  const text = h("input",{type:"text",placeholder:"Add a follow-up question or audit trail for this session"});
+  const ref = h("input",{type:"text",placeholder:pk().refLabel || "Ref",style:"max-width:110px"});
+  const add = ()=>{
+    if(!text.value.trim()) return;
+    const n = state.extra.length ? Math.max(...state.extra.map(x=>Number(x.id.slice(1))||0)) + 1 : 101;
+    state.extra.push({id:"X"+n, ref:ref.value.trim(), section:s.id, text:text.value.trim(), evidence:""});
+    touch(); renderAll();
+  };
+  text.onkeydown = e=>{ if(e.key==="Enter") add(); };
+  return h("div",{class:"panel"}, h("h3",null,"Follow-up questions"), h("div",{class:"addq"}, ref, text, h("button",{class:"btn primary",onclick:add},"Add")),
+    h("p",{class:"note"},"Use this for audit trails that lead somewhere the checklist doesn't cover."));
+}
+function renderTicks(v, s){
+  const list = s.id==="open" ? (pk().opening || DEFAULT_OPENING) : (pk().closing || DEFAULT_CLOSING);
+  const box = h("div",{class:"panel ticks"}, h("h3",null, s.id==="open" ? "Opening meeting checklist" : "Closing meeting checklist"));
+  list.forEach((t,i)=>{
+    const key = s.id + "-" + i, on = !!state.ticks[key];
+    const cb = h("input",{type:"checkbox",checked:on});
+    const lab = h("label",{class:on?"done":""}, cb, h("span",null,t));
+    cb.onchange = ()=>{ state.ticks[key] = cb.checked; lab.className = cb.checked ? "done" : ""; touch(); };
+    box.append(lab);
+  });
+  if(s.id==="open") box.append(h("p",{class:"note"},"Finding grades for this audit: " + FINDINGS.map(L).join(", ") + "."));
+  v.append(box);
+  const nk = s.id + "-notes";
+  v.append(h("div",{class:"panel"}, h("h3",null,"Meeting notes"), ta(state.ticks[nk]||"", x=>state.ticks[nk]=x, 6)));
+  if(s.id==="close") renderSummary(v, true);
+}
+
+/* ---------- Audit details ---------- */
+function renderSetup(v){
+  saveBanner(v);
+  v.append(h("div",{class:"shead"}, h("div",null,h("h2",null,"Audit details and scope"), h("div",{class:"meta"},"These details appear in the report."))));
+  const m = state.meta;
+  const fld = (label, key, attrs)=>h("div",null, h("label",null,label), inp(m[key], x=>{ m[key] = x; if(key==="auditee") renderHeader(); }, attrs));
+  const type = h("select",null, AUDIT_TYPES.concat(AUDIT_TYPES.includes(m.auditType) ? [] : [m.auditType]).map(t=>h("option",{value:t},t)));
+  type.value = m.auditType; type.onchange = ()=>{ m.auditType = type.value; touch(); renderHeader(); };
+  v.append(h("div",{class:"panel"}, h("div",{class:"form2"},
+    fld("Auditee","auditee"), h("div",null,h("label",null,"Type of audit"),type),
+    fld("Auditor","auditor"), fld("Audit team (optional)","team"),
+    fld("Period covered or point in time (optional)","period",{placeholder:"e.g. 1 Jan to 30 Jun 2026, or as at the audit date"}),
+    fld("Method","method")),
+    h("div",{style:"margin-top:10px"}, h("label",{class:"note"},"Audit scope statement (what the auditee's scope covers: services, sites, functions)"), ta(m.scopeStatement, x=>m.scopeStatement=x, 3)),
+    h("div",{style:"margin-top:10px"}, h("label",{class:"note"},"Auditee contacts and guides"), ta(m.contacts, x=>m.contacts=x, 3)),
+    h("p",{class:"note"},"Dates, start time and time zones are on the Audit plan page.")));
+  // standard and scope
+  const p = pk();
+  const sp = h("div",{class:"panel"}, h("h3",null,"Standard: " + p.name + (p.version ? " (pack v" + p.version + ")" : "")),
+    p.title ? h("p",{class:"note",style:"margin-top:-6px"}, p.title) : null);
+  if((p.scopeOptions||[]).length){
+    const box = h("div",{class:"scopebox"});
+    p.scopeOptions.forEach(o=>{
+      const cb = h("input",{type:"checkbox",checked:scopeOn(o.id),disabled:!!o.required});
+      cb.onchange = ()=>{
+        const before = new Set(allQuestions().map(q=>q.id));
+        state.scope[o.id] = cb.checked;
+        const lost = [...before].filter(id=>!allQuestions().some(q=>q.id===id) && state.items[id] && (state.items[id].result || state.items[id].evidence || state.items[id].notes));
+        if(lost.length && !confirm(lost.length + " question" + (lost.length>1?"s":"") + " with notes will be hidden (" + lost.slice(0,8).join(", ") + (lost.length>8?"…":"") + "). The notes stay in the file and come back if you turn this on again.\n\nContinue?")){ state.scope[o.id] = !cb.checked; cb.checked = !cb.checked; return; }
+        if(!cb.checked) Object.keys(state.timers).forEach(k=>{ if(!sessionById(k)) delete state.timers[k]; });
+        touch(); renderAll();
+      };
+      box.append(h("label",null, cb, h("span",null, o.label, o.required ? h("span",{class:"req"}," (always in scope)") : null, o.description ? h("div",{class:"note"},o.description) : null)));
+    });
+    sp.append(box, h("p",{class:"note"}, allQuestions().length + " questions in scope. Turning an area on adds its sessions to the plan with default timings."));
+  }
+  if(p.notice) sp.append(h("p",{class:"note"}, p.notice));
+  sp.append(h("div",{class:"btnrow"},
+    h("button",{class:"btn",onclick:()=>downloadPack(p)},"Download this audit's pack"),
+    h("button",{class:"btn",onclick:packFromAudit,title:"Make a new pack from this checklist, including your edited and added questions"},"Save checklist as a pack")));
+  v.append(sp);
+  // removed questions
+  const rm = state.removed;
+  const rmPanel = h("div",{class:"panel"}, h("h3",null,"Removed questions"),
+    h("p",{class:"note"}, rm.length ? "These questions are hidden from the agenda, the summary and the exports, and listed in the report as not covered. Their notes are kept." : "No questions removed. To remove one, click Edit on its card."));
+  rm.forEach(id=>{ const q = everyQuestion().find(x=>x.id===id); if(!q) return;
+    rmPanel.append(h("div",{style:"display:flex;gap:10px;align-items:baseline;padding:4px 0"}, h("b",null,id), q.ref ? h("span",{class:"clause"},q.ref) : null, h("span",{style:"flex:1"},q.text),
+      h("button",{class:"btn",onclick:()=>{ state.removed = state.removed.filter(x=>x!==id); touch(); renderAll(); }},"Restore"))); });
+  v.append(rmPanel);
+  // browser copy
+  const cc = h("input",{type:"checkbox",checked:!!prefs.cache});
+  cc.onchange = ()=>{ prefs.cache = cc.checked; savePrefs(); if(!prefs.cache) clearCache(); else { cacheLocal(); if(fileHandle) rememberHandle(fileHandle); } };
+  v.append(h("div",{class:"panel"}, h("h3",null,"This browser"),
+    h("label",{style:"display:flex;gap:8px;align-items:flex-start"}, cc, h("span",null,"Keep a working copy of the notes in this browser (no screenshots) and remember the last audit file, so a reload doesn't lose typing. ",
+      h("span",{class:"note"},"Turn this off on a shared or borrowed computer. On a hosted copy, the browser storage is shared with other pages on the same site address."))),
+    h("div",{class:"btnrow"}, h("button",{class:"btn",onclick:closeAudit},"Close this audit and clear the browser copy"))));
+  v.append(h("div",{class:"panel"}, h("h3",null,"Keyboard shortcuts"),
+    h("p",null,"Click a question card (not inside a text box), then:"),
+    h("ul",null, RESULTS.map((r,i)=>h("li",null,h("span",{class:"kbd"},String(i+1))," " + L(r))),
+      h("li",null,h("span",{class:"kbd"},"0")," clear the result"),
+      h("li",null,h("span",{class:"kbd"},"J")," / ",h("span",{class:"kbd"},"K")," next / previous question"))));
+  v.append(h("div",{class:"panel"}, h("h3",null,"How saving works"),
+    h("p",null,"This page makes no network connections: a content security policy in the page blocks them, even when it's opened from a website. Your notes save to a JSON file you pick on this computer, about one second after each change."),
+    h("p",null,"Audit file and backup are the same format. The audit file is the one the tool keeps saving into. A backup is a snapshot copy downloaded at one moment. Open audit file works on a backup too, and from then on the tool keeps saving into that file. Import backup only loads a copy onto the screen and saves it nowhere until you click New audit file."),
+    h("p",null,"Each audit file carries its own copy of the standard pack, so it opens on any computer with this tool, even if that computer doesn't have the pack.")));
+}
+async function closeAudit(){
+  if(!confirm("Close this audit?" + (fileHandle ? "\n\n" + fileName + " stays on disk as it is." : "\n\nThis audit isn't saved to a file. Export a backup first if you need it.") + " The browser copy and the remembered file are cleared.")) return;
+  clearTimeout(saveTimer); if(fileHandle && dirtySinceFile) await writeFile();
+  fileHandle = null; fileName = ""; restoredFromCache = false; clearCache();
+  state = blankState(); dirtySinceFile = false; renderAll();
+}
+
+/* ---------- Audit plan ---------- */
+function renderPlan(v){
+  saveBanner(v);
+  v.append(h("div",{class:"shead"}, h("div",null,h("h2",null,"Audit plan and agenda"), h("div",{class:"meta"},"Set the timings. The sidebar follows this plan and highlights the session that is due now."))));
+  const m = state.meta, pl = state.plan;
+  const d1 = h("input",{type:"date",value:m.date}); d1.onchange = ()=>{ m.date = d1.value; touch(); renderAll(); };
+  const st = h("input",{type:"time",value:m.startTime}); st.onchange = ()=>{ m.startTime = st.value || "09:00"; touch(); renderNav(); renderView(); };
+  v.append(h("div",{class:"panel"}, h("div",{class:"form2"},
+    h("div",null,h("label",null,"Audit date (day 1, auditee's date)"), d1), h("div",null,h("label",null,"Start time each day (auditee's time)"), st),
+    h("div",null,h("label",null,"Auditee's time zone"), tzSelect(tzA(), z=>{ m.tzAuditee = z; touch(); renderAll(); })),
+    h("div",null,h("label",null,"Your time zone"), tzSelect(tzB(), z=>{ m.tzAuditor = z; touch(); renderAll(); }))),
+    h("p",{class:"note"},"Times convert between the two zones for the actual audit dates, so daylight saving changes are handled.")));
+  const ss = sessions(), multi = ss.some(s=>s.day>0);
+  const tb = h("tbody");
+  let lastDay = -1;
+  const dayTotal = d=>ss.filter(s=>s.day===d), endOf = d=>{ const x = dayTotal(d); return x.length ? x[x.length-1].end : 0; };
+  ss.forEach(s=>{
+    if(s.day !== lastDay){
+      lastDay = s.day;
+      const di = h("input",{type:"date",value:dayDate(s.day),style:"width:auto;max-width:170px"});
+      const dd = s.day;
+      di.onchange = ()=>{ if(dd===0){ m.date = di.value; } else { pl.dayDates[dd] = di.value; } touch(); renderAll(); };
+      tb.append(h("tr",{class:"day"}, h("td",{colspan:6}, h("span",{style:"display:flex;gap:12px;align-items:center;white-space:nowrap"}, "Day " + (s.day+1), di,
+        h("span",{class:"note",style:"font-weight:400"}, fmt(s.start) + "–" + fmt(endOf(s.day)) + " · " + Math.round((endOf(s.day)-s.start)/6)/10 + " h")))));
+    }
+    const alt = altTimes(s);
+    const time = h("td",{class:"tt"}, fmt(s.start) + "–" + fmt(s.end), alt ? h("div",{class:"alt"}, alt) : null);
+    let minutes, who, brk = null, nd = null;
+    const numIn = (val, set)=>{ const i = h("input",{type:"number",min:0,max:600,step:5,value:val}); i.onchange = ()=>{ set(num(i.value, 0)); touch(); renderNav(); renderView(); }; return i; };
+    if(s.id==="open"){ minutes = numIn(pl.opening, x=>pl.opening=x); who = inp(pl.openWho, x=>pl.openWho=x,{placeholder:"Who attends"}); }
+    else if(s.id==="prep"){ minutes = numIn(pl.prep, x=>pl.prep=x); who = h("span",{class:"note"},"Auditor only"); }
+    else if(s.id==="close"){ minutes = numIn(pl.closing, x=>pl.closing=x); who = inp(pl.closeWho, x=>pl.closeWho=x,{placeholder:"Who attends"}); }
+    else if(s.kind==="break"){ return tb.append(h("tr",{class:"brk"}, h("td",{class:"tt"}, fmt(s.start)+"–"+fmt(s.end), alt ? h("div",{class:"alt"},alt) : null), h("td",null,"Break"), h("td",null,s.len+" min"), h("td",null), h("td",null), h("td",null))); }
+    else {
+      const ps = pl.sections[s.id] = pl.sections[s.id] || {};
+      minutes = numIn(s.len, x=>ps.minutes=x);
+      who = inp(s.who, x=>ps.who=x, {placeholder:"Who attends"});
+      brk = numIn(num(pl.breaks[s.id],0), x=>{ if(x>0) pl.breaks[s.id]=x; else delete pl.breaks[s.id]; });
+    }
+    if(s.id!=="open"){ const cb = h("input",{type:"checkbox",checked:!!pl.newDay[s.id],title:"Start a new day with this session"}); cb.onchange = ()=>{ if(cb.checked) pl.newDay[s.id]=true; else delete pl.newDay[s.id]; touch(); renderNav(); renderView(); }; nd = cb; }
+    const p = s.kind==="questions" ? progress(s.id) : null;
+    tb.append(h("tr",null, time, h("td",null, s.name, p ? h("div",{class:"note"}, p[1] + " questions") : null), h("td",null,minutes), h("td",null,who), h("td",null,brk), h("td",{style:"text-align:center"},nd)));
+  });
+  v.append(h("div",{class:"panel"}, h("h3",null,"Agenda" + (multi ? " (" + (ss[ss.length-1].day+1) + " days)" : "")),
+    h("table",{class:"plan"}, h("thead",null,h("tr",null,h("th",null,"Time · " + city(tzA()) + (tzA()!==tzB() ? " (" + city(tzB()) + ")" : "")),h("th",null,"Session"),h("th",null,"Minutes"),h("th",null,"With"),h("th",null,"Break after (min)"),h("th",null,"New day"))), tb),
+    h("div",{class:"btnrow"},
+      h("button",{class:"btn",onclick:()=>copyText(agendaText(),"Agenda copied.")},"Copy agenda as text"),
+      h("button",{class:"btn",onclick:()=>copyText(evidenceRequestText(),"Evidence request copied.")},"Copy evidence request list"),
+      h("button",{class:"btn",onclick:()=>{ if(!confirm("Reset all session lengths, people, breaks and day splits to the pack's defaults?")) return; pl.sections = {}; autoPlan(); touch(); renderAll(); }},"Reset timings")),
+    h("p",{class:"note"},"The evidence request list collects the expected evidence for every question in scope, by session, ready to send to the auditee before the audit.")));
+}
+function agendaText(){
+  const ss = sessions(), out = [];
+  out.push((state.meta.auditee || "Audit") + " · " + pk().name + " · " + state.meta.auditType);
+  out.push("Times in " + tzLabel(tzA()) + (tzA()!==tzB() ? " (" + tzLabel(tzB()) + " in brackets)" : ""));
+  let lastDay = -1;
+  ss.forEach(s=>{
+    if(s.day !== lastDay){ lastDay = s.day; out.push("", "Day " + (s.day+1) + (dayDate(s.day) ? " · " + dayDate(s.day) : "")); }
+    const alt = altTimes(s);
+    out.push(fmt(s.start) + "–" + fmt(s.end) + (alt ? " (" + alt + ")" : "") + "  " + s.name + (s.who ? " · with " + s.who : ""));
+  });
+  return out.join("\n");
+}
+function evidenceRequestText(){
+  const out = ["Evidence requested for the " + pk().name + " " + typeShort() + (state.meta.date ? " on " + state.meta.date : ""), "Please have these ready to share on screen. Remove personal data from anything you send in advance.", ""];
+  sessions().filter(s=>s.kind==="questions").forEach(s=>{
+    const qs = sessionQs(s.id).filter(q=>q.evidence); if(!qs.length) return;
+    out.push(s.name + ":");
+    qs.forEach(q=>out.push("- " + (q.ref ? q.ref + ": " : "") + q.evidence));
+    out.push("");
+  });
+  return out.join("\n");
+}
+
+/* ---------- Summary ---------- */
+function renderSummary(v, embedded){
+  if(!embedded){ saveBanner(v); v.append(h("div",{class:"shead"}, h("div",null,h("h2",null,"Findings and summary"), h("div",{class:"meta"},"Use this to grade findings before the closing meeting.")))); }
+  const qs = allQuestions();
+  const cnt = r => qs.filter(q=>(item(q.id).result||"")===r).length;
+  const stat = (cls, r)=>h("div",{class:"stat "+cls}, h("b",null,cnt(r)), r ? L(r) : "Not audited");
+  v.append(h("div",{class:"panel"}, h("h3",null,"Results"),
+    h("div",{class:"grid4"}, stat("ma","Major NC"), stat("mi","Minor NC"), stat("ob","Observation"), stat("o","OFI"), stat("p","Positive"), stat("c","Conforms"), stat("na","Not applicable"), stat("",""))));
+  const tb = h("tbody");
+  const secs = pk().sections.filter(sectionInScope);
+  const groupRow = (g, list)=>{ const gq = qs.filter(q=>list.includes(q.section)); const d = gq.filter(q=>item(q.id).result).length;
+    tb.append(h("tr",null,h("td",null,h("b",null,g + " total")),h("td",null,h("b",null,d + " / " + gq.length)),h("td",null,h("b",null,gq.filter(q=>NCS.includes(item(q.id).result)).length||"")),h("td",null,""))); };
+  let curG = null, curList = [];
+  const groups = new Set(secs.map(s=>s.group||""));
+  secs.forEach((s,i)=>{
+    const g = s.group || "";
+    if(g !== curG){ if(curG && groups.size>1 && curList.length>1) groupRow(curG, curList); curG = g; curList = []; }
+    curList.push(s.id);
+    const sq = sessionQs(s.id); const d = sq.filter(q=>item(q.id).result).length;
+    const nc = sq.filter(q=>NCS.includes(item(q.id).result)).length;
+    const missing = sq.filter(q=>!item(q.id).result).map(q=>q.id);
+    tb.append(h("tr",null,h("td",null,s.name),h("td",null,d + " / " + sq.length),h("td",null,nc||""),h("td",{class:"note"},missing.join(", ")||"All covered")));
+    if(i===secs.length-1 && curG && groups.size>1 && curList.length>1) groupRow(curG, curList);
+  });
+  v.append(h("div",{class:"panel"}, h("h3",null,"Coverage by section"),
+    h("table",null,h("thead",null,h("tr",null,h("th",null,"Section"),h("th",null,"Answered"),h("th",null,"Nonconformities"),h("th",null,"Not yet audited"))),tb)));
+  const checks = qualityChecks();
+  const cp = h("div",{class:"panel"}, h("h3",null,"Before you write the report"));
+  if(!checks.length) cp.append(h("p",{class:"note"},"No gaps found: every finding has its statement, every " + L("Conforms") + " has evidence, and nothing pending is overdue."));
+  else { const ul = h("ul",{class:"checks"}); checks.forEach(c=>ul.append(h("li",null, h("a",{onclick:()=>goTo(c.id)}, c.id), " ", c.msg))); cp.append(ul); }
+  v.append(cp);
+  const pq = qs.filter(q=>item(q.id).pending);
+  if(pq.length){
+    const pt = h("tbody");
+    pq.forEach(q=>{ const it = item(q.id); pt.append(h("tr",null, h("td",null,h("a",{onclick:()=>goTo(q.id),style:"cursor:pointer;color:var(--accent)"},q.id)), h("td",null,q.ref), h("td",null,it.pendWhat||q.evidence||""), h("td",null,it.pendFrom||""), h("td",null,it.pendDue||""))); });
+    v.append(h("div",{class:"panel"}, h("h3",null,"Evidence pending (" + pq.length + ")"),
+      h("table",null,h("thead",null,h("tr",null,h("th",null,"ID"),h("th",null,"Ref"),h("th",null,"What's needed"),h("th",null,"From"),h("th",null,"Due"))),pt),
+      h("div",{style:"margin-top:10px"}, h("button",{class:"btn",onclick:()=>copyText(followUpText(),"Follow-up request copied.")},"Copy follow-up request"))));
+  }
+  const refs = findingRefs();
+  const fp = h("div",{class:"panel"}, h("h3",null,"Findings for the closing meeting"));
+  let any = false;
+  FINDINGS.forEach(g=>{
+    qs.filter(q=>item(q.id).result===g).forEach(q=>{
+      any = true; const it = item(q.id); const s = sec(q.section);
+      const f = h("div",{class:"finding"}, h("div",{class:"h"}, h("span",{class:"ref"},refs[q.id])," " + L(g) + " · " + refText(q) + " · ", h("a",{onclick:()=>goTo(q.id),style:"cursor:pointer;color:var(--accent)"},q.id), " · " + (s ? s.name : "")));
+      if(NCS.includes(g)){
+        f.append(h("p",null,h("b",null,"Requirement: "), it.req||"—"));
+        f.append(h("p",null,h("b",null,"Evidence: "), it.objev||it.evidence||"—"));
+        f.append(h("p",null,h("b",null,"Finding: "), it.stmt||"—"));
+        if(!it.req || !(it.objev||it.evidence) || !it.stmt) f.append(h("div",{class:"warn"},"Incomplete: this needs a requirement, evidence and a statement before you present it."));
+      } else f.append(h("p",null, it.stmt||it.notes||it.evidence||"No statement written yet."));
+      if((it.shots||[]).length) f.append(h("div",{class:"fshots"}, it.shots.map((s,i)=>{ const im = h("img",{src:s.data,alt:s.caption||shotName(q.id,i)}); im.onclick = ()=>viewShot(s); return h("figure",null, im, h("figcaption",null, shotName(q.id,i) + (s.caption ? ": " + s.caption : ""))); })));
+      fp.append(f);
+    });
+  });
+  if(!any) fp.append(h("p",{class:"note"},"No findings recorded yet."));
+  fp.append(h("div",{style:"display:flex;gap:8px;margin-top:10px"},
+    h("button",{class:"btn primary",onclick:()=>copyText(summaryText(),"Findings copied.")},"Copy findings as text"),
+    h("button",{class:"btn",onclick:()=>exportReport()},"Export report"),
+    h("button",{class:"btn",onclick:()=>window.print()},"Print")));
+  v.append(fp);
+}
+function summaryText(){
+  const qs = allQuestions(), out = [], refs = findingRefs();
+  out.push((state.meta.auditee || "Audit") + " · " + pk().name + " · " + state.meta.auditType + (state.meta.date ? " · " + state.meta.date : ""));
+  FINDINGS.forEach(g=>{
+    const list = qs.filter(q=>item(q.id).result===g); if(!list.length) return;
+    out.push("", L(g).toUpperCase() + " (" + list.length + ")");
+    list.forEach(q=>{ const it = item(q.id);
+      if(NCS.includes(g)) out.push(refs[q.id] + ". " + refText(q) + " (" + q.id + ")", "   Requirement: " + (it.req||"-"), "   Evidence: " + (it.objev||it.evidence||"-"), "   Finding: " + (it.stmt||"-"));
+      else out.push(refs[q.id] + ". " + refText(q) + " (" + q.id + "): " + (it.stmt||it.notes||it.evidence||"-"));
+      if((it.shots||[]).length) out.push("   Screenshots: " + it.shots.map((s,j)=>shotName(q.id,j)).join(", "));
+    });
+  });
+  const na = qs.filter(q=>!item(q.id).result);
+  out.push("", "NOT AUDITED (" + na.length + "): " + (na.map(q=>q.id).join(", ") || "none"));
+  return out.join("\n");
+}
+async function copyText(text, okMsg){
+  try{ await navigator.clipboard.writeText(text); alert(okMsg); }
+  catch(e){
+    const t = h("textarea",{style:"position:fixed;top:0;left:0;opacity:0"}); t.value = text; document.body.append(t); t.select();
+    const ok = document.execCommand("copy"); t.remove();
+    alert(ok ? okMsg : "Copy failed. Use Export CSV instead.");
+  }
+}
+function followUpText(){
+  const pq = allQuestions().filter(q=>item(q.id).pending), by = {};
+  pq.forEach(q=>{ const k = item(q.id).pendFrom || state.meta.auditee || "Auditee"; (by[k] = by[k] || []).push(q); });
+  const out = ["Hi,", "", "Thank you for your time during the " + pk().name + " " + typeShort() + ". To complete the report, please share the following evidence:", ""];
+  Object.keys(by).forEach(k=>{
+    out.push(k + ":");
+    by[k].forEach(q=>{ const it = item(q.id); out.push("- " + (it.pendWhat||q.evidence||q.text) + " (" + refText(q) + (it.pendDue ? ", by " + it.pendDue : "") + ")"); });
+    out.push("");
+  });
+  out.push("Please share copies with personal data removed. Thank you.", "", (state.meta.auditor||""));
+  return out.join("\n");
+}
+function qualityChecks(){
+  const out = [], today = new Date().toISOString().slice(0,10);
+  allQuestions().forEach(q=>{
+    const it = item(q.id), r = it.result;
+    if(r==="Conforms" && !(it.evidence||"").trim()) out.push({id:q.id, msg:"is marked " + L(r) + " but has no evidence recorded."});
+    if(NCS.includes(r)){
+      const miss = [!(it.req||"").trim()&&"requirement", !((it.objev||it.evidence||"").trim())&&"objective evidence", !(it.stmt||"").trim()&&"finding statement"].filter(Boolean);
+      if(miss.length) out.push({id:q.id, msg:"(" + L(r) + ") is missing: " + miss.join(", ") + "."});
+    }
+    if(["OFI","Observation","Positive"].includes(r) && !(it.stmt||"").trim()) out.push({id:q.id, msg:"(" + L(r) + ") has no statement for the report."});
+    if(r && !FINDINGS.includes(r) && (it.stmt||"").trim()) out.push({id:q.id, msg:"is " + L(r) + " but still has a finding statement, which will appear in the CSV."});
+    if(it.pending && it.pendDue && it.pendDue < today) out.push({id:q.id, msg:"has evidence overdue since " + it.pendDue + (it.pendFrom ? " (" + it.pendFrom + ")" : "") + "."});
+    if(it.pending && r==="Conforms") out.push({id:q.id, msg:"is marked " + L(r) + " while evidence is still pending."});
+  });
+  const na = allQuestions().filter(q=>!item(q.id).result && !item(q.id).pending);
+  if(na.length) out.push({id:na[0].id, msg:(na.length>1 ? "and " + (na.length-1) + " other question" + (na.length===2?"":"s") + " have" : "has") + " no result and no evidence pending: " + na.map(q=>q.id).join(", ") + ". Audit them, mark evidence pending, or list them as not covered."});
+  return out;
+}
+
+/* ---------- Report ---------- */
+function esc(t){ return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function para(t){ return esc(t).split(/\n{2,}/).map(p=>"<p>"+p.replace(/\n/g,"<br>")+"</p>").join(""); }
+function exportReport(){
+  if(!pk()) return alert("No audit open.");
+  const withShots = shotCount() ? confirm("Include screenshots in the report?\n\nOK: include them (larger file; check every image is redacted first).\nCancel: text only.") : false;
+  const qs = allQuestions(), refs = findingRefs(), m = state.meta, p = pk();
+  const cnt = r => qs.filter(q=>(item(q.id).result||"")===r).length;
+  const sname = id => (sec(id)||{}).name || id;
+  const order = ["Major NC","Minor NC","Observation","OFI","Positive","Conforms","Not applicable"];
+  const inScope = (p.scopeOptions||[]).filter(o=>scopeOn(o.id)).map(o=>o.label), outScope = (p.scopeOptions||[]).filter(o=>!scopeOn(o.id)).map(o=>o.label);
+  const H = [];
+  H.push('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>' + esc((m.auditee||"") + " " + p.name + " audit report") + '</title><style>' +
+    'body{font:11pt Calibri,Arial,sans-serif;color:#1d2430;max-width:900px;margin:30px auto;padding:0 20px;line-height:1.45}' +
+    'h1{font-size:20pt;margin:0 0 4px}h2{font-size:14pt;margin:26px 0 8px;border-bottom:1px solid #ccd;padding-bottom:4px}h3{font-size:12pt;margin:16px 0 6px}' +
+    'table{border-collapse:collapse;width:100%;font-size:10pt;margin:6px 0 12px}th,td{border:1px solid #cfd4dc;padding:5px 7px;vertical-align:top;text-align:left}th{background:#eef1f6}' +
+    '.f{border:1px solid #cfd4dc;border-left:5px solid #8a93a3;padding:8px 12px;margin:10px 0;page-break-inside:avoid}' +
+    '.r-Major{border-left-color:#c0262d}.r-Minor{border-left-color:#b45d09}.r-Observation{border-left-color:#8a6400}.r-OFI{border-left-color:#2f5bd3}.r-Positive{border-left-color:#0f7c86}' +
+    '.f p{margin:4px 0}figure{margin:8px 0;page-break-inside:avoid}figure img{max-width:100%;border:1px solid #cfd4dc}figcaption{font-size:9pt;color:#555}.muted{color:#667085}' +
+    '</style></head><body>');
+  H.push('<h1>' + esc(m.auditee||"") + ' &middot; ' + esc(p.name) + ' ' + esc(typeShort()) + ' report</h1>');
+  H.push('<p class="muted">DRAFT &middot; generated ' + esc(new Date().toISOString().slice(0,10)) + '</p>');
+  const row = (k,v)=>'<tr><th style="width:28%">' + k + '</th><td>' + v + '</td></tr>';
+  H.push('<table>' + row("Auditee", esc(m.auditee)) + row("Type of audit", esc(m.auditType)) + row("Audit date", esc(dayDate(0)) + (sessions().some(s=>s.day>0) ? " to " + esc(dayDate(sessions()[sessions().length-1].day)) : "")) +
+    (m.period ? row("Period covered", esc(m.period)) : "") + row("Auditor", esc(m.auditor) + (m.team ? "<br>" + esc(m.team) : "")) + (m.contacts ? row("Contacts", para(m.contacts)) : "") +
+    row("Criteria", esc(p.name) + (p.title ? " &middot; " + esc(p.title) : "") + ", and the auditee's own documented procedures") +
+    (inScope.length ? row("Areas in scope", esc(inScope.join("; "))) : "") + (outScope.length ? row("Areas not in scope", esc(outScope.join("; "))) : "") +
+    (m.scopeStatement ? row("Auditee scope", para(m.scopeStatement)) : "") + row("Method", esc(m.method)) + '</table>');
+  H.push('<h2>Summary of results</h2><table><tr>' + order.map(r=>'<th>' + esc(L(r)) + '</th>').join("") + '<th>Not audited</th></tr><tr>' + order.map(r=>'<td>' + cnt(r) + '</td>').join("") + '<td>' + cnt("") + '</td></tr></table>');
+  H.push('<h2>Findings</h2>');
+  let anyF = false;
+  FINDINGS.forEach(g=>{
+    const list = qs.filter(q=>item(q.id).result===g); if(!list.length) return; anyF = true;
+    H.push('<h3>' + esc(L(g)) + ' (' + list.length + ')</h3>');
+    list.forEach(q=>{ const it = item(q.id);
+      H.push('<div class="f r-' + g.split(" ")[0] + '"><p><b>' + esc(refs[q.id]) + '</b> &middot; ' + esc(refText(q)) + ' &middot; ' + esc(sname(q.section)) + ' (' + esc(q.id) + ')</p>');
+      if(NCS.includes(g)) H.push('<p><b>Requirement:</b> ' + esc(it.req) + '</p><p><b>Objective evidence:</b> ' + esc(it.objev||it.evidence) + '</p><p><b>Finding:</b> ' + esc(it.stmt) + '</p>');
+      else H.push(para(it.stmt||it.notes||""));
+      if(withShots) (it.shots||[]).forEach((s,j)=>H.push('<figure><img src="' + s.data + '" alt=""><figcaption>' + esc(shotName(q.id,j) + (s.caption ? ": " + s.caption : "")) + '</figcaption></figure>'));
+      H.push('</div>');
+    });
+  });
+  if(!anyF) H.push('<p>No findings were raised.</p>');
+  H.push('<h2>Results by question</h2>');
+  let last = null;
+  qs.forEach(q=>{
+    if(q.section !== last){ if(last !== null) H.push('</table>'); last = q.section; H.push('<h3>' + esc(sname(q.section)) + '</h3><table><tr><th style="width:8%">ID</th><th style="width:9%">Ref</th><th style="width:34%">Question</th><th style="width:12%">Result</th><th>Evidence and notes</th></tr>'); }
+    const it = item(q.id);
+    H.push('<tr><td>' + esc(q.id) + '</td><td>' + esc(q.ref) + '</td><td>' + (q.title ? '<b>' + esc(q.title) + '</b><br>' : '') + esc(q.text) + '</td><td>' + esc(L(it.result) + (refs[q.id] ? " (" + refs[q.id] + ")" : "") + (it.pending ? " · evidence pending" : "")) + '</td><td>' + (it.evidence ? '<b>Evidence:</b> ' + para(it.evidence) : '') + (it.notes ? para(it.notes) : '') + '</td></tr>');
+  });
+  if(last !== null) H.push('</table>');
+  const pq = qs.filter(q=>item(q.id).pending);
+  if(pq.length){ H.push('<h2>Evidence pending</h2><table><tr><th>ID</th><th>Ref</th><th>What\'s needed</th><th>From</th><th>Due</th></tr>');
+    pq.forEach(q=>{ const it = item(q.id); H.push('<tr><td>' + esc(q.id) + '</td><td>' + esc(q.ref) + '</td><td>' + esc(it.pendWhat||q.evidence) + '</td><td>' + esc(it.pendFrom) + '</td><td>' + esc(it.pendDue) + '</td></tr>'); });
+    H.push('</table>'); }
+  const rm = state.removed.map(id=>everyQuestion().find(x=>x.id===id)).filter(q=>q && sectionInScope(sec(q.section)));
+  const na = qs.filter(q=>!item(q.id).result && !item(q.id).pending);
+  if(na.length || rm.length){
+    H.push('<h2>Not covered by this audit</h2><ul>');
+    na.forEach(q=>H.push('<li>' + esc(q.id) + ' &middot; ' + esc(refText(q)) + ' &middot; ' + esc(q.title ? q.title + ": " + q.text : q.text) + '</li>'));
+    rm.forEach(q=>H.push('<li>' + esc(q.id) + ' &middot; ' + esc(refText(q)) + ' &middot; ' + esc(q.title ? q.title + ": " + q.text : q.text) + ' (removed from the checklist)</li>'));
+    H.push('</ul>');
+  }
+  H.push('<p class="muted">Checklist: ' + esc(p.name) + (p.version ? ' pack v' + esc(p.version) : '') + '. ' + esc(p.notice || "") + '</p>');
+  H.push('</body></html>');
+  download(base() + " audit report " + stamp() + ".html", H.join("\n"), "text/html");
+}
+document.getElementById("btnReport").onclick = ()=>exportReport();
+
+/* ================= Keyboard ================= */
+document.addEventListener("keydown", e=>{
+  if(document.getElementById("overlay") || !pk()) return;
+  const tag = (document.activeElement||{}).tagName;
+  if(["INPUT","TEXTAREA","SELECT"].includes(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const cards = [...document.querySelectorAll(".card[data-q]")];
+  if(e.key==="j" || e.key==="k"){
+    if(!cards.length) return;
+    let i = cards.findIndex(c=>c.dataset.q===activeQ);
+    i = e.key==="j" ? Math.min(cards.length-1, i+1) : Math.max(0, i<0?0:i-1);
+    const el = cards[i]; document.querySelectorAll(".card.active").forEach(x=>x.classList.remove("active"));
+    el.classList.add("active"); activeQ = el.dataset.q; el.scrollIntoView({block:"center"}); e.preventDefault(); return;
+  }
+  if(!activeQ || !cards.some(c=>c.dataset.q===activeQ)) return;
+  const q = qById(activeQ); if(!q) return;
+  if(e.key==="0"){ if(item(q.id).result) setResult(q, item(q.id).result); e.preventDefault(); return; }
+  const n = Number(e.key);
+  if(n>=1 && n<=RESULTS.length){ setResult(q, RESULTS[n-1]); e.preventDefault(); }
+});
+
+/* ================= Clocks ================= */
+function tickClocks(){
+  document.querySelectorAll("[data-tz]").forEach(b=>{ try{ b.textContent = partsAt(b.dataset.tz, Date.now()).hm; }catch(e){} });
+  tickTimer();
+}
+let lastNow = null;
+setInterval(()=>{ tickClocks(); const n = agendaNow(); if(n !== lastNow){ lastNow = n; renderNav(); } }, 1000);
+
+/* ================= Start ================= */
+(async function init(){
+  if(prefs.cache){
+    try{ const c = localStorage.getItem(CACHE_KEY); if(c){ const o = JSON.parse(c); if(!sanitizeState(o)){ loadState(o); restoredFromCache = true; } } }catch(e){}
+    if(fsSupported){ const hd = await kvGet("lastFile"); if(hd && hd.name) lastHandleName = hd.name; }
+  }
+  if(!pk()) state.current = "start";
+  renderAll();
+})();
+</script>
+</body>
+</html>
