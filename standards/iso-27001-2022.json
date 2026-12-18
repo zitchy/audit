@@ -1,0 +1,1126 @@
+{
+ "format": "audit-pack/1",
+ "id": "iso-27001-2022",
+ "name": "ISO/IEC 27001:2022",
+ "title": "Information security management systems - Requirements",
+ "version": "1.0.0",
+ "description": "ISMS clauses 4 to 10 and all 93 Annex A controls. Turn Annex A themes on or off to match the audit scope.",
+ "notice": "Questions are written for this tool and summarise each requirement in plain words. Control numbers and titles follow ISO/IEC 27001:2022 Annex A; the requirement text is not reproduced. Use your licensed copy of the standard for the exact wording.",
+ "refLabel": "Clause",
+ "scopeOptions": [
+  {
+   "id": "clauses",
+   "label": "ISMS clauses 4-10",
+   "default": true
+  },
+  {
+   "id": "a5",
+   "label": "Annex A 5 Organizational controls (37)",
+   "default": true
+  },
+  {
+   "id": "a6",
+   "label": "Annex A 6 People controls (8)",
+   "default": true
+  },
+  {
+   "id": "a7",
+   "label": "Annex A 7 Physical controls (14)",
+   "default": true
+  },
+  {
+   "id": "a8",
+   "label": "Annex A 8 Technological controls (34)",
+   "default": true
+  }
+ ],
+ "sections": [
+  {
+   "id": "c4",
+   "name": "Clause 4 Context of the organization",
+   "minutes": 25,
+   "group": "ISMS clauses 4-10",
+   "scope": "clauses",
+   "refLabel": "Clause"
+  },
+  {
+   "id": "c5",
+   "name": "Clause 5 Leadership",
+   "minutes": 20,
+   "group": "ISMS clauses 4-10",
+   "scope": "clauses",
+   "refLabel": "Clause"
+  },
+  {
+   "id": "c6",
+   "name": "Clause 6 Planning: risk assessment, treatment and SoA",
+   "minutes": 50,
+   "group": "ISMS clauses 4-10",
+   "scope": "clauses",
+   "refLabel": "Clause"
+  },
+  {
+   "id": "c7",
+   "name": "Clause 7 Support",
+   "minutes": 30,
+   "group": "ISMS clauses 4-10",
+   "scope": "clauses",
+   "refLabel": "Clause"
+  },
+  {
+   "id": "c8",
+   "name": "Clause 8 Operation",
+   "minutes": 20,
+   "group": "ISMS clauses 4-10",
+   "scope": "clauses",
+   "refLabel": "Clause"
+  },
+  {
+   "id": "c9",
+   "name": "Clause 9 Performance evaluation",
+   "minutes": 30,
+   "group": "ISMS clauses 4-10",
+   "scope": "clauses",
+   "refLabel": "Clause"
+  },
+  {
+   "id": "c10",
+   "name": "Clause 10 Improvement",
+   "minutes": 15,
+   "group": "ISMS clauses 4-10",
+   "scope": "clauses",
+   "refLabel": "Clause"
+  },
+  {
+   "id": "a5a",
+   "name": "A.5.1-5.8 Governance, roles and threat intelligence",
+   "minutes": 35,
+   "group": "Annex A Organizational controls",
+   "scope": "a5",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a5b",
+   "name": "A.5.9-5.14 Assets and information handling",
+   "minutes": 30,
+   "group": "Annex A Organizational controls",
+   "scope": "a5",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a5c",
+   "name": "A.5.15-5.18 Access control and identity",
+   "minutes": 25,
+   "group": "Annex A Organizational controls",
+   "scope": "a5",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a5d",
+   "name": "A.5.19-5.23 Suppliers and cloud services",
+   "minutes": 30,
+   "group": "Annex A Organizational controls",
+   "scope": "a5",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a5e",
+   "name": "A.5.24-5.30 Incidents and continuity",
+   "minutes": 35,
+   "group": "Annex A Organizational controls",
+   "scope": "a5",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a5f",
+   "name": "A.5.31-5.37 Compliance and procedures",
+   "minutes": 30,
+   "group": "Annex A Organizational controls",
+   "scope": "a5",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a6",
+   "name": "A.6 People controls",
+   "minutes": 35,
+   "group": "Annex A People controls",
+   "scope": "a6",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a7",
+   "name": "A.7 Physical controls",
+   "minutes": 40,
+   "group": "Annex A Physical controls",
+   "scope": "a7",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a8a",
+   "name": "A.8.1-8.5 Endpoints and access",
+   "minutes": 30,
+   "group": "Annex A Technological controls",
+   "scope": "a8",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a8b",
+   "name": "A.8.6-8.14 Operations and data protection",
+   "minutes": 40,
+   "group": "Annex A Technological controls",
+   "scope": "a8",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a8c",
+   "name": "A.8.15-8.23 Logging, monitoring and networks",
+   "minutes": 40,
+   "group": "Annex A Technological controls",
+   "scope": "a8",
+   "refLabel": "Control"
+  },
+  {
+   "id": "a8d",
+   "name": "A.8.24-8.34 Cryptography, development and change",
+   "minutes": 45,
+   "group": "Annex A Technological controls",
+   "scope": "a8",
+   "refLabel": "Control"
+  }
+ ],
+ "questions": [
+  {
+   "id": "C01",
+   "ref": "4.1",
+   "section": "c4",
+   "text": "What internal and external issues are relevant to the ISMS and its intended outcomes? How are they kept current?",
+   "evidence": "Context analysis or issues register; review date"
+  },
+  {
+   "id": "C02",
+   "ref": "4.2",
+   "section": "c4",
+   "text": "Who are the interested parties relevant to the ISMS, what are their relevant requirements (legal, regulatory, contractual), and which of these are addressed through the ISMS?",
+   "evidence": "Interested parties register; legal and contractual requirements register"
+  },
+  {
+   "id": "C03",
+   "ref": "4.3",
+   "section": "c4",
+   "text": "Is the ISMS scope documented, taking account of issues, requirements, and interfaces and dependencies with activities done by others (cloud providers, outsourced IT, group companies)?",
+   "evidence": "ISMS scope statement; boundary diagram; list of interfaces and dependencies"
+  },
+  {
+   "id": "C04",
+   "ref": "4.4",
+   "section": "c4",
+   "text": "Are the ISMS processes and their interactions established, implemented, maintained and improved?",
+   "evidence": "ISMS manual or process map; process owners"
+  },
+  {
+   "id": "C05",
+   "ref": "5.1",
+   "section": "c5",
+   "text": "How does top management show leadership: policy and objectives aligned with strategy, ISMS integrated into business processes, resources provided, importance communicated, outcomes achieved?",
+   "evidence": "Management meeting records; budget and resource approvals; communications from leadership"
+  },
+  {
+   "id": "C06",
+   "ref": "5.2",
+   "section": "c5",
+   "text": "Is the information security policy appropriate, a framework for objectives, committed to meeting requirements and continual improvement, documented, communicated internally and available to interested parties as appropriate?",
+   "evidence": "Approved information security policy; communication and acknowledgement records"
+  },
+  {
+   "id": "C07",
+   "ref": "5.3",
+   "section": "c5",
+   "text": "Are responsibilities and authorities assigned and communicated for making sure the ISMS conforms to the standard and for reporting ISMS performance to top management?",
+   "evidence": "Roles and responsibilities; RACI; appointment of ISMS owner or CISO"
+  },
+  {
+   "id": "C08",
+   "ref": "6.1.1",
+   "section": "c6",
+   "text": "When planning the ISMS, were risks and opportunities from the context and interested parties determined, with actions planned, integrated into processes and evaluated for effectiveness?",
+   "evidence": "ISMS risk and opportunity plan; action records"
+  },
+  {
+   "id": "C09",
+   "ref": "6.1.2",
+   "section": "c6",
+   "text": "Is there a defined information security risk assessment process with risk acceptance criteria and criteria for performing assessments, producing consistent, valid and comparable results? Are risk owners identified, and are likelihood and consequences analysed and risks prioritised?",
+   "evidence": "Risk assessment methodology; risk acceptance criteria; risk register"
+  },
+  {
+   "id": "C10",
+   "ref": "6.1.2",
+   "section": "c6",
+   "text": "Sample two risks from the register: are the asset or scenario, owner, likelihood, consequence, level and evaluation recorded and consistent with the method?",
+   "evidence": "Risk register entries for the sampled risks"
+  },
+  {
+   "id": "C11",
+   "ref": "6.1.3",
+   "section": "c6",
+   "text": "Were treatment options chosen and the necessary controls determined, then compared with Annex A so nothing necessary is missed? Is there a risk treatment plan approved by risk owners, with residual risks accepted?",
+   "evidence": "Risk treatment plan; risk owner approvals; residual risk acceptance records"
+  },
+  {
+   "id": "C12",
+   "ref": "6.1.3",
+   "section": "c6",
+   "text": "Does the Statement of Applicability list the necessary controls, justify including them, state whether they are implemented, and justify any Annex A control left out? Is it consistent with the risk treatment plan?",
+   "evidence": "Statement of Applicability (version, approval date); cross-check with the treatment plan"
+  },
+  {
+   "id": "C13",
+   "ref": "6.2",
+   "section": "c6",
+   "text": "Are information security objectives consistent with the policy, measurable where practicable, monitored, communicated and updated? For two objectives: what, resources, who, when, how results are evaluated?",
+   "evidence": "Information security objectives plan; monitoring results"
+  },
+  {
+   "id": "C14",
+   "ref": "6.3",
+   "section": "c6",
+   "text": "When changes to the ISMS are needed, are they carried out in a planned way? Trace one change.",
+   "evidence": "ISMS change records"
+  },
+  {
+   "id": "C15",
+   "ref": "7.1",
+   "section": "c7",
+   "text": "Are the resources needed for the ISMS determined and provided (people, budget, tools)?",
+   "evidence": "Resource plan; budget approvals; staffing of security roles"
+  },
+  {
+   "id": "C16",
+   "ref": "7.2",
+   "section": "c7",
+   "text": "Is the competence needed for roles affecting information security determined and achieved, with actions to fill gaps and records kept? Sample two people.",
+   "evidence": "Competence matrix; training and certification records for the sampled people"
+  },
+  {
+   "id": "C17",
+   "ref": "7.3",
+   "section": "c7",
+   "text": "Are people aware of the policy, their contribution to the ISMS, and the implications of not conforming?",
+   "evidence": "Awareness programme; completion records; staff interviews"
+  },
+  {
+   "id": "C18",
+   "ref": "7.4",
+   "section": "c7",
+   "text": "Is it determined what to communicate about information security, when, with whom, how, and who communicates? Does practice match?",
+   "evidence": "Communication plan or matrix; examples"
+  },
+  {
+   "id": "C19",
+   "ref": "7.5",
+   "section": "c7",
+   "text": "Is ISMS documented information identified, reviewed, approved, version controlled, protected, distributed and retained as planned, including documents of external origin? Sample three documents.",
+   "evidence": "Document register; document control procedure; sampled documents"
+  },
+  {
+   "id": "C20",
+   "ref": "8.1",
+   "section": "c8",
+   "text": "Are the processes needed to meet ISMS requirements planned, implemented and controlled, with criteria, records, planned changes controlled and externally provided processes, products or services controlled?",
+   "evidence": "Operational procedures; supplier controls; change records"
+  },
+  {
+   "id": "C21",
+   "ref": "8.2",
+   "section": "c8",
+   "text": "Are risk assessments performed at planned intervals and when significant changes are proposed or occur, with results retained?",
+   "evidence": "Dated risk assessment records; change-triggered assessments"
+  },
+  {
+   "id": "C22",
+   "ref": "8.3",
+   "section": "c8",
+   "text": "Is the risk treatment plan being implemented, with results retained? Check progress on two treatment actions.",
+   "evidence": "Treatment plan status; evidence for the sampled actions"
+  },
+  {
+   "id": "C23",
+   "ref": "9.1",
+   "section": "c9",
+   "text": "Is it determined what is monitored and measured, the methods, when, who does it, and when results are analysed and evaluated? Are results retained and used to evaluate performance and effectiveness?",
+   "evidence": "Metrics or KPI plan; dashboards; analysis records"
+  },
+  {
+   "id": "C24",
+   "ref": "9.2",
+   "section": "c9",
+   "text": "Is there an internal audit programme with frequency, methods, responsibilities and reporting, based on the importance of processes and previous results? Are audits objective and impartial, and results reported to management?",
+   "evidence": "Audit programme; audit plans and reports; auditor independence"
+  },
+  {
+   "id": "C25",
+   "ref": "9.3",
+   "section": "c9",
+   "text": "Is management review held at planned intervals, covering previous actions, changes in issues and interested party needs, performance feedback (nonconformities, monitoring, audit results, objectives), interested party feedback, risk results and treatment status, and improvement opportunities? Are decisions recorded?",
+   "evidence": "Management review minutes and action log"
+  },
+  {
+   "id": "C26",
+   "ref": "10.1",
+   "section": "c10",
+   "text": "How is continual improvement of the suitability, adequacy and effectiveness of the ISMS shown?",
+   "evidence": "Improvement register; examples of completed improvements"
+  },
+  {
+   "id": "C27",
+   "ref": "10.2",
+   "section": "c10",
+   "text": "For two nonconformities: reaction and correction, root cause, check for similar cases, corrective action, effectiveness review, and ISMS changes where needed? Are records kept?",
+   "evidence": "Nonconformity and corrective action log; root cause analysis"
+  },
+  {
+   "id": "A.5.1",
+   "ref": "A.5.1",
+   "section": "a5a",
+   "title": "Policies for information security",
+   "text": "Is there an information security policy and topic-specific policies, approved by management, published, communicated, acknowledged by relevant people, and reviewed at planned intervals or after significant changes?",
+   "evidence": "Policy set with approval and review dates; acknowledgement records"
+  },
+  {
+   "id": "A.5.2",
+   "ref": "A.5.2",
+   "section": "a5a",
+   "title": "Information security roles and responsibilities",
+   "text": "Are information security roles and responsibilities defined and allocated according to the organization's needs?",
+   "evidence": "Roles and responsibilities document; job descriptions; RACI"
+  },
+  {
+   "id": "A.5.3",
+   "ref": "A.5.3",
+   "section": "a5a",
+   "title": "Segregation of duties",
+   "text": "Are conflicting duties and areas of responsibility separated? Where separation isn't possible, what compensating controls exist?",
+   "evidence": "Segregation of duties matrix; access reviews for conflicting roles"
+  },
+  {
+   "id": "A.5.4",
+   "ref": "A.5.4",
+   "section": "a5a",
+   "title": "Management responsibilities",
+   "text": "Does management require all personnel to apply information security in line with the policies and procedures?",
+   "evidence": "Management communications; contract clauses; enforcement examples"
+  },
+  {
+   "id": "A.5.5",
+   "ref": "A.5.5",
+   "section": "a5a",
+   "title": "Contact with authorities",
+   "text": "Is contact established and maintained with relevant authorities (regulators, law enforcement, data protection authority, CERT)?",
+   "evidence": "List of authority contacts; who contacts them and when"
+  },
+  {
+   "id": "A.5.6",
+   "ref": "A.5.6",
+   "section": "a5a",
+   "title": "Contact with special interest groups",
+   "text": "Is contact maintained with special interest groups, security forums or professional associations?",
+   "evidence": "Memberships; advisories subscribed to"
+  },
+  {
+   "id": "A.5.7",
+   "ref": "A.5.7",
+   "section": "a5a",
+   "title": "Threat intelligence",
+   "text": "Is threat intelligence collected and analysed, and does it lead to action?",
+   "evidence": "Threat intelligence sources; analysis notes; resulting actions"
+  },
+  {
+   "id": "A.5.8",
+   "ref": "A.5.8",
+   "section": "a5a",
+   "title": "Information security in project management",
+   "text": "Is information security built into project management for all project types (requirements, risk assessment, sign-off)?",
+   "evidence": "Project methodology; security checklist in a sampled project"
+  },
+  {
+   "id": "A.5.9",
+   "ref": "A.5.9",
+   "section": "a5b",
+   "title": "Inventory of information and other associated assets",
+   "text": "Is there an inventory of information and other associated assets, with owners assigned, kept accurate?",
+   "evidence": "Asset inventory; owner assignments; last review date"
+  },
+  {
+   "id": "A.5.10",
+   "ref": "A.5.10",
+   "section": "a5b",
+   "title": "Acceptable use of information and other associated assets",
+   "text": "Are rules for acceptable use and handling of information and assets identified, documented and implemented?",
+   "evidence": "Acceptable use policy; acknowledgement records"
+  },
+  {
+   "id": "A.5.11",
+   "ref": "A.5.11",
+   "section": "a5b",
+   "title": "Return of assets",
+   "text": "Do personnel and other parties return the organization's assets when employment, contract or agreement changes or ends?",
+   "evidence": "Leaver checklist; asset return records for a sampled leaver"
+  },
+  {
+   "id": "A.5.12",
+   "ref": "A.5.12",
+   "section": "a5b",
+   "title": "Classification of information",
+   "text": "Is information classified by confidentiality, integrity, availability and interested party requirements?",
+   "evidence": "Classification scheme; examples of classified information"
+  },
+  {
+   "id": "A.5.13",
+   "ref": "A.5.13",
+   "section": "a5b",
+   "title": "Labelling of information",
+   "text": "Are there labelling procedures that match the classification scheme, and are they used?",
+   "evidence": "Labelling procedure; labelled documents or system labels"
+  },
+  {
+   "id": "A.5.14",
+   "ref": "A.5.14",
+   "section": "a5b",
+   "title": "Information transfer",
+   "text": "Are information transfer rules, procedures or agreements in place for all transfer methods (email, file transfer, physical media, verbal)?",
+   "evidence": "Information transfer policy; transfer agreements; secure transfer tools"
+  },
+  {
+   "id": "A.5.15",
+   "ref": "A.5.15",
+   "section": "a5c",
+   "title": "Access control",
+   "text": "Are access control rules for physical and logical access set and implemented based on business and security requirements?",
+   "evidence": "Access control policy; role definitions"
+  },
+  {
+   "id": "A.5.16",
+   "ref": "A.5.16",
+   "section": "a5c",
+   "title": "Identity management",
+   "text": "Is the full life cycle of identities managed (creation, change, removal), with unique identities and shared accounts justified?",
+   "evidence": "Identity management procedure; joiner, mover and leaver samples"
+  },
+  {
+   "id": "A.5.17",
+   "ref": "A.5.17",
+   "section": "a5c",
+   "title": "Authentication information",
+   "text": "Is the allocation and management of authentication information controlled, including telling people how to handle it?",
+   "evidence": "Password or authentication policy; secure credential issuing process"
+  },
+  {
+   "id": "A.5.18",
+   "ref": "A.5.18",
+   "section": "a5c",
+   "title": "Access rights",
+   "text": "Are access rights provisioned, reviewed, changed and removed according to the access control policy? Check a recent access review.",
+   "evidence": "Access requests and approvals; periodic access review records"
+  },
+  {
+   "id": "A.5.19",
+   "ref": "A.5.19",
+   "section": "a5d",
+   "title": "Information security in supplier relationships",
+   "text": "Are processes defined to manage the information security risks of using suppliers' products and services?",
+   "evidence": "Supplier security policy; supplier risk assessments"
+  },
+  {
+   "id": "A.5.20",
+   "ref": "A.5.20",
+   "section": "a5d",
+   "title": "Addressing information security within supplier agreements",
+   "text": "Are relevant information security requirements agreed with each supplier based on the type of relationship?",
+   "evidence": "Supplier contracts or DPAs with security clauses"
+  },
+  {
+   "id": "A.5.21",
+   "ref": "A.5.21",
+   "section": "a5d",
+   "title": "Managing information security in the information and communication technology (ICT) supply chain",
+   "text": "Are the information security risks in the ICT products and services supply chain managed?",
+   "evidence": "ICT supply chain requirements; vendor assessments for software and hardware"
+  },
+  {
+   "id": "A.5.22",
+   "ref": "A.5.22",
+   "section": "a5d",
+   "title": "Monitoring, review and change management of supplier services",
+   "text": "Are supplier security practices and service delivery monitored, reviewed, evaluated and changes managed?",
+   "evidence": "Supplier review records; assurance reports reviewed (for example SOC 2)"
+  },
+  {
+   "id": "A.5.23",
+   "ref": "A.5.23",
+   "section": "a5d",
+   "title": "Information security for use of cloud services",
+   "text": "Are processes for acquiring, using, managing and exiting cloud services defined according to security requirements?",
+   "evidence": "Cloud security policy; cloud service register; exit plans"
+  },
+  {
+   "id": "A.5.24",
+   "ref": "A.5.24",
+   "section": "a5e",
+   "title": "Information security incident management planning and preparation",
+   "text": "Is incident management planned and prepared, with processes, roles and responsibilities defined and communicated?",
+   "evidence": "Incident response plan; roles; contact lists"
+  },
+  {
+   "id": "A.5.25",
+   "ref": "A.5.25",
+   "section": "a5e",
+   "title": "Assessment and decision on information security events",
+   "text": "Are information security events assessed to decide whether they are incidents?",
+   "evidence": "Triage criteria; event log with decisions"
+  },
+  {
+   "id": "A.5.26",
+   "ref": "A.5.26",
+   "section": "a5e",
+   "title": "Response to information security incidents",
+   "text": "Are incidents responded to according to documented procedures? Trace one incident.",
+   "evidence": "Incident record for the sampled incident; timeline; communications"
+  },
+  {
+   "id": "A.5.27",
+   "ref": "A.5.27",
+   "section": "a5e",
+   "title": "Learning from information security incidents",
+   "text": "Is knowledge from incidents used to strengthen controls?",
+   "evidence": "Post-incident reviews; resulting actions"
+  },
+  {
+   "id": "A.5.28",
+   "ref": "A.5.28",
+   "section": "a5e",
+   "title": "Collection of evidence",
+   "text": "Are there procedures to identify, collect, acquire and preserve evidence about information security events?",
+   "evidence": "Evidence handling procedure; chain of custody form"
+  },
+  {
+   "id": "A.5.29",
+   "ref": "A.5.29",
+   "section": "a5e",
+   "title": "Information security during disruption",
+   "text": "Is information security maintained at an appropriate level during disruption?",
+   "evidence": "Business continuity plan security provisions; test results"
+  },
+  {
+   "id": "A.5.30",
+   "ref": "A.5.30",
+   "section": "a5e",
+   "title": "ICT readiness for business continuity",
+   "text": "Is ICT readiness planned, implemented, maintained and tested against business continuity objectives?",
+   "evidence": "ICT continuity plans; recovery objectives; test reports"
+  },
+  {
+   "id": "A.5.31",
+   "ref": "A.5.31",
+   "section": "a5f",
+   "title": "Legal, statutory, regulatory and contractual requirements",
+   "text": "Are legal, statutory, regulatory and contractual requirements relevant to information security identified, documented and kept up to date?",
+   "evidence": "Legal and regulatory register; review records"
+  },
+  {
+   "id": "A.5.32",
+   "ref": "A.5.32",
+   "section": "a5f",
+   "title": "Intellectual property rights",
+   "text": "Are procedures in place to protect intellectual property rights, including software licensing?",
+   "evidence": "Licence register; software compliance checks"
+  },
+  {
+   "id": "A.5.33",
+   "ref": "A.5.33",
+   "section": "a5f",
+   "title": "Protection of records",
+   "text": "Are records protected from loss, destruction, falsification, unauthorised access and release?",
+   "evidence": "Records retention schedule; storage protections"
+  },
+  {
+   "id": "A.5.34",
+   "ref": "A.5.34",
+   "section": "a5f",
+   "title": "Privacy and protection of PII",
+   "text": "Are privacy and PII protection requirements identified and met according to laws, regulations and contracts?",
+   "evidence": "Privacy policy; records of processing; DPIAs"
+  },
+  {
+   "id": "A.5.35",
+   "ref": "A.5.35",
+   "section": "a5f",
+   "title": "Independent review of information security",
+   "text": "Is the approach to information security independently reviewed at planned intervals or after significant changes?",
+   "evidence": "Independent review or audit reports"
+  },
+  {
+   "id": "A.5.36",
+   "ref": "A.5.36",
+   "section": "a5f",
+   "title": "Compliance with policies, rules and standards for information security",
+   "text": "Is compliance with the policy, topic-specific policies, rules and standards regularly reviewed?",
+   "evidence": "Compliance checks; management reviews of compliance"
+  },
+  {
+   "id": "A.5.37",
+   "ref": "A.5.37",
+   "section": "a5f",
+   "title": "Documented operating procedures",
+   "text": "Are operating procedures for information processing facilities documented and available to those who need them?",
+   "evidence": "Operating procedures; runbooks; access to them"
+  },
+  {
+   "id": "A.6.1",
+   "ref": "A.6.1",
+   "section": "a6",
+   "title": "Screening",
+   "text": "Are background checks carried out before joining and on an ongoing basis where relevant, in proportion to laws, business needs, classification and risks?",
+   "evidence": "Screening policy; screening records for sampled hires"
+  },
+  {
+   "id": "A.6.2",
+   "ref": "A.6.2",
+   "section": "a6",
+   "title": "Terms and conditions of employment",
+   "text": "Do employment contracts state the employee's and the organization's information security responsibilities?",
+   "evidence": "Employment contract template; signed samples"
+  },
+  {
+   "id": "A.6.3",
+   "ref": "A.6.3",
+   "section": "a6",
+   "title": "Information security awareness, education and training",
+   "text": "Do personnel receive suitable awareness, education and training, with regular updates relevant to their role?",
+   "evidence": "Training programme; completion rates; role-based training"
+  },
+  {
+   "id": "A.6.4",
+   "ref": "A.6.4",
+   "section": "a6",
+   "title": "Disciplinary process",
+   "text": "Is there a formal, communicated disciplinary process for policy violations?",
+   "evidence": "Disciplinary procedure; HR policy references"
+  },
+  {
+   "id": "A.6.5",
+   "ref": "A.6.5",
+   "section": "a6",
+   "title": "Responsibilities after termination or change of employment",
+   "text": "Are security responsibilities that remain after termination or change of employment defined, communicated and enforced?",
+   "evidence": "Leaver letters; NDA continuation clauses"
+  },
+  {
+   "id": "A.6.6",
+   "ref": "A.6.6",
+   "section": "a6",
+   "title": "Confidentiality or non-disclosure agreements",
+   "text": "Are confidentiality or non-disclosure agreements in place, reviewed, and signed by personnel and relevant parties?",
+   "evidence": "NDA template; signed NDAs for sampled people"
+  },
+  {
+   "id": "A.6.7",
+   "ref": "A.6.7",
+   "section": "a6",
+   "title": "Remote working",
+   "text": "Are security measures in place for people working remotely?",
+   "evidence": "Remote working policy; VPN or zero trust controls; device requirements"
+  },
+  {
+   "id": "A.6.8",
+   "ref": "A.6.8",
+   "section": "a6",
+   "title": "Information security event reporting",
+   "text": "Is there a way for personnel to report observed or suspected security events promptly through appropriate channels?",
+   "evidence": "Reporting channel; examples of reported events"
+  },
+  {
+   "id": "A.7.1",
+   "ref": "A.7.1",
+   "section": "a7",
+   "title": "Physical security perimeters",
+   "text": "Are security perimeters defined and used to protect areas containing information and other assets?",
+   "evidence": "Site plans; perimeter controls"
+  },
+  {
+   "id": "A.7.2",
+   "ref": "A.7.2",
+   "section": "a7",
+   "title": "Physical entry",
+   "text": "Are secure areas protected by appropriate entry controls and access points?",
+   "evidence": "Badge system; visitor log; access lists"
+  },
+  {
+   "id": "A.7.3",
+   "ref": "A.7.3",
+   "section": "a7",
+   "title": "Securing offices, rooms and facilities",
+   "text": "Is physical security designed and implemented for offices, rooms and facilities?",
+   "evidence": "Site security assessment; locked rooms"
+  },
+  {
+   "id": "A.7.4",
+   "ref": "A.7.4",
+   "section": "a7",
+   "title": "Physical security monitoring",
+   "text": "Are premises monitored continuously for unauthorised physical access?",
+   "evidence": "CCTV; alarm monitoring; review logs"
+  },
+  {
+   "id": "A.7.5",
+   "ref": "A.7.5",
+   "section": "a7",
+   "title": "Protecting against physical and environmental threats",
+   "text": "Is protection against physical and environmental threats (fire, flood, power, unrest) designed and implemented?",
+   "evidence": "Fire suppression; environmental monitoring; risk assessment"
+  },
+  {
+   "id": "A.7.6",
+   "ref": "A.7.6",
+   "section": "a7",
+   "title": "Working in secure areas",
+   "text": "Are security measures for working in secure areas designed and implemented?",
+   "evidence": "Secure area rules; supervision of third parties"
+  },
+  {
+   "id": "A.7.7",
+   "ref": "A.7.7",
+   "section": "a7",
+   "title": "Clear desk and clear screen",
+   "text": "Are clear desk rules for papers and removable media and clear screen rules defined and enforced?",
+   "evidence": "Clear desk and screen policy; screen lock settings; spot checks"
+  },
+  {
+   "id": "A.7.8",
+   "ref": "A.7.8",
+   "section": "a7",
+   "title": "Equipment siting and protection",
+   "text": "Is equipment sited securely and protected?",
+   "evidence": "Equipment placement; server room photos"
+  },
+  {
+   "id": "A.7.9",
+   "ref": "A.7.9",
+   "section": "a7",
+   "title": "Security of assets off-premises",
+   "text": "Are assets used off-site protected?",
+   "evidence": "Off-site equipment policy; laptop encryption"
+  },
+  {
+   "id": "A.7.10",
+   "ref": "A.7.10",
+   "section": "a7",
+   "title": "Storage media",
+   "text": "Is storage media managed through acquisition, use, transport and disposal according to classification and handling rules?",
+   "evidence": "Media handling procedure; media register; destruction certificates"
+  },
+  {
+   "id": "A.7.11",
+   "ref": "A.7.11",
+   "section": "a7",
+   "title": "Supporting utilities",
+   "text": "Are processing facilities protected from power failures and other disruptions caused by supporting utilities?",
+   "evidence": "UPS; generator; maintenance and test records"
+  },
+  {
+   "id": "A.7.12",
+   "ref": "A.7.12",
+   "section": "a7",
+   "title": "Cabling security",
+   "text": "Are cables carrying power, data or supporting services protected from interception, interference or damage?",
+   "evidence": "Cabling layout; protected conduits"
+  },
+  {
+   "id": "A.7.13",
+   "ref": "A.7.13",
+   "section": "a7",
+   "title": "Equipment maintenance",
+   "text": "Is equipment maintained correctly to ensure its availability, integrity and confidentiality?",
+   "evidence": "Maintenance schedule and records"
+  },
+  {
+   "id": "A.7.14",
+   "ref": "A.7.14",
+   "section": "a7",
+   "title": "Secure disposal or re-use of equipment",
+   "text": "Are items with storage media checked so sensitive data and licensed software are removed or securely overwritten before disposal or re-use?",
+   "evidence": "Disposal procedure; wipe or destruction certificates"
+  },
+  {
+   "id": "A.8.1",
+   "ref": "A.8.1",
+   "section": "a8a",
+   "title": "User end point devices",
+   "text": "Is information stored on, processed by or accessible through user endpoint devices protected?",
+   "evidence": "Endpoint policy; MDM enrolment; encryption status reports"
+  },
+  {
+   "id": "A.8.2",
+   "ref": "A.8.2",
+   "section": "a8a",
+   "title": "Privileged access rights",
+   "text": "Is the allocation and use of privileged access rights restricted and managed?",
+   "evidence": "Privileged account list; approvals; PAM tool; review records"
+  },
+  {
+   "id": "A.8.3",
+   "ref": "A.8.3",
+   "section": "a8a",
+   "title": "Information access restriction",
+   "text": "Is access to information and other associated assets restricted according to the access control policy?",
+   "evidence": "Role-based permissions; sampled access checks"
+  },
+  {
+   "id": "A.8.4",
+   "ref": "A.8.4",
+   "section": "a8a",
+   "title": "Access to source code",
+   "text": "Is read and write access to source code, development tools and software libraries managed appropriately?",
+   "evidence": "Repository permissions; branch protection"
+  },
+  {
+   "id": "A.8.5",
+   "ref": "A.8.5",
+   "section": "a8a",
+   "title": "Secure authentication",
+   "text": "Are secure authentication technologies and procedures in place, based on access restrictions and the access control policy?",
+   "evidence": "MFA coverage; SSO configuration; lockout settings"
+  },
+  {
+   "id": "A.8.6",
+   "ref": "A.8.6",
+   "section": "a8b",
+   "title": "Capacity management",
+   "text": "Is the use of resources monitored and adjusted in line with current and expected capacity needs?",
+   "evidence": "Capacity monitoring; capacity plans"
+  },
+  {
+   "id": "A.8.7",
+   "ref": "A.8.7",
+   "section": "a8b",
+   "title": "Protection against malware",
+   "text": "Is protection against malware implemented and supported by user awareness?",
+   "evidence": "Anti-malware or EDR coverage; alert handling"
+  },
+  {
+   "id": "A.8.8",
+   "ref": "A.8.8",
+   "section": "a8b",
+   "title": "Management of technical vulnerabilities",
+   "text": "Is information about technical vulnerabilities obtained, exposure evaluated, and appropriate measures taken? Check patch timelines for a sample of critical vulnerabilities.",
+   "evidence": "Vulnerability scans; patch SLAs; remediation records"
+  },
+  {
+   "id": "A.8.9",
+   "ref": "A.8.9",
+   "section": "a8b",
+   "title": "Configuration management",
+   "text": "Are security configurations of hardware, software, services and networks established, documented, implemented, monitored and reviewed?",
+   "evidence": "Configuration baselines; hardening standards; drift monitoring"
+  },
+  {
+   "id": "A.8.10",
+   "ref": "A.8.10",
+   "section": "a8b",
+   "title": "Information deletion",
+   "text": "Is information deleted when no longer required in systems, devices or other storage media?",
+   "evidence": "Data deletion procedure; deletion logs"
+  },
+  {
+   "id": "A.8.11",
+   "ref": "A.8.11",
+   "section": "a8b",
+   "title": "Data masking",
+   "text": "Is data masking used according to the access control policy, business needs and legal requirements?",
+   "evidence": "Masking rules; examples in non-production"
+  },
+  {
+   "id": "A.8.12",
+   "ref": "A.8.12",
+   "section": "a8b",
+   "title": "Data leakage prevention",
+   "text": "Are data leakage prevention measures applied to systems, networks and devices that process, store or transmit sensitive information?",
+   "evidence": "DLP policy and tool configuration; incident examples"
+  },
+  {
+   "id": "A.8.13",
+   "ref": "A.8.13",
+   "section": "a8b",
+   "title": "Information backup",
+   "text": "Are backup copies of information, software and systems maintained and regularly tested according to the backup policy?",
+   "evidence": "Backup policy; backup job reports; restore test records"
+  },
+  {
+   "id": "A.8.14",
+   "ref": "A.8.14",
+   "section": "a8b",
+   "title": "Redundancy of information processing facilities",
+   "text": "Are information processing facilities implemented with enough redundancy to meet availability requirements?",
+   "evidence": "Architecture diagrams; failover tests"
+  },
+  {
+   "id": "A.8.15",
+   "ref": "A.8.15",
+   "section": "a8c",
+   "title": "Logging",
+   "text": "Are logs recording activities, exceptions, faults and other relevant events produced, stored, protected and analysed?",
+   "evidence": "Logging standard; log retention; SIEM configuration"
+  },
+  {
+   "id": "A.8.16",
+   "ref": "A.8.16",
+   "section": "a8c",
+   "title": "Monitoring activities",
+   "text": "Are networks, systems and applications monitored for anomalous behaviour, with action taken to evaluate potential incidents?",
+   "evidence": "Monitoring alerts; SOC tickets; review records"
+  },
+  {
+   "id": "A.8.17",
+   "ref": "A.8.17",
+   "section": "a8c",
+   "title": "Clock synchronization",
+   "text": "Are the clocks of information processing systems synchronised to approved time sources?",
+   "evidence": "NTP configuration"
+  },
+  {
+   "id": "A.8.18",
+   "ref": "A.8.18",
+   "section": "a8c",
+   "title": "Use of privileged utility programs",
+   "text": "Is the use of utility programs that can override system and application controls restricted and tightly controlled?",
+   "evidence": "List of privileged utilities; access restrictions"
+  },
+  {
+   "id": "A.8.19",
+   "ref": "A.8.19",
+   "section": "a8c",
+   "title": "Installation of software on operational systems",
+   "text": "Are procedures and measures in place to securely manage software installation on operational systems?",
+   "evidence": "Software installation policy; allow-listing; change records"
+  },
+  {
+   "id": "A.8.20",
+   "ref": "A.8.20",
+   "section": "a8c",
+   "title": "Networks security",
+   "text": "Are networks and network devices secured, managed and controlled to protect information in systems and applications?",
+   "evidence": "Network diagrams; firewall rules; device hardening"
+  },
+  {
+   "id": "A.8.21",
+   "ref": "A.8.21",
+   "section": "a8c",
+   "title": "Security of network services",
+   "text": "Are security mechanisms, service levels and service requirements of network services identified, implemented and monitored?",
+   "evidence": "Network service agreements; monitoring"
+  },
+  {
+   "id": "A.8.22",
+   "ref": "A.8.22",
+   "section": "a8c",
+   "title": "Segregation of networks",
+   "text": "Are groups of information services, users and information systems segregated in the networks?",
+   "evidence": "Network segmentation design; VLANs or security groups"
+  },
+  {
+   "id": "A.8.23",
+   "ref": "A.8.23",
+   "section": "a8c",
+   "title": "Web filtering",
+   "text": "Is access to external websites managed to reduce exposure to malicious content?",
+   "evidence": "Web filtering configuration; blocked categories"
+  },
+  {
+   "id": "A.8.24",
+   "ref": "A.8.24",
+   "section": "a8d",
+   "title": "Use of cryptography",
+   "text": "Are rules for the effective use of cryptography, including key management, defined and implemented?",
+   "evidence": "Cryptography policy; key management procedure; encryption settings"
+  },
+  {
+   "id": "A.8.25",
+   "ref": "A.8.25",
+   "section": "a8d",
+   "title": "Secure development life cycle",
+   "text": "Are rules for secure development of software and systems established and applied?",
+   "evidence": "Secure SDLC policy; evidence in a sampled project"
+  },
+  {
+   "id": "A.8.26",
+   "ref": "A.8.26",
+   "section": "a8d",
+   "title": "Application security requirements",
+   "text": "Are information security requirements identified, specified and approved when developing or acquiring applications?",
+   "evidence": "Security requirements in user stories or specifications"
+  },
+  {
+   "id": "A.8.27",
+   "ref": "A.8.27",
+   "section": "a8d",
+   "title": "Secure system architecture and engineering principles",
+   "text": "Are principles for engineering secure systems established, documented, maintained and applied?",
+   "evidence": "Secure architecture principles; design reviews"
+  },
+  {
+   "id": "A.8.28",
+   "ref": "A.8.28",
+   "section": "a8d",
+   "title": "Secure coding",
+   "text": "Are secure coding principles applied to software development?",
+   "evidence": "Secure coding standard; code review records; SAST results"
+  },
+  {
+   "id": "A.8.29",
+   "ref": "A.8.29",
+   "section": "a8d",
+   "title": "Security testing in development and acceptance",
+   "text": "Are security testing processes defined and implemented in the development life cycle?",
+   "evidence": "Security test plans; DAST or penetration test results"
+  },
+  {
+   "id": "A.8.30",
+   "ref": "A.8.30",
+   "section": "a8d",
+   "title": "Outsourced development",
+   "text": "Are outsourced development activities directed, monitored and reviewed?",
+   "evidence": "Contracts with developers; code review and acceptance records"
+  },
+  {
+   "id": "A.8.31",
+   "ref": "A.8.31",
+   "section": "a8d",
+   "title": "Separation of development, test and production environments",
+   "text": "Are development, testing and production environments separated and secured?",
+   "evidence": "Environment architecture; access lists for each environment"
+  },
+  {
+   "id": "A.8.32",
+   "ref": "A.8.32",
+   "section": "a8d",
+   "title": "Change management",
+   "text": "Are changes to information processing facilities and systems subject to change management procedures? Trace one change.",
+   "evidence": "Change records with approval, testing and rollback plan"
+  },
+  {
+   "id": "A.8.33",
+   "ref": "A.8.33",
+   "section": "a8d",
+   "title": "Test information",
+   "text": "Is test information appropriately selected, protected and managed?",
+   "evidence": "Test data policy; masking of production data used in testing"
+  },
+  {
+   "id": "A.8.34",
+   "ref": "A.8.34",
+   "section": "a8d",
+   "title": "Protection of information systems during audit testing",
+   "text": "Are audit tests and other assurance activities on operational systems planned and agreed between the tester and management?",
+   "evidence": "Agreements for audits and penetration tests; scheduling records"
+  }
+ ]
+}

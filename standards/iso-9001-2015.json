@@ -1,0 +1,432 @@
+{
+ "format": "audit-pack/1",
+ "id": "iso-9001-2015",
+ "name": "ISO 9001:2015",
+ "title": "Quality management systems - Requirements",
+ "version": "1.0.0",
+ "refLabel": "Clause",
+ "description": "Clause 4 to 10 audit checklist for a quality management system.",
+ "notice": "Questions are written for this tool and summarise the requirements in plain words. They are not the text of ISO 9001:2015; use your licensed copy of the standard for the exact wording.",
+ "scopeOptions": [
+  {
+   "id": "design",
+   "label": "Design and development (8.3)",
+   "description": "Turn off only if 8.3 is excluded with justification in the QMS scope.",
+   "default": true
+  }
+ ],
+ "sections": [
+  {
+   "id": "c4",
+   "name": "Clause 4 Context of the organization",
+   "minutes": 25,
+   "group": "Clauses 4-7"
+  },
+  {
+   "id": "c5",
+   "name": "Clause 5 Leadership",
+   "minutes": 20,
+   "group": "Clauses 4-7"
+  },
+  {
+   "id": "c6",
+   "name": "Clause 6 Planning",
+   "minutes": 25,
+   "group": "Clauses 4-7"
+  },
+  {
+   "id": "c7",
+   "name": "Clause 7 Support",
+   "minutes": 45,
+   "group": "Clauses 4-7"
+  },
+  {
+   "id": "c81",
+   "name": "Clause 8.1-8.2 Operational planning and customer requirements",
+   "minutes": 45,
+   "group": "Clause 8 Operation"
+  },
+  {
+   "id": "c83",
+   "name": "Clause 8.3 Design and development",
+   "minutes": 45,
+   "group": "Clause 8 Operation",
+   "scope": "design"
+  },
+  {
+   "id": "c84",
+   "name": "Clause 8.4 Externally provided processes, products and services",
+   "minutes": 35,
+   "group": "Clause 8 Operation"
+  },
+  {
+   "id": "c85",
+   "name": "Clause 8.5 Production and service provision",
+   "minutes": 60,
+   "group": "Clause 8 Operation"
+  },
+  {
+   "id": "c86",
+   "name": "Clause 8.6-8.7 Release and nonconforming outputs",
+   "minutes": 35,
+   "group": "Clause 8 Operation"
+  },
+  {
+   "id": "c9",
+   "name": "Clause 9 Performance evaluation",
+   "minutes": 35,
+   "group": "Clauses 9-10"
+  },
+  {
+   "id": "c10",
+   "name": "Clause 10 Improvement",
+   "minutes": 20,
+   "group": "Clauses 9-10"
+  }
+ ],
+ "questions": [
+  {
+   "id": "Q01",
+   "ref": "4.1",
+   "section": "c4",
+   "text": "What internal and external issues affect the organization's ability to achieve the intended results of its QMS? How are they monitored and reviewed?",
+   "evidence": "Context analysis or issues register; date of last review"
+  },
+  {
+   "id": "Q02",
+   "ref": "4.2",
+   "section": "c4",
+   "text": "Who are the relevant interested parties, what are their relevant requirements, and how is this information monitored and reviewed?",
+   "evidence": "Interested parties register with requirements and review dates"
+  },
+  {
+   "id": "Q03",
+   "ref": "4.3",
+   "section": "c4",
+   "text": "Is the QMS scope maintained as documented information, stating the products and services covered and justifying any requirement treated as not applicable?",
+   "evidence": "Scope statement; quality manual; justification for any exclusions"
+  },
+  {
+   "id": "Q04",
+   "ref": "4.4",
+   "section": "c4",
+   "text": "Are the QMS processes determined with their inputs, outputs, sequence and interaction, criteria, resources, responsibilities, risks and opportunities?",
+   "evidence": "Process map or descriptions; process owners; KPIs"
+  },
+  {
+   "id": "Q05",
+   "ref": "5.1",
+   "section": "c5",
+   "text": "How does top management show leadership and commitment: accountability for QMS effectiveness, integration into business processes, resources, and customer focus?",
+   "evidence": "Leadership meeting records; resource approvals; customer feedback reviewed by management"
+  },
+  {
+   "id": "Q06",
+   "ref": "5.2",
+   "section": "c5",
+   "text": "Is the quality policy appropriate to the organization, a framework for objectives, and committed to meeting requirements and continual improvement? Is it communicated, understood and available to relevant interested parties?",
+   "evidence": "Approved quality policy; communication records; staff interviews"
+  },
+  {
+   "id": "Q07",
+   "ref": "5.3",
+   "section": "c5",
+   "text": "Are QMS roles, responsibilities and authorities assigned, communicated and understood, including reporting on QMS performance to top management?",
+   "evidence": "Organization chart; roles and responsibilities; appointment letters"
+  },
+  {
+   "id": "Q08",
+   "ref": "6.1",
+   "section": "c6",
+   "text": "Are risks and opportunities determined from the context and interested parties, with proportionate actions built into processes? Sample two: what was done and how was effectiveness evaluated?",
+   "evidence": "Risk and opportunity register; action records; effectiveness reviews"
+  },
+  {
+   "id": "Q09",
+   "ref": "6.2",
+   "section": "c6",
+   "text": "Are quality objectives measurable, consistent with the policy, monitored and communicated? For two objectives: what will be done, resources, who, when, how results are evaluated, and current status?",
+   "evidence": "Quality objectives plan; monitoring results"
+  },
+  {
+   "id": "Q10",
+   "ref": "6.3",
+   "section": "c6",
+   "text": "When the QMS changes, are the purpose, consequences, integrity of the QMS, resources and responsibilities considered before the change? Trace one change.",
+   "evidence": "Change records; change procedure"
+  },
+  {
+   "id": "Q11",
+   "ref": "7.1.1, 7.1.2",
+   "section": "c7",
+   "text": "How are the resources and people needed for the QMS determined and provided, considering internal capability and what must come from external providers?",
+   "evidence": "Resource or capacity plans; hiring approvals; organization chart"
+  },
+  {
+   "id": "Q12",
+   "ref": "7.1.3, 7.1.4",
+   "section": "c7",
+   "text": "Are the infrastructure and the environment for operating processes (including social and psychological factors) determined, provided and maintained?",
+   "evidence": "Infrastructure lists; maintenance records; workplace or wellbeing arrangements"
+  },
+  {
+   "id": "Q13",
+   "ref": "7.1.5",
+   "section": "c7",
+   "text": "Where monitoring or measuring is used to verify conformity, are the resources suitable and maintained, with records of fitness for purpose? Where traceability is required, is equipment calibrated or verified?",
+   "evidence": "Calibration or verification records; equipment register; validation of test tools"
+  },
+  {
+   "id": "Q14",
+   "ref": "7.1.6",
+   "section": "c7",
+   "text": "How is the knowledge needed to operate processes determined, maintained and made available, including how knowledge is retained when people leave?",
+   "evidence": "Knowledge base; procedures; lessons learned; handover records"
+  },
+  {
+   "id": "Q15",
+   "ref": "7.2",
+   "section": "c7",
+   "text": "Is the competence needed for each role determined? Are people competent on the basis of education, training or experience, are gaps addressed and the effectiveness of actions evaluated, with records kept?",
+   "evidence": "Job descriptions; competence matrix; training records"
+  },
+  {
+   "id": "Q16",
+   "ref": "7.2",
+   "section": "c7",
+   "text": "Sample three people in roles that affect conformity: does the evidence show they meet the role's competence requirements?",
+   "evidence": "Personnel or training files for the sampled people"
+  },
+  {
+   "id": "Q17",
+   "ref": "7.3",
+   "section": "c7",
+   "text": "Are people aware of the quality policy, relevant quality objectives, their contribution to QMS effectiveness, and the implications of not conforming?",
+   "evidence": "Induction and awareness records; staff interviews"
+  },
+  {
+   "id": "Q18",
+   "ref": "7.4",
+   "section": "c7",
+   "text": "Is internal and external communication relevant to the QMS determined (what, when, with whom, how, who communicates), and does practice match?",
+   "evidence": "Communication plan or matrix; examples of communications"
+  },
+  {
+   "id": "Q19",
+   "ref": "7.5",
+   "section": "c7",
+   "text": "Is documented information created and updated with suitable identification, format and approval, and controlled for availability, protection, distribution, version, retention and disposal, including external documents? Sample three documents.",
+   "evidence": "Document master list; document control procedure; sampled documents and records"
+  },
+  {
+   "id": "Q20",
+   "ref": "8.1",
+   "section": "c81",
+   "text": "Are the processes to provide products and services planned: requirements, criteria for processes and acceptance, resources, controls and records? Are outsourced processes controlled?",
+   "evidence": "Operational plans; service or production plans; acceptance criteria"
+  },
+  {
+   "id": "Q21",
+   "ref": "8.2.1",
+   "section": "c81",
+   "text": "How does the organization communicate with customers about products and services, enquiries, contracts and changes, feedback and complaints, customer property, and contingency actions?",
+   "evidence": "Customer communication records; complaints log"
+  },
+  {
+   "id": "Q22",
+   "ref": "8.2.2",
+   "section": "c81",
+   "text": "How are requirements for products and services defined, including statutory and regulatory ones? Can the organization meet the claims it makes about its products and services?",
+   "evidence": "Requirement definitions; marketing material, website or capability statements checked against capability"
+  },
+  {
+   "id": "Q23",
+   "ref": "8.2.3",
+   "section": "c81",
+   "text": "Before committing to supply, are customer requirements reviewed, including unstated and statutory ones, and are differences from earlier orders resolved? Are review results and new requirements recorded? Sample two.",
+   "evidence": "Quotes, tenders or orders with review records"
+  },
+  {
+   "id": "Q24",
+   "ref": "8.2.4",
+   "section": "c81",
+   "text": "When requirements change, are documents amended and relevant people made aware? Sample one change.",
+   "evidence": "Contract or order amendments; change notices"
+  },
+  {
+   "id": "Q25",
+   "ref": "8.3.1, 8.3.2",
+   "section": "c83",
+   "text": "Is design and development planned: stages, reviews, verification, validation, responsibilities, interfaces, customer and user involvement, and required records?",
+   "evidence": "Design and development procedure; project or sprint plans"
+  },
+  {
+   "id": "Q26",
+   "ref": "8.3.3",
+   "section": "c83",
+   "text": "For a sampled design: are inputs (functional, performance, statutory, standards, previous designs, consequences of failure) adequate, complete and unambiguous, with conflicts resolved?",
+   "evidence": "Requirements specification; user stories; design input records"
+  },
+  {
+   "id": "Q27",
+   "ref": "8.3.4",
+   "section": "c83",
+   "text": "Are design reviews, verification and validation carried out and recorded, with actions on problems found?",
+   "evidence": "Review minutes; test results; validation or acceptance records"
+  },
+  {
+   "id": "Q28",
+   "ref": "8.3.5",
+   "section": "c83",
+   "text": "Do design outputs meet the inputs, suit later processes, and state monitoring requirements and acceptance criteria?",
+   "evidence": "Design outputs; specifications; release documentation"
+  },
+  {
+   "id": "Q29",
+   "ref": "8.3.6",
+   "section": "c83",
+   "text": "Are design changes identified, reviewed, authorised and controlled, with actions to prevent adverse impact recorded?",
+   "evidence": "Design change records with approvals and impact assessment"
+  },
+  {
+   "id": "Q30",
+   "ref": "8.4.1",
+   "section": "c84",
+   "text": "How are external providers evaluated, selected, monitored and re-evaluated against defined criteria? Check the register for overdue re-evaluations.",
+   "evidence": "Approved supplier list; evaluation and re-evaluation records"
+  },
+  {
+   "id": "Q31",
+   "ref": "8.4.2",
+   "section": "c84",
+   "text": "Are the type and extent of controls on external providers set according to their impact, and is what they supply verified before use or payment? Trace one purchase.",
+   "evidence": "Purchase order; receipt or acceptance record; invoice approval"
+  },
+  {
+   "id": "Q32",
+   "ref": "8.4.3",
+   "section": "c84",
+   "text": "Do purchase documents and agreements give providers the requirements for products and services, approval, competence, interactions, and verification activities?",
+   "evidence": "Purchase orders; contracts; supplier agreements"
+  },
+  {
+   "id": "Q33",
+   "ref": "8.5.1",
+   "section": "c85",
+   "text": "Are products and services provided under controlled conditions: documented information, monitoring and measurement, suitable infrastructure and people, validation of special processes, and prevention of human error? Sample one job or service.",
+   "evidence": "Work instructions; job or service records; checklists"
+  },
+  {
+   "id": "Q34",
+   "ref": "8.5.1",
+   "section": "c85",
+   "text": "Where outputs cannot be verified afterwards, are the processes validated and periodically revalidated?",
+   "evidence": "Process validation records; qualified personnel"
+  },
+  {
+   "id": "Q35",
+   "ref": "8.5.2",
+   "section": "c85",
+   "text": "Are outputs identified and their status known throughout provision, with traceability recorded where required?",
+   "evidence": "Labels, job numbers, ticket or batch IDs; traceability records"
+  },
+  {
+   "id": "Q36",
+   "ref": "8.5.3",
+   "section": "c85",
+   "text": "How is property belonging to customers or external providers (including data and intellectual property) identified, protected, and reported if lost or damaged?",
+   "evidence": "Customer property register; incident or loss reports"
+  },
+  {
+   "id": "Q37",
+   "ref": "8.5.4",
+   "section": "c85",
+   "text": "How are outputs preserved during production and service provision (handling, storage, packaging, protection, backups)?",
+   "evidence": "Storage and handling procedures; backup and restore records"
+  },
+  {
+   "id": "Q38",
+   "ref": "8.5.5",
+   "section": "c85",
+   "text": "What post-delivery activities are required (warranty, support, maintenance) and how are they met?",
+   "evidence": "Warranty or support records; customer agreements"
+  },
+  {
+   "id": "Q39",
+   "ref": "8.5.6",
+   "section": "c85",
+   "text": "Are changes to production or service provision reviewed and controlled, with records of the review, who authorised the change, and actions taken?",
+   "evidence": "Change records with approvals"
+  },
+  {
+   "id": "Q40",
+   "ref": "8.6",
+   "section": "c86",
+   "text": "Is release of products and services done only after planned checks are completed, with evidence of conformity and traceability to who authorised release? Was anything released early, and if so, approved?",
+   "evidence": "Inspection or test records; release approvals"
+  },
+  {
+   "id": "Q41",
+   "ref": "8.7.1",
+   "section": "c86",
+   "text": "How are nonconforming outputs, including those found after delivery, identified and controlled (correction, segregation, informing the customer, concession)?",
+   "evidence": "Nonconforming output records; customer notifications"
+  },
+  {
+   "id": "Q42",
+   "ref": "8.7.2",
+   "section": "c86",
+   "text": "For a sampled nonconforming output: is there a record of the nonconformity, the actions taken, any concession, and who decided?",
+   "evidence": "Nonconformance register entries"
+  },
+  {
+   "id": "Q43",
+   "ref": "9.1.1",
+   "section": "c9",
+   "text": "What is monitored and measured, by which methods, when, and when are results analysed and evaluated?",
+   "evidence": "Monitoring and measurement plan; KPI reports"
+  },
+  {
+   "id": "Q44",
+   "ref": "9.1.2",
+   "section": "c9",
+   "text": "How are customers' perceptions of how well their needs are met monitored and reviewed? What was done with the results?",
+   "evidence": "Customer satisfaction surveys or ratings; feedback reviews"
+  },
+  {
+   "id": "Q45",
+   "ref": "9.1.3",
+   "section": "c9",
+   "text": "Is data analysed to evaluate conformity, customer satisfaction, QMS performance, effectiveness of planning and risk actions, external provider performance, and improvement needs?",
+   "evidence": "Analysis reports; management review inputs"
+  },
+  {
+   "id": "Q46",
+   "ref": "9.2",
+   "section": "c9",
+   "text": "Is there an audit programme based on the importance of processes, changes and previous results, with defined criteria and scope, objective and impartial auditors, results reported, and follow-up?",
+   "evidence": "Audit programme; audit reports; corrective action follow-up"
+  },
+  {
+   "id": "Q47",
+   "ref": "9.3",
+   "section": "c9",
+   "text": "Is management review held at planned intervals, covering all required inputs and producing decisions on improvement, QMS changes and resources?",
+   "evidence": "Management review minutes and actions"
+  },
+  {
+   "id": "Q48",
+   "ref": "10.1, 10.3",
+   "section": "c10",
+   "text": "How are opportunities for improvement determined and selected, and how is continual improvement of the QMS shown?",
+   "evidence": "Improvement register; examples of completed improvements"
+  },
+  {
+   "id": "Q49",
+   "ref": "10.2",
+   "section": "c10",
+   "text": "For two nonconformities or complaints: reaction and correction, root cause, check for similar cases, corrective action, effectiveness review, and updates to risks or the QMS?",
+   "evidence": "Corrective action records; root cause analysis"
+  }
+ ]
+}

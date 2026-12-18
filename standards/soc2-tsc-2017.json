@@ -1,0 +1,721 @@
+{
+ "format": "audit-pack/1",
+ "id": "soc2-tsc-2017",
+ "name": "SOC 2 (2017 TSC)",
+ "title": "Trust Services Criteria for Security, Availability, Processing Integrity, Confidentiality and Privacy",
+ "version": "1.0.0",
+ "description": "Readiness and internal control review against the Trust Services Criteria. Security (common criteria) is always in scope; choose any other categories.",
+ "notice": "Questions are written for this tool and summarise each criterion in plain words. Criterion numbers follow the AICPA 2017 Trust Services Criteria (revised points of focus, 2022); the criteria text is not reproduced. Use the AICPA publication for the exact wording and points of focus.",
+ "refLabel": "Criterion",
+ "scopeOptions": [
+  {
+   "id": "security",
+   "label": "Security (common criteria CC1-CC9)",
+   "required": true,
+   "default": true
+  },
+  {
+   "id": "availability",
+   "label": "Availability (A1)",
+   "default": false
+  },
+  {
+   "id": "pi",
+   "label": "Processing integrity (PI1)",
+   "default": false
+  },
+  {
+   "id": "confidentiality",
+   "label": "Confidentiality (C1)",
+   "default": false
+  },
+  {
+   "id": "privacy",
+   "label": "Privacy (P1-P8)",
+   "default": false
+  }
+ ],
+ "results": {
+  "Conforms": {
+   "label": "No exception"
+  },
+  "Positive": {
+   "label": "Good practice",
+   "prefix": "GP"
+  },
+  "OFI": {
+   "label": "Improvement",
+   "prefix": "IMP"
+  },
+  "Observation": {
+   "label": "Observation",
+   "prefix": "OBS"
+  },
+  "Minor NC": {
+   "label": "Exception",
+   "prefix": "EXC"
+  },
+  "Major NC": {
+   "label": "Control gap",
+   "prefix": "GAP"
+  }
+ },
+ "sections": [
+  {
+   "id": "sd",
+   "name": "System description and boundaries",
+   "minutes": 25,
+   "group": "Scope",
+   "scope": "security",
+   "refLabel": "Description criteria"
+  },
+  {
+   "id": "cc1",
+   "name": "CC1 Control environment",
+   "minutes": 30,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "cc2",
+   "name": "CC2 Communication and information",
+   "minutes": 20,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "cc3",
+   "name": "CC3 Risk assessment",
+   "minutes": 30,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "cc4",
+   "name": "CC4 Monitoring activities",
+   "minutes": 15,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "cc5",
+   "name": "CC5 Control activities",
+   "minutes": 20,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "cc6",
+   "name": "CC6 Logical and physical access controls",
+   "minutes": 60,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "cc7",
+   "name": "CC7 System operations",
+   "minutes": 45,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "cc8",
+   "name": "CC8 Change management",
+   "minutes": 30,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "cc9",
+   "name": "CC9 Risk mitigation",
+   "minutes": 20,
+   "group": "Common criteria (Security)",
+   "scope": "security"
+  },
+  {
+   "id": "a1",
+   "name": "A1 Availability",
+   "minutes": 25,
+   "group": "Additional criteria",
+   "scope": "availability"
+  },
+  {
+   "id": "pi1",
+   "name": "PI1 Processing integrity",
+   "minutes": 30,
+   "group": "Additional criteria",
+   "scope": "pi"
+  },
+  {
+   "id": "c1",
+   "name": "C1 Confidentiality",
+   "minutes": 15,
+   "group": "Additional criteria",
+   "scope": "confidentiality"
+  },
+  {
+   "id": "p12",
+   "name": "P1-P2 Notice, choice and consent",
+   "minutes": 15,
+   "group": "Privacy",
+   "scope": "privacy"
+  },
+  {
+   "id": "p3",
+   "name": "P3 Collection",
+   "minutes": 10,
+   "group": "Privacy",
+   "scope": "privacy"
+  },
+  {
+   "id": "p4",
+   "name": "P4 Use, retention and disposal",
+   "minutes": 15,
+   "group": "Privacy",
+   "scope": "privacy"
+  },
+  {
+   "id": "p5",
+   "name": "P5 Access by data subjects",
+   "minutes": 10,
+   "group": "Privacy",
+   "scope": "privacy"
+  },
+  {
+   "id": "p6",
+   "name": "P6 Disclosure and notification",
+   "minutes": 30,
+   "group": "Privacy",
+   "scope": "privacy"
+  },
+  {
+   "id": "p78",
+   "name": "P7-P8 Quality, monitoring and enforcement",
+   "minutes": 15,
+   "group": "Privacy",
+   "scope": "privacy"
+  }
+ ],
+ "questions": [
+  {
+   "id": "DC-1",
+   "ref": "DC 200",
+   "section": "sd",
+   "title": "System description",
+   "text": "Is there a current system description covering services, principal service commitments and system requirements, components (infrastructure, software, people, procedures, data) and system boundaries?",
+   "evidence": "System description draft; architecture and data flow diagrams"
+  },
+  {
+   "id": "DC-2",
+   "ref": "DC 200",
+   "section": "sd",
+   "title": "Subservice organizations",
+   "text": "Which subservice organizations (cloud hosting, payment, support tools) are used, are they carved out or included, and what controls are expected of them?",
+   "evidence": "Vendor list; subservice organization assurance reports; carve-out decisions"
+  },
+  {
+   "id": "DC-3",
+   "ref": "DC 200",
+   "section": "sd",
+   "title": "User entity controls",
+   "text": "What complementary user entity controls do customers need to operate, and are they communicated to customers?",
+   "evidence": "List of complementary user entity controls; customer-facing documentation"
+  },
+  {
+   "id": "CC1.1",
+   "ref": "CC1.1",
+   "section": "cc1",
+   "title": "Integrity and ethics",
+   "text": "Is there a code of conduct that sets expectations for integrity and ethical values? Do staff and contractors acknowledge it, and are deviations identified and dealt with?",
+   "evidence": "Code of conduct; acknowledgement records; disciplinary examples"
+  },
+  {
+   "id": "CC1.2",
+   "ref": "CC1.2",
+   "section": "cc1",
+   "title": "Board oversight",
+   "text": "Does a board or equivalent body, independent of management, oversee internal control and security? How often does it meet and what does it review?",
+   "evidence": "Board or governance committee charter; minutes showing security oversight"
+  },
+  {
+   "id": "CC1.3",
+   "ref": "CC1.3",
+   "section": "cc1",
+   "title": "Structure and authority",
+   "text": "Are reporting lines, authorities and responsibilities for security and internal control defined and kept up to date?",
+   "evidence": "Organization chart; roles and responsibilities; delegation of authority"
+  },
+  {
+   "id": "CC1.4",
+   "ref": "CC1.4",
+   "section": "cc1",
+   "title": "Competence",
+   "text": "How does the entity attract, develop and retain competent people: job requirements, hiring, background checks, training, performance reviews, succession?",
+   "evidence": "Job descriptions; background check records; training records; performance review evidence"
+  },
+  {
+   "id": "CC1.5",
+   "ref": "CC1.5",
+   "section": "cc1",
+   "title": "Accountability",
+   "text": "Are people held accountable for their control responsibilities through performance measures, incentives and corrective action?",
+   "evidence": "Performance objectives with control duties; review records"
+  },
+  {
+   "id": "CC2.1",
+   "ref": "CC2.1",
+   "section": "cc2",
+   "title": "Quality information",
+   "text": "Does the entity identify the information it needs to support internal control and make sure it is complete, accurate and timely (asset inventories, data flows, logs)?",
+   "evidence": "Information requirements; system inventories; data flow diagrams"
+  },
+  {
+   "id": "CC2.2",
+   "ref": "CC2.2",
+   "section": "cc2",
+   "title": "Internal communication",
+   "text": "Are security objectives, policies and responsibilities communicated internally, including how to report failures, incidents and concerns (whistleblowing)?",
+   "evidence": "Policy portal; onboarding communications; whistleblower or reporting channel"
+  },
+  {
+   "id": "CC2.3",
+   "ref": "CC2.3",
+   "section": "cc2",
+   "title": "External communication",
+   "text": "Are commitments, system changes, incidents and responsibilities communicated to customers, vendors and other external parties? Can outsiders report issues?",
+   "evidence": "Customer agreements; status page; security contact; external notifications"
+  },
+  {
+   "id": "CC3.1",
+   "ref": "CC3.1",
+   "section": "cc3",
+   "title": "Objectives",
+   "text": "Are objectives specified clearly enough (service commitments, system requirements) to identify and assess the risks to them?",
+   "evidence": "Documented objectives; service commitments; system requirements"
+  },
+  {
+   "id": "CC3.2",
+   "ref": "CC3.2",
+   "section": "cc3",
+   "title": "Risk identification and analysis",
+   "text": "Is there a risk assessment covering the entity, its systems, vendors and business partners, analysing likelihood and impact and deciding how each risk will be handled?",
+   "evidence": "Risk assessment methodology; risk register; date of last assessment"
+  },
+  {
+   "id": "CC3.3",
+   "ref": "CC3.3",
+   "section": "cc3",
+   "title": "Fraud risk",
+   "text": "Does the risk assessment consider fraud: incentives, pressures, opportunities, management override, and misuse of systems or data?",
+   "evidence": "Fraud risk section of the risk assessment"
+  },
+  {
+   "id": "CC3.4",
+   "ref": "CC3.4",
+   "section": "cc3",
+   "title": "Significant changes",
+   "text": "Are significant changes (new systems, acquisitions, leadership, regulations, vendors) identified and assessed for their impact on internal control?",
+   "evidence": "Change impact assessments; risk register updates"
+  },
+  {
+   "id": "CC4.1",
+   "ref": "CC4.1",
+   "section": "cc4",
+   "title": "Ongoing and separate evaluations",
+   "text": "Are ongoing monitoring and separate evaluations (internal audits, control testing, penetration tests) performed to confirm controls are present and working?",
+   "evidence": "Monitoring plan; internal audit reports; penetration test reports"
+  },
+  {
+   "id": "CC4.2",
+   "ref": "CC4.2",
+   "section": "cc4",
+   "title": "Deficiency communication",
+   "text": "Are control deficiencies evaluated and communicated in time to those who must fix them, including senior management and the board, and tracked to closure?",
+   "evidence": "Deficiency log; remediation tracking; reports to management"
+  },
+  {
+   "id": "CC5.1",
+   "ref": "CC5.1",
+   "section": "cc5",
+   "title": "Control selection",
+   "text": "Are control activities chosen and developed to reduce identified risks to acceptable levels, mixing manual and automated, preventive and detective controls?",
+   "evidence": "Risk-to-control mapping; control matrix"
+  },
+  {
+   "id": "CC5.2",
+   "ref": "CC5.2",
+   "section": "cc5",
+   "title": "Technology general controls",
+   "text": "Are general controls over technology (infrastructure, security management, acquisition, development and maintenance) selected and developed?",
+   "evidence": "IT general controls list; technology policies"
+  },
+  {
+   "id": "CC5.3",
+   "ref": "CC5.3",
+   "section": "cc5",
+   "title": "Policies and procedures",
+   "text": "Are controls deployed through policies that say what is expected and procedures that put them into action, with owners, reviews and corrective action?",
+   "evidence": "Policy set with owners and review dates; procedures"
+  },
+  {
+   "id": "CC6.1",
+   "ref": "CC6.1",
+   "section": "cc6",
+   "title": "Logical access security",
+   "text": "Are logical access controls in place over protected information assets: asset inventory, access restricted by role, strong authentication, network segmentation, encryption of data at rest, and protected credentials and keys?",
+   "evidence": "Access control policy; asset inventory; MFA and SSO configuration; encryption settings; key management"
+  },
+  {
+   "id": "CC6.2",
+   "ref": "CC6.2",
+   "section": "cc6",
+   "title": "User registration",
+   "text": "Before credentials are issued, are new internal and external users registered and authorized? Are credentials removed when no longer needed? Sample new joiners and leavers.",
+   "evidence": "Access request tickets; approvals; leaver deprovisioning evidence"
+  },
+  {
+   "id": "CC6.3",
+   "ref": "CC6.3",
+   "section": "cc6",
+   "title": "Role-based access changes",
+   "text": "Is access granted, changed and removed based on roles and least privilege, with segregation of duties and periodic access reviews?",
+   "evidence": "Role matrix; access review records; segregation of duties analysis"
+  },
+  {
+   "id": "CC6.4",
+   "ref": "CC6.4",
+   "section": "cc6",
+   "title": "Physical access",
+   "text": "Is physical access to facilities and protected assets (data centres, offices, backup media) restricted to authorized people and reviewed? For cloud-hosted systems, how is reliance on the provider covered?",
+   "evidence": "Badge access lists and reviews; visitor logs; provider assurance report"
+  },
+  {
+   "id": "CC6.5",
+   "ref": "CC6.5",
+   "section": "cc6",
+   "title": "Asset disposal",
+   "text": "Are protections removed from physical assets only after data and software on them can no longer be recovered?",
+   "evidence": "Disposal procedure; wipe or destruction certificates"
+  },
+  {
+   "id": "CC6.6",
+   "ref": "CC6.6",
+   "section": "cc6",
+   "title": "External threats",
+   "text": "Are logical access security measures in place against threats from outside the system boundary (firewalls, VPN or zero trust, intrusion detection, hardened external endpoints)?",
+   "evidence": "Firewall and security group rules; WAF; IDS or IPS configuration; external scan results"
+  },
+  {
+   "id": "CC6.7",
+   "ref": "CC6.7",
+   "section": "cc6",
+   "title": "Data in transit and removal",
+   "text": "Is transmission, movement and removal of information restricted to authorized users and processes and protected (TLS, DLP, removable media controls, mobile device management)?",
+   "evidence": "TLS configuration; DLP settings; MDM policy; removable media controls"
+  },
+  {
+   "id": "CC6.8",
+   "ref": "CC6.8",
+   "section": "cc6",
+   "title": "Malicious software",
+   "text": "Are controls in place to prevent or detect and act on unauthorized or malicious software (EDR, application allow-listing, software installation restrictions)?",
+   "evidence": "EDR or anti-malware coverage report; alert handling records"
+  },
+  {
+   "id": "CC7.1",
+   "ref": "CC7.1",
+   "section": "cc7",
+   "title": "Vulnerability and configuration monitoring",
+   "text": "Are configuration changes that introduce vulnerabilities, and newly discovered vulnerabilities, detected through baselines, scanning and monitoring, then fixed on time?",
+   "evidence": "Configuration baselines; vulnerability scan reports; remediation SLAs and tickets"
+  },
+  {
+   "id": "CC7.2",
+   "ref": "CC7.2",
+   "section": "cc7",
+   "title": "Anomaly monitoring",
+   "text": "Are system components monitored for anomalies that point to malicious acts, natural disasters or errors, and are the anomalies analysed?",
+   "evidence": "SIEM or logging configuration; alert rules; reviewed alerts"
+  },
+  {
+   "id": "CC7.3",
+   "ref": "CC7.3",
+   "section": "cc7",
+   "title": "Event evaluation",
+   "text": "Are security events evaluated to decide whether they are incidents, with criteria and records?",
+   "evidence": "Triage procedure; event and incident log"
+  },
+  {
+   "id": "CC7.4",
+   "ref": "CC7.4",
+   "section": "cc7",
+   "title": "Incident response",
+   "text": "Is there a defined incident response programme to contain, remediate and communicate incidents, with roles, playbooks and testing? Trace one incident.",
+   "evidence": "Incident response plan; tabletop exercise records; sampled incident ticket"
+  },
+  {
+   "id": "CC7.5",
+   "ref": "CC7.5",
+   "section": "cc7",
+   "title": "Incident recovery",
+   "text": "Are activities identified and carried out to recover from incidents, including restoring systems, communicating, and learning lessons?",
+   "evidence": "Recovery procedures; post-incident reviews; resulting changes"
+  },
+  {
+   "id": "CC8.1",
+   "ref": "CC8.1",
+   "section": "cc8",
+   "title": "Change management",
+   "text": "Are changes to infrastructure, data, software and procedures authorized, designed, tested, approved, documented and implemented through a controlled process? Trace two changes from request to deployment.",
+   "evidence": "Change management policy; change tickets with approval, testing and deployment evidence"
+  },
+  {
+   "id": "CC8.1-2",
+   "ref": "CC8.1",
+   "section": "cc8",
+   "title": "Emergency changes and segregation",
+   "text": "How are emergency changes handled and approved after the fact? Can a developer deploy their own change to production without review?",
+   "evidence": "Emergency change records; branch protection and deployment permissions"
+  },
+  {
+   "id": "CC9.1",
+   "ref": "CC9.1",
+   "section": "cc9",
+   "title": "Business disruption",
+   "text": "Are risks from potential business disruptions identified, with mitigation such as business continuity plans and insurance?",
+   "evidence": "Business continuity plan; business impact analysis; insurance coverage"
+  },
+  {
+   "id": "CC9.2",
+   "ref": "CC9.2",
+   "section": "cc9",
+   "title": "Vendor and partner risk",
+   "text": "Are risks from vendors and business partners assessed and managed: due diligence, contracts with security requirements, ongoing monitoring, and termination?",
+   "evidence": "Vendor management policy; vendor risk assessments; contracts; assurance report reviews"
+  },
+  {
+   "id": "A1.1",
+   "ref": "A1.1",
+   "section": "a1",
+   "title": "Capacity",
+   "text": "Is current processing capacity and usage of system components monitored and evaluated so that capacity can be added to meet commitments?",
+   "evidence": "Capacity monitoring dashboards; scaling policies; capacity reviews"
+  },
+  {
+   "id": "A1.2",
+   "ref": "A1.2",
+   "section": "a1",
+   "title": "Environmental protection, backup and recovery",
+   "text": "Are environmental protections, backup processes and recovery infrastructure designed, implemented, operated and monitored to meet availability commitments?",
+   "evidence": "Backup configuration and job reports; redundancy design; provider environmental controls"
+  },
+  {
+   "id": "A1.3",
+   "ref": "A1.3",
+   "section": "a1",
+   "title": "Recovery testing",
+   "text": "Are recovery plan procedures tested to show systems can be restored within objectives? When was the last test and what did it find?",
+   "evidence": "Disaster recovery test report; restore test records; RTO and RPO results"
+  },
+  {
+   "id": "PI1.1",
+   "ref": "PI1.1",
+   "section": "pi1",
+   "title": "Processing specifications",
+   "text": "Are processing objectives, data definitions and product or service specifications defined and communicated to support correct use?",
+   "evidence": "Data dictionary; product specifications; processing objectives"
+  },
+  {
+   "id": "PI1.2",
+   "ref": "PI1.2",
+   "section": "pi1",
+   "title": "Input controls",
+   "text": "Are there controls over system inputs for completeness and accuracy (validation, required fields, reconciliation)?",
+   "evidence": "Input validation rules; reconciliation records"
+  },
+  {
+   "id": "PI1.3",
+   "ref": "PI1.3",
+   "section": "pi1",
+   "title": "Processing controls",
+   "text": "Are there controls over processing so that it is complete, accurate and timely, with errors detected and corrected?",
+   "evidence": "Job monitoring; error handling and exception reports"
+  },
+  {
+   "id": "PI1.4",
+   "ref": "PI1.4",
+   "section": "pi1",
+   "title": "Output controls",
+   "text": "Are outputs delivered completely, accurately and on time to the intended recipients, in line with specifications?",
+   "evidence": "Output reconciliation; delivery logs; distribution controls"
+  },
+  {
+   "id": "PI1.5",
+   "ref": "PI1.5",
+   "section": "pi1",
+   "title": "Storage of inputs and outputs",
+   "text": "Are inputs, items in processing and outputs stored completely, accurately and on time in line with specifications?",
+   "evidence": "Storage and retention configuration; integrity checks"
+  },
+  {
+   "id": "C1.1",
+   "ref": "C1.1",
+   "section": "c1",
+   "title": "Identify and protect confidential information",
+   "text": "Is confidential information identified, classified and protected according to confidentiality commitments, including retention periods?",
+   "evidence": "Data classification policy; confidential data inventory; retention schedule"
+  },
+  {
+   "id": "C1.2",
+   "ref": "C1.2",
+   "section": "c1",
+   "title": "Dispose of confidential information",
+   "text": "Is confidential information disposed of when retention ends or on request, and is disposal recorded?",
+   "evidence": "Disposal procedure; deletion logs or certificates"
+  },
+  {
+   "id": "P1.1",
+   "ref": "P1.1",
+   "section": "p12",
+   "title": "Privacy notice",
+   "text": "Is a privacy notice provided to data subjects, kept current, and updated and communicated in good time when practices change?",
+   "evidence": "Privacy notice with version history; communication of changes"
+  },
+  {
+   "id": "P2.1",
+   "ref": "P2.1",
+   "section": "p12",
+   "title": "Choice and consent",
+   "text": "Are choices about collection, use, retention, disclosure and disposal communicated to data subjects, with consequences explained and explicit consent obtained where required?",
+   "evidence": "Consent flows; preference centre; consent records"
+  },
+  {
+   "id": "P3.1",
+   "ref": "P3.1",
+   "section": "p3",
+   "title": "Collection limitation",
+   "text": "Is personal information collected only as needed for the stated privacy objectives?",
+   "evidence": "Data inventory; collection points reviewed against purposes"
+  },
+  {
+   "id": "P3.2",
+   "ref": "P3.2",
+   "section": "p3",
+   "title": "Explicit consent at collection",
+   "text": "Where explicit consent is required, is the need for it and the effect of refusing explained, and consent obtained before collection?",
+   "evidence": "Consent capture screens; consent logs"
+  },
+  {
+   "id": "P4.1",
+   "ref": "P4.1",
+   "section": "p4",
+   "title": "Use limitation",
+   "text": "Is the use of personal information limited to the purposes identified in the privacy objectives?",
+   "evidence": "Records of processing; purpose mapping"
+  },
+  {
+   "id": "P4.2",
+   "ref": "P4.2",
+   "section": "p4",
+   "title": "Retention",
+   "text": "Is personal information retained only as long as the privacy objectives require?",
+   "evidence": "Retention schedule; retention job evidence"
+  },
+  {
+   "id": "P4.3",
+   "ref": "P4.3",
+   "section": "p4",
+   "title": "Secure disposal",
+   "text": "Is personal information securely disposed of when no longer needed?",
+   "evidence": "Disposal procedure; deletion records"
+  },
+  {
+   "id": "P5.1",
+   "ref": "P5.1",
+   "section": "p5",
+   "title": "Data subject access",
+   "text": "Can identified and authenticated data subjects access their personal information and receive copies on request?",
+   "evidence": "Data subject request procedure; request log with response times"
+  },
+  {
+   "id": "P5.2",
+   "ref": "P5.2",
+   "section": "p5",
+   "title": "Correction",
+   "text": "Is personal information corrected, amended or appended when data subjects ask, with changes passed on to third parties where committed or required?",
+   "evidence": "Correction requests and how they were handled"
+  },
+  {
+   "id": "P6.1",
+   "ref": "P6.1",
+   "section": "p6",
+   "title": "Disclosure with consent",
+   "text": "Is personal information disclosed to third parties only with data subjects' consent obtained beforehand, where required?",
+   "evidence": "Third-party sharing register; consent evidence"
+  },
+  {
+   "id": "P6.2",
+   "ref": "P6.2",
+   "section": "p6",
+   "title": "Record of authorized disclosures",
+   "text": "Is a complete, accurate and timely record kept of authorized disclosures of personal information?",
+   "evidence": "Disclosure log"
+  },
+  {
+   "id": "P6.3",
+   "ref": "P6.3",
+   "section": "p6",
+   "title": "Record of unauthorized disclosures",
+   "text": "Is a complete, accurate and timely record kept of detected or reported unauthorized disclosures, including breaches?",
+   "evidence": "Breach register; incident records"
+  },
+  {
+   "id": "P6.4",
+   "ref": "P6.4",
+   "section": "p6",
+   "title": "Third-party commitments",
+   "text": "Are privacy commitments obtained from vendors and third parties with access to personal information, and is their compliance assessed periodically?",
+   "evidence": "Data processing agreements; vendor privacy assessments"
+  },
+  {
+   "id": "P6.5",
+   "ref": "P6.5",
+   "section": "p6",
+   "title": "Third-party breach notification",
+   "text": "Are vendors and third parties required to notify the entity of actual or suspected unauthorized disclosures, and is that requirement met?",
+   "evidence": "Contract clauses on breach notification; examples of notifications"
+  },
+  {
+   "id": "P6.6",
+   "ref": "P6.6",
+   "section": "p6",
+   "title": "Breach notification",
+   "text": "Are breaches and incidents notified to affected data subjects, regulators and others as required?",
+   "evidence": "Breach notification procedure; notification records"
+  },
+  {
+   "id": "P6.7",
+   "ref": "P6.7",
+   "section": "p6",
+   "title": "Accounting of disclosures",
+   "text": "Can data subjects obtain an account of the personal information held and of its disclosure on request?",
+   "evidence": "Procedure and examples of disclosure accounting"
+  },
+  {
+   "id": "P7.1",
+   "ref": "P7.1",
+   "section": "p78",
+   "title": "Data quality",
+   "text": "Is personal information kept accurate, current, complete and relevant?",
+   "evidence": "Data quality checks; update mechanisms for data subjects"
+  },
+  {
+   "id": "P8.1",
+   "ref": "P8.1",
+   "section": "p78",
+   "title": "Inquiries, complaints and monitoring",
+   "text": "Is there a process to receive, handle, resolve and report back on privacy inquiries, complaints and disputes, with compliance monitored periodically?",
+   "evidence": "Complaint log; resolution records; privacy compliance reviews"
+  }
+ ]
+}
