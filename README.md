@@ -62,7 +62,7 @@ Implement mode fills a set of Word and Excel templates with an organization's de
 
 **Client templates.** At the bottom of the Documents page, **Add a client template** takes the organization's own Word or Excel file with markers such as `{{ORG_NAME}}` in it. The tool lists the markers it finds, matches the ones the pack already asks about, and turns the rest into new questions (it guesses yes/no for markers used only in conditions and a list for `{{LIST:…}}`). A template check fills it once to catch broken markers. Keep it with these answers only (it is saved in the answers file) or add it to the template pack for every organization; a pack's client templates are kept when you load a newer version of the pack, and **Download** on the start page saves the pack with them.
 
-**Send the list to an audit.** This opens the audit side with the generated documents ready to use: **Use them in a new audit** fills in the auditee, chooses the matching standard and adds the documents (as Documents seen) and the scope statement; **Add them to** the open audit adds new documents and updates the version and status of ones already listed.
+**Send the list to an audit.** This opens the audit side with the generated documents ready to use: **Use them in a new audit** fills in the auditee, chooses the matching standard (or asks you to choose one when the tool has no checklist for it, as with ISO/IEC 42001) and adds the documents (as Documents seen) and the scope statement; **Add them to** the open audit adds new documents and updates the version and status of ones already listed.
 
 **After generating** is a checklist of what each document needs before it is issued, grouped into documents to fill in with the organization's own data (registers, plans, the Statement of Applicability), documents to review, adapt and approve (manuals, policies, procedures) and blank forms. Tick each one as it is done; the ticks are saved with the answers (a document's tick is cleared when it gets a new version), and the checklist downloads as Excel.
 
@@ -185,7 +185,7 @@ A document's `format` is `docx` (the default) or `xlsx`. Optional pack fields: `
 
 ### Accent colour (optional)
 
-The ISO 9001 and ISO 27001 packs use a plain black style and don't ask for a colour. A pack can still offer one: if the answers include `ACCENT_COLOUR` as a six-digit hex code, or `custom` together with a hex code in `ACCENT_COLOUR_CUSTOM`, the tool recolours three placeholder colours in every template: `3A3F45` (rules, bars and borders), `3A3F46` (accent text such as headings) and `EBECED` (light fills such as table headers). The fill becomes 10% of the chosen colour on white, and the text colour is darkened automatically when the chosen colour is too light to read on white. Templates that don't use these three values are left as they are.
+The ISO 9001, ISO 27001 and ISO 42001 packs use a plain black style and don't ask for a colour. A pack can still offer one: if the answers include `ACCENT_COLOUR` as a six-digit hex code, or `custom` together with a hex code in `ACCENT_COLOUR_CUSTOM`, the tool recolours three placeholder colours in every template: `3A3F45` (rules, bars and borders), `3A3F46` (accent text such as headings) and `EBECED` (light fills such as table headers). The fill becomes 10% of the chosen colour on white, and the text colour is darkened automatically when the chosen colour is too light to read on white. Templates that don't use these three values are left as they are.
 
 ### Template markers
 
