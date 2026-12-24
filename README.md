@@ -1,6 +1,6 @@
 # Audit Workbench
 
-A single-page checklist tool for running audits against any standard: ISO 9001, ISO/IEC 27001, SOC 2, or anything you describe in a JSON "pack".
+A single-page checklist tool for running audits against any standard: ISO 9001, ISO/IEC 27001, SOC 2, or anything you describe in a JSON "pack". It can also write a document suite from Word templates (Implement mode).
 
 It runs entirely in the browser and can't make network connections. Audit notes and screenshots save to a file you choose on your own computer.
 
@@ -18,26 +18,68 @@ Use Chrome or Edge on a desktop. They can save straight to a file as you type. F
 3. Enter the auditee, date, start time and both time zones, then click **Create audit and choose where to save it**.
 4. Adjust the agenda on **Audit plan and agenda**: session lengths, who attends, breaks, and which session starts a new day.
 
+**New audit** in the header always starts an empty audit from the Start page. To keep the audit on screen in a file of its own, use **Save to a file** (Chrome and Edge). Starting a new audit or closing one never loses work: an audit that isn't saved to a file is downloaded as a backup first.
+
 ### During the audit
 
 - Mark each question with a result. The keys 1 to 7 set a result, 0 clears it, and J and K move between questions.
 - Paste, drag or add screenshots. Every new screenshot opens a redaction step before it's kept.
 - Flag evidence that is still pending, with what's needed, from whom and by when.
+- When you mark a question **Not applicable**, a Justification box opens. The justification goes into the report, and **Findings and summary** warns about any not-applicable item without one.
+- **Add document** (next to Evidence seen) inserts a document or record from **Documents seen**, or registers a new one, as a standard line: `ID Title version status, dated date`. Enter each document once and pick it wherever it's cited.
+- **Write from template** appears next to the result buttons. It has short fill-in-the-blanks sentences for each result: records reviewed, interview confirmed by a record, an improvement, an observation, the three parts of a nonconformity, and a not-applicable justification. Linked documents are filled in for you. Nothing is sent anywhere; it's plain text substitution.
+- **Phrases** inserts a sentence you saved earlier. Phrases can have `{blanks}` that you fill in when inserting.
+- **Tidy** expands your shorthand (w/o, mgmt, mgr, and any you add), fixes spacing, and adds capitals and full stops. Click **Undo tidy** to go back.
 - Click **Edit** on a question to reword it for this audit, change the expected evidence, or remove it.
 - Add follow-up questions at the bottom of any session.
 
 ### Afterwards
 
 - **Findings and summary** groups findings, numbers them, and lists gaps to fix before the report.
+- **Evidence requests** on the same page groups pending evidence by the person named in "From whom" and opens one email per person in your own mail app, with the list numbered and the due dates written out. Add names and email addresses under **Audit details > People**; a first name in "From whom" is enough, and "Priya / Raj" goes to both. Tick **Copy on requests** for anyone who should be copied on every request. Nothing is sent until you press Send in your mail app. If a list is too long for an email link (about 2,000 characters), the tool copies the full text for you to paste.
+- **Documents seen** lists every document and record reviewed and where it was cited. **Find documents in evidence notes** picks up lines you typed earlier that start with a document ID. The report lists them under Documented information verified.
 - **Export report** produces an HTML report that opens in Word or any browser.
 - **Export CSV** gives a spreadsheet, and **Export screenshots** saves every image to a folder.
 - **Save checklist as a pack** turns your edited checklist, including added questions, into a new pack you can reuse.
+
+## Writing documents (Implement mode)
+
+Implement mode fills a set of Word and Excel templates with an organization's details and gives you editable .docx and .xlsx files. Click **Write documents** in the header, or **Open Implement mode** on the Start page; **Audits** takes you back.
+
+1. **Load a template pack (.json).** A template pack holds the templates and the questions that fill them. Packs are kept in this browser only and are not part of this tool, so your templates stay private even if the tool is hosted on the web.
+2. **Start new answers** with **New answers file** in the header (with more than one pack loaded, choose the pack first) and work through the question groups. Questions appear and disappear as answers change; for example, the design questions appear only when the organization designs its products or services. Add a logo (PNG or JPEG) on the first group if you want one in the headers.
+3. On **Documents**, untick anything you don't need, then download everything as a .zip or as separate files, or download one document at a time. Documents that don't apply because of the answers are left out, and the page lists any required answers still empty. The .zip also holds a **document register** in Excel: every generated document with its type, owner, version, dates and what it needs next.
+
+**Registers in Excel.** Registers such as the master list, risk register, supplier list and audit programme come out as Excel workbooks with dropdowns, formulas and conditional colours: the risk register works out each score and level, flags risks above the acceptance level, and turns overdue reviews red. The master list is already filled with the suite's own documents, their versions and dates.
+
+**Starting from other answers.** When you start new answers, **Start with** can copy the answers the suites share (organization, sites, roles, systems, frequencies) from the answers open now or from an answers file, so an ISO 27001 suite can begin from the ISO 9001 answers. Versions and dates start fresh, and a banner reminds you to check the copied answers. **Fill empty answers from another file** on the start page fills only the questions still empty.
+
+**To be confirmed with the vendor.** Tick this under any question whose answer still needs the vendor's confirmation, and add a note on what to ask. **To confirm with the vendor** lists them all with their current answers and the documents that use them; send the list with **Open email** or **Copy email text**, or download it as Excel. Click **Confirmed** once an answer is settled. Until then the Documents page warns about them, tags the documents that use them, and highlights those answers in yellow in the generated files (an empty one shows as *[to be confirmed]*). The highlighting can be turned off on the Documents page.
+
+**Questionnaire for the vendor.** On the same page, download an Excel questionnaire for the marked questions, for the marked and unanswered ones, or for every question. Each row shows the question, guidance and current answer, with a Correct? dropdown and space for the vendor's answer and comments; choice questions get a dropdown of their options, and everything except the answer columns is locked. When it comes back, **Import the vendor's replies** shows each reply next to the current answer. Nothing changes until you tick the replies to use and apply them; replies the tool can't read, and any comments, stay on the To confirm list as notes.
+
+**Versions and revision history.** While you draft, every download uses the version on Document details. Once the documents have gone to the vendor, click **Mark as issued** on the Documents page. From then on, a document that changes gets a new version (minor or major, as you choose) and a new row in its revision history the next time you download it, with a note naming the answers that changed (or your own note). Documents that haven't changed keep their version. **Check what changed** lists what will change before you download, and **Back to draft** clears the history.
+
+**Client templates.** At the bottom of the Documents page, **Add a client template** takes the organization's own Word or Excel file with markers such as `{{ORG_NAME}}` in it. The tool lists the markers it finds, matches the ones the pack already asks about, and turns the rest into new questions (it guesses yes/no for markers used only in conditions and a list for `{{LIST:…}}`). A template check fills it once to catch broken markers. Keep it with these answers only (it is saved in the answers file) or add it to the template pack for every organization; a pack's client templates are kept when you load a newer version of the pack, and **Download** on the start page saves the pack with them.
+
+**Send the list to an audit.** This opens the audit side with the generated documents ready to use: **Use them in a new audit** fills in the auditee, chooses the matching standard and adds the documents (as Documents seen) and the scope statement; **Add them to** the open audit adds new documents and updates the version and status of ones already listed.
+
+**After generating** is a checklist of what each document needs before it is issued, grouped into documents to fill in with the organization's own data (registers, plans, the Statement of Applicability), documents to review, adapt and approve (manuals, policies, procedures) and blank forms. Tick each one as it is done; the ticks are saved with the answers (a document's tick is cleared when it gets a new version), and the checklist downloads as Excel.
+
+The start page (**New, open or close**) shows the answers that are open, with **Close these answers** to clear them from the browser. Starting new answers, opening another file or closing never loses work: answers that were not saved to a file are downloaded as a copy first.
+
+Answers save to a file of their own, in the same way as audit files: **Save answers to a file** keeps saving as you type, **Download a copy** works in every browser, and **Open answers file** picks up where you left off. The answers file holds the answers, the logo, the to-confirm marks, the checklist ticks, the version history and any client templates kept with these answers, so treat it as client data.
+
+When Word asks whether to update fields in a generated document, choose Yes so the table of contents gets its page numbers. Review every document before issue: templates give a sound starting point, not a finished system.
 
 ## Privacy and data
 
 - The page carries a Content Security Policy (`connect-src 'none'`, `default-src 'none'`) that blocks all network requests, including when it's hosted.
 - The audit file is plain JSON on your disk. It contains a copy of the standard pack, so it opens anywhere this tool runs.
 - By default the browser keeps a working copy of the notes, without screenshots, plus a pointer to the last audit file, so a reload doesn't lose typing. Turn this off under **Audit details > This browser** on shared computers. **Close this audit** clears both.
+- Saved phrases and the shorthand list are kept in this browser, shared by all your audits, and are not part of the audit file. **Audit details > Writing aids** can download and load them to move them to another computer.
+- People's email addresses are kept in the audit file and used only to fill the To and Cc fields of the email your mail app opens. They aren't printed in the report.
+- Template packs are stored in this browser (IndexedDB) and can be removed from the Implement mode start page. The working copy of implementation answers is kept like an audit's working copy; answers files are plain JSON on your disk.
 - Browser storage is shared by every page on the same site address. If you host this, give it its own domain or subdomain rather than a path under a site that hosts other pages.
 
 ## Pack format
@@ -67,7 +109,7 @@ A pack is a JSON file. Download the template from the Start page or copy one of 
     { "id": "s1", "name": "Section 1", "minutes": 30, "group": "Core", "scope": "core", "who": "Management", "refLabel": "Clause" }
   ],
   "questions": [
-    { "id": "Q1", "ref": "1.1", "section": "s1", "title": "Short title", "text": "The question", "evidence": "Expected evidence", "guidance": "Optional hint", "scope": "extra" }
+    { "id": "Q1", "ref": "1.1", "section": "s1", "title": "Short title", "text": "The question", "evidence": "Expected evidence", "guidance": "Optional hint", "requirement": "Optional requirement text", "scope": "extra" }
   ]
 }
 ```
@@ -82,8 +124,88 @@ A pack is a JSON file. Download the template from the Start page or copy one of 
 | `questions` | yes | `id` must be unique and must not look like `X101` (reserved for questions added during an audit). `section` must match a section `id`. A question can have its own `scope`. |
 | `results` | no | Renames result grades and their reference prefixes. Keys are the built-in grades: `Conforms`, `Positive`, `OFI`, `Observation`, `Minor NC`, `Major NC`, `Not applicable`. |
 | `refLabel` | no | The word used before a reference, such as Clause, Control or Criterion. A section can override it. |
+| `requirement` (on a question) | no | The requirement wording, shown under the question and copied into the Requirement box when a nonconformity is raised. |
+| `templates` (pack or question) | no | Extra "Write from template" sentences, listed before the built-in ones. See below. |
+
+### Templates
+
+A template is one sentence pattern for one result. `{name:Prompt}` makes a box labelled Prompt; `{name}` alone reuses a box already defined. These values are filled in automatically: `{ref}` (for example "Clause 8.4.1"), `{question}`, `{auditee}`, `{standard}`, `{date}` and `{docs}` (documents linked to the question). A box named `sample`, `record` or `confirm` starts with the linked documents.
+
+```json
+"templates": [
+  { "label": "Supplier evaluation sampled", "result": "Conforms", "target": "notes",
+    "text": "Sampled {n:How many} supplier evaluations from {list:Which list or system}. All were scored against {criteria:the criteria used}." },
+  { "label": "No re-evaluation", "result": "Minor NC",
+    "parts": { "req": "{source:Procedure} requires suppliers to be re-evaluated {freq:how often}.",
+               "objev": "{record:Record}: {seen:what was seen}.",
+               "stmt": "{who:Supplier} was not re-evaluated as required by {source}." } }
+]
+```
+
+`result` is one of the grades listed above, or `any`. `target` is the box to fill: `notes`, `evidence`, `stmt` (finding statement), `req`, `objev` or `naJust` (not-applicable justification). Without a target, Conforms fills Notes, Not applicable fills the justification and other results fill the statement. Use `parts` to fill several boxes at once. A pack can have up to 50 templates, and each question up to 50.
+
+### Adding requirement text from your own copy of a standard
+
+Under **Audit details**, click **Download requirement text sheet**. Paste the wording from your licensed copy into the Requirement text column, save as CSV UTF-8, and use **Import requirement text**. You can also paste text into a single question with **Edit**. The text is stored in that audit's copy of the pack. **Download this audit's pack** then gives you a pack you can reuse for later audits.
+
+Standards publishers generally forbid posting their text on the internet or an intranet. Keep packs and audit files that contain requirement text private, and don't commit them to a public repository.
 
 The tool checks a pack when you load it and lists any problems.
+
+## Template pack format
+
+A template pack is a JSON file with the Word templates embedded as base64:
+
+```json
+{
+  "format": "doc-pack/1",
+  "id": "my-suite",
+  "name": "My document suite",
+  "version": "1.0.0",
+  "groups": [{ "id": "org", "name": "The organization", "description": "Who the organization is." }],
+  "questions": [
+    { "id": "ORG_NAME", "group": "org", "label": "Short name of the organization", "required": true },
+    { "id": "WORK_MODEL", "group": "org", "type": "choice", "label": "Where the work is done", "required": true,
+      "options": [{ "value": "sites", "label": "At one or more sites" }, { "value": "remote", "label": "Fully remote" }] },
+    { "id": "LOCATIONS", "group": "org", "type": "list", "label": "Sites", "showIf": "WORK_MODEL!=remote" }
+  ],
+  "docGroups": ["Policies"],
+  "documents": [
+    { "id": "POL", "code": "POL-001", "title": "Quality Policy", "group": "Policies", "showIf": null,
+      "kind": "policy", "owner": "{{QMS_LEAD}}", "followUp": "Top management signs and dates the policy.", "file": "<base64 of the .docx>" }
+  ]
+}
+```
+
+Question types are `text` (the default), `longtext`, `list` (one item per line), `date`, `yesno` and `choice`. A `choice` whose option values are hex colour codes is shown as colour swatches, and a `text` question with `"format": "hex"` shows a live colour preview. A `default` can be a value, `"today"`, or `{ "addMonths": ["APPROVAL_DATE", 12] }`. `showIf` on a question or a document uses the same conditions as the templates; hidden questions count as empty.
+
+A document's optional `kind` (`manual`, `policy`, `procedure`, `plan`, `register`, `statement`, `form` or `record`), `owner` and `followUp` feed the After generating checklist and the document register; markers such as `{{QMS_LEAD}}` in them are filled from the answers. Without them, the tool guesses the kind from the title.
+
+A document's `format` is `docx` (the default) or `xlsx`. Optional pack fields: `auditPack`, the id of the audit pack the suite is audited against (such as `iso-9001-2015`), and `scopeQuestion`, the question that holds the scope statement; Send the list to an audit uses both. Documents and questions with `"custom": true` are client templates added in the tool.
+
+### Accent colour (optional)
+
+The ISO 9001 and ISO 27001 packs use a plain black style and don't ask for a colour. A pack can still offer one: if the answers include `ACCENT_COLOUR` as a six-digit hex code, or `custom` together with a hex code in `ACCENT_COLOUR_CUSTOM`, the tool recolours three placeholder colours in every template: `3A3F45` (rules, bars and borders), `3A3F46` (accent text such as headings) and `EBECED` (light fills such as table headers). The fill becomes 10% of the chosen colour on white, and the text colour is darkened automatically when the chosen colour is too light to read on white. Templates that don't use these three values are left as they are.
+
+### Template markers
+
+Type markers straight into the Word template. The inserted text takes the formatting of the marker's first character, and any highlight on the marker is removed, so highlighting markers is a handy way to find them.
+
+| Marker | Effect |
+|---|---|
+| `{{NAME}}` | Inserts the answer. A list is joined as "A and B" or "A, B and C" (with semicolons if an item has a comma). |
+| `{{LIST:NAME}}` | Repeats the paragraph, such as a bullet, once per list item. `{{LIST:NAME\|lower}}` starts each item with a small letter; `\|asis` keeps it as typed. |
+| `{{IF:condition}}` … `{{END}}` | On paragraphs of their own, keep or remove everything between, tables included. Inside a sentence, keep or remove just the words between. |
+| `{{ROWIF:condition}}` | Anywhere in a table row: keeps or removes the row. |
+| `{{LOGO}}` | The logo, 1 cm high in headers and footers and 2.5 cm elsewhere. |
+| `{{ROWLIST:REVISIONS}}` | In a table row: repeats the row once per revision, oldest first. Inside it use `{{REV_DATE}}`, `{{REV_VERSION}}`, `{{REV_NOTE}}`, `{{REV_AUTHOR}}`, `{{REV_APPROVER}}` and `{{REV_APPROVAL_DATE}}`. In draft there is one row, from Document details. |
+| `{{DOCVER_ID}}`, `{{DOCDATE_ID}}` | The current version and approval date of the pack's document with that id, such as `{{DOCVER_POL}}`, for master lists. |
+
+A condition is `NAME` (has an answer other than no, false, 0, none or n/a), `!NAME`, `NAME=value` or `NAME!=value`, joined with `&&` and `||` (`&&` binds tighter). For a list, `NAME=value` means the list includes the value. Anything inside `{{IF:GUIDE}}` … `{{END}}` is removed from every generated document, so templates can carry notes for whoever edits them.
+
+**Excel templates** use the same markers in cells and in the page header and footer. In a cell, `{{LIST:NAME}}` puts the items on separate lines of the same cell, and `{{ROWIF:condition}}` anywhere in a row removes the whole row when the condition is false; the rows below move up, and formulas, merged cells, dropdowns, conditional formats and the filter move with them. A sheet named **Template guide** is removed from every generated workbook. A cell that is only a marker becomes text, so formulas that read it as a number should use `VALUE()`.
+
+Template packs aren't part of this repository. If your templates are your own or your firm's work, keep the packs private.
 
 ## Built-in packs
 
@@ -93,7 +215,7 @@ The tool checks a pack when you load it and lists any problems.
 | ISO/IEC 27001:2022 | 27 questions on clauses 4 to 10 and one per Annex A control (93); each Annex A theme is a scope option. |
 | SOC 2 (2017 TSC) | 3 system description questions and all 61 criteria (CC1 to CC9, A1, PI1, C1, P1 to P8), with SOC 2 result names (Exception, Control gap). |
 
-The questions are written in plain words for this tool. They summarise each requirement and don't reproduce the text of ISO standards or the AICPA criteria. Use your licensed copies for the exact wording. If you publish your own packs, write them the same way.
+The questions are written in plain words for this tool. They summarise each requirement and don't reproduce the text of ISO standards or the AICPA criteria. To see the exact wording alongside each question, add it from your licensed copy (see above). If you publish your own packs, write them in your own words.
 
 ## Hosting on GitHub Pages
 
