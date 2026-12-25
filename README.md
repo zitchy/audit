@@ -1,27 +1,61 @@
 # Audit Workbench
 
-A single-page checklist tool for running audits against any standard: ISO 9001, ISO/IEC 27001, SOC 2, or anything you describe in a JSON "pack". It can also write a document suite from Word templates (Implement mode).
+A single-page tool for two jobs: running audits against any standard (ISO 9001, ISO/IEC 27001, SOC 2, or anything you describe in a JSON "pack"), and writing a document suite from Word and Excel templates.
 
-It runs entirely in the browser and can't make network connections. Audit notes and screenshots save to a file you choose on your own computer.
+It runs entirely in the browser and can't make network connections. Audits and document suites save to files you choose on your own computer.
 
 ## Use it
 
 - **Hosted:** open the GitHub Pages address for this repository.
 - **Offline:** download `index.html` and open it from your disk. It works the same way.
 
-Use Chrome or Edge on a desktop. They can save straight to a file as you type. Firefox and Safari work too, but there you save with **Export backup** and reload with **Import backup**.
+Use Chrome or Edge on a desktop. They can save straight to a file as you type. Firefox and Safari work too, but there the work is kept in the browser and you save it with **File > Download a copy**.
 
-### Starting an audit
+### Home
 
-1. Choose a standard on the Start page, or load your own pack.
-2. Tick what's in scope. For SOC 2, Security is always in scope; Availability, Processing integrity, Confidentiality and Privacy are optional. For ISO 27001, each Annex A theme can be switched on or off.
-3. Enter the auditee, date, start time and both time zones, then click **Create audit and choose where to save it**.
-4. Adjust the agenda on **Audit plan and agenda**: session lengths, who attends, breaks, and which session starts a new day.
+The tool opens on **Home**. It shows:
 
-**New audit** in the header always starts an empty audit from the Start page. To keep the audit on screen in a file of its own, use **Save to a file** (Chrome and Edge). Starting a new audit or closing one never loses work: an audit that isn't saved to a file is downloaded as a backup first.
+- **Open in this browser:** the audit and the document suite you were working on, with their progress, where each is saved, **Continue** and **Close**.
+- **Start something new:** **Run an audit**, **Write a document suite** and **Open a file**.
+- **Recent files** (Chrome and Edge): the last few audit and suite files, with **Reopen** and **Forget**. Reopen asks once to allow editing, then keeps saving to the file. The list stays in this browser; turning off **Audit details > This browser** clears it.
+- **Packs in this browser**, with a link to the Packs page.
+
+The **AW** mark at the top left always goes back to Home. While an audit or suite is open, the header shows where it is saved, an **Export** menu (audits only) and a **File** menu.
+
+### Open a file
+
+**Open a file** (on Home, in the header, or in the File menu) is the one place to open anything the tool makes or uses. You can also drop a file anywhere on Home. The tool reads the file first and says what it is, and nothing opens or changes until you choose:
+
+| File | What happens |
+|---|---|
+| Audit file (.json) | Opens the audit. In Chrome and Edge it can keep saving to the same file. |
+| Suite file (.json) | Opens the document suite the same way. Earlier versions called this an answers file. |
+| A downloaded copy of either | Opens as a copy, kept in this browser until you choose Save to a file. |
+| Audit checklist pack (.json) | Adds it to Packs and offers to run an audit with it. |
+| Document template pack (.json) | Adds it to Packs and offers to write a suite with it. A newer version replaces the old one and keeps its client templates. |
+| Vendor questionnaire with replies (.xlsx) | Opens the replies for review in the suite that is open. Nothing changes until you apply them. |
+| Writing aids (.json) | Adds the saved phrases and shorthand to this browser. |
+
+If an audit or suite is already open, the check says so first. Opening another one never loses work: if the open one isn't saved to a file, a copy is downloaded first.
+
+### Packs
+
+**Packs** in the header lists the audit checklists (the three built-in ones and any you add) and the document template packs, with **Download** and **Remove**. Packs you add are kept in this browser only, so your templates stay private even when the tool is hosted. The writing aids (saved phrases and shorthand) are managed here too.
+
+### Running an audit
+
+1. On Home, click **Run an audit**.
+2. Choose the standard. To use a checklist of your own, click **Use a checklist pack file**.
+3. Tick what's in scope. For SOC 2, Security is always in scope; Availability, Processing integrity, Confidentiality and Privacy are optional. For ISO 27001, each Annex A theme can be switched on or off.
+4. Enter the auditee, type of audit, date, auditor, start time and both time zones, and optionally a scope statement.
+5. Under **Where to save**, keep **Choose the audit file now** (Chrome and Edge), then click **Start the audit**.
+6. Adjust the agenda on **Audit plan and agenda**: session lengths, who attends, breaks, and which session starts a new day.
+
+Everything except the standard can be changed later under **Audit details**. Starting a new audit while one is open never loses work: an audit that isn't saved to a file is downloaded as a copy first, and one that is saved stays in its file.
 
 ### During the audit
 
+- The clock for the auditee's time zone (and yours, if different) sits at the top of the side navigation, which follows the agenda and highlights the session that is due now.
 - Mark each question with a result. The keys 1 to 7 set a result, 0 clears it, and J and K move between questions.
 - Paste, drag or add screenshots. Every new screenshot opens a redaction step before it's kept.
 - Flag evidence that is still pending, with what's needed, from whom and by when.
@@ -38,37 +72,37 @@ Use Chrome or Edge on a desktop. They can save straight to a file as you type. F
 - **Findings and summary** groups findings, numbers them, and lists gaps to fix before the report.
 - **Evidence requests** on the same page groups pending evidence by the person named in "From whom" and opens one email per person in your own mail app, with the list numbered and the due dates written out. Add names and email addresses under **Audit details > People**; a first name in "From whom" is enough, and "Priya / Raj" goes to both. Tick **Copy on requests** for anyone who should be copied on every request. Nothing is sent until you press Send in your mail app. If a list is too long for an email link (about 2,000 characters), the tool copies the full text for you to paste.
 - **Documents seen** lists every document and record reviewed and where it was cited. **Find documents in evidence notes** picks up lines you typed earlier that start with a document ID. The report lists them under Documented information verified.
-- **Export report** produces an HTML report that opens in Word or any browser.
-- **Export CSV** gives a spreadsheet, and **Export screenshots** saves every image to a folder.
-- **Save checklist as a pack** turns your edited checklist, including added questions, into a new pack you can reuse.
+- **Export > Report** produces an HTML report that opens in Word or any browser.
+- **Export > Results as CSV** gives a spreadsheet, and **Export > Screenshots** saves every image, named by question.
+- **Save checklist as a pack** (in Audit details) turns your edited checklist, including added questions, into a new pack you can reuse.
+- **File** has **Save to a file** (or **Save to a new file**), **Download a copy**, **Open a file** and **Close**.
 
-## Writing documents (Implement mode)
+## Writing a document suite
 
-Implement mode fills a set of Word and Excel templates with an organization's details and gives you editable .docx and .xlsx files. Click **Write documents** in the header, or **Open Implement mode** on the Start page; **Audits** takes you back.
+A document suite is a set of Word and Excel documents filled with one organization's details: policies, procedures, forms and registers, as editable .docx and .xlsx files.
 
-1. **Load a template pack (.json).** A template pack holds the templates and the questions that fill them. Packs are kept in this browser only and are not part of this tool, so your templates stay private even if the tool is hosted on the web.
-2. **Start new answers** with **New answers file** in the header (with more than one pack loaded, choose the pack first) and work through the question groups. Questions appear and disappear as answers change; for example, the design questions appear only when the organization designs its products or services. Add a logo (PNG or JPEG) on the first group if you want one in the headers.
-3. On **Documents**, untick anything you don't need, then download everything as a .zip or as separate files, or download one document at a time. Documents that don't apply because of the answers are left out, and the page lists any required answers still empty. The .zip also holds a **document register** in Excel: every generated document with its type, owner, version, dates and what it needs next.
+1. **Add a template pack.** A template pack holds the templates and the questions that fill them. Add one on the Packs page, with Open a file, or with **Use a template pack file** on the start page. Packs are kept in this browser only and are not part of this tool, so your templates stay private even if the tool is hosted on the web.
+2. On Home, click **Write a document suite**. Choose the template pack, enter the organization's short name, choose what to **Start from** (see below) and where to save, then click **Start the suite**.
+3. Work through the question groups. Questions appear and disappear as answers change; for example, the design questions appear only when the organization designs its products or services. Add a logo (PNG or JPEG) on the first group if you want one in the headers.
+4. On **Documents**, untick anything you don't need, then download everything as a .zip or as separate files, or download one document at a time. Documents that don't apply because of the answers are left out, and the page lists any required answers still empty. The .zip also holds a **document register** in Excel: every generated document with its type, owner, version, dates and what it needs next.
 
 **Registers in Excel.** Registers such as the master list, risk register, supplier list and audit programme come out as Excel workbooks with dropdowns, formulas and conditional colours: the risk register works out each score and level, flags risks above the acceptance level, and turns overdue reviews red. The master list is already filled with the suite's own documents, their versions and dates.
 
-**Starting from other answers.** When you start new answers, **Start with** can copy the answers the suites share (organization, sites, roles, systems, frequencies) from the answers open now or from an answers file, so an ISO 27001 suite can begin from the ISO 9001 answers. Versions and dates start fresh, and a banner reminds you to check the copied answers. **Fill empty answers from another file** on the start page fills only the questions still empty.
+**Starting from another suite.** **Start from** can copy the answers the suites share (organization, sites, roles, systems, frequencies) from the suite open now or from another suite file, so an ISO 27001 suite can begin from the ISO 9001 answers. Versions and dates start fresh, and a banner reminds you to check the copied answers. **File > Fill empty answers from another file** fills only the questions still empty.
 
 **To be confirmed with the vendor.** Tick this under any question whose answer still needs the vendor's confirmation, and add a note on what to ask. **To confirm with the vendor** lists them all with their current answers and the documents that use them; send the list with **Open email** or **Copy email text**, or download it as Excel. Click **Confirmed** once an answer is settled. Until then the Documents page warns about them, tags the documents that use them, and highlights those answers in yellow in the generated files (an empty one shows as *[to be confirmed]*). The highlighting can be turned off on the Documents page.
 
-**Questionnaire for the vendor.** On the same page, download an Excel questionnaire for the marked questions, for the marked and unanswered ones, or for every question. Each row shows the question, guidance and current answer, with a Correct? dropdown and space for the vendor's answer and comments; choice questions get a dropdown of their options, and everything except the answer columns is locked. When it comes back, **Import the vendor's replies** shows each reply next to the current answer. Nothing changes until you tick the replies to use and apply them; replies the tool can't read, and any comments, stay on the To confirm list as notes.
+**Questionnaire for the vendor.** On the same page, download an Excel questionnaire for the marked questions, for the marked and unanswered ones, or for every question. Each row shows the question, guidance and current answer, with a Correct? dropdown and space for the vendor's answer and comments; choice questions get a dropdown of their options, and everything except the answer columns is locked. When it comes back, **Import the vendor's replies** (or Open a file) shows each reply next to the current answer. Nothing changes until you tick the replies to use and apply them; replies the tool can't read, and any comments, stay on the To confirm list as notes.
 
 **Versions and revision history.** While you draft, every download uses the version on Document details. Once the documents have gone to the vendor, click **Mark as issued** on the Documents page. From then on, a document that changes gets a new version (minor or major, as you choose) and a new row in its revision history the next time you download it, with a note naming the answers that changed (or your own note). Documents that haven't changed keep their version. **Check what changed** lists what will change before you download, and **Back to draft** clears the history.
 
-**Client templates.** At the bottom of the Documents page, **Add a client template** takes the organization's own Word or Excel file with markers such as `{{ORG_NAME}}` in it. The tool lists the markers it finds, matches the ones the pack already asks about, and turns the rest into new questions (it guesses yes/no for markers used only in conditions and a list for `{{LIST:…}}`). A template check fills it once to catch broken markers. Keep it with these answers only (it is saved in the answers file) or add it to the template pack for every organization; a pack's client templates are kept when you load a newer version of the pack, and **Download** on the start page saves the pack with them.
+**Client templates.** At the bottom of the Documents page, **Add a client template** takes the organization's own Word or Excel file with markers such as `{{ORG_NAME}}` in it. The tool lists the markers it finds, matches the ones the pack already asks about, and turns the rest into new questions (it guesses yes/no for markers used only in conditions and a list for `{{LIST:…}}`). A template check fills it once to catch broken markers. Keep it with this suite only (it is saved in the suite file) or add it to the template pack for every organization; a pack's client templates are kept when you add a newer version of the pack, and **Download** on the Packs page saves the pack with them.
 
-**Send the list to an audit.** This opens the audit side with the generated documents ready to use: **Use them in a new audit** fills in the auditee, chooses the matching standard (or asks you to choose one when the tool has no checklist for it, as with ISO/IEC 42001) and adds the documents (as Documents seen) and the scope statement; **Add them to** the open audit adds new documents and updates the version and status of ones already listed.
+**Send the list to an audit.** This opens **Run an audit** with the generated documents ready to use: the auditee and scope statement are filled in, the matching standard is chosen (or you choose one when the tool has no checklist for it, as with ISO/IEC 42001), and the documents are added as Documents seen when the audit starts. If an audit is already open, **Add them to** that audit instead: new documents are added and ones already listed get their new version and status.
 
-**After generating** is a checklist of what each document needs before it is issued, grouped into documents to fill in with the organization's own data (registers, plans, the Statement of Applicability), documents to review, adapt and approve (manuals, policies, procedures) and blank forms. Tick each one as it is done; the ticks are saved with the answers (a document's tick is cleared when it gets a new version), and the checklist downloads as Excel.
+**After generating** is a checklist of what each document needs before it is issued, grouped into documents to fill in with the organization's own data (registers, plans, the Statement of Applicability), documents to review, adapt and approve (manuals, policies, procedures) and blank forms. Tick each one as it is done; the ticks are saved in the suite file (a document's tick is cleared when it gets a new version), and the checklist downloads as Excel.
 
-The start page (**New, open or close**) shows the answers that are open, with **Close these answers** to clear them from the browser. Starting new answers, opening another file or closing never loses work: answers that were not saved to a file are downloaded as a copy first.
-
-Answers save to a file of their own, in the same way as audit files: **Save answers to a file** keeps saving as you type, **Download a copy** works in every browser, and **Open answers file** picks up where you left off. The answers file holds the answers, the logo, the to-confirm marks, the checklist ticks, the version history and any client templates kept with these answers, so treat it as client data.
+A suite saves to a file of its own, in the same way as an audit: **File > Save to a file** keeps saving as you type, **File > Download a copy** works in every browser, and Open a file or Recent files picks up where you left off. Starting a new suite, opening another file or closing never loses work: a suite that isn't saved to a file is downloaded as a copy first. The suite file holds the answers, the logo, the to-confirm marks, the checklist ticks, the version history and any client templates kept with the suite, so treat it as client data.
 
 When Word asks whether to update fields in a generated document, choose Yes so the table of contents gets its page numbers. Review every document before issue: templates give a sound starting point, not a finished system.
 
@@ -76,15 +110,16 @@ When Word asks whether to update fields in a generated document, choose Yes so t
 
 - The page carries a Content Security Policy (`connect-src 'none'`, `default-src 'none'`) that blocks all network requests, including when it's hosted.
 - The audit file is plain JSON on your disk. It contains a copy of the standard pack, so it opens anywhere this tool runs.
-- By default the browser keeps a working copy of the notes, without screenshots, plus a pointer to the last audit file, so a reload doesn't lose typing. Turn this off under **Audit details > This browser** on shared computers. **Close this audit** clears both.
-- Saved phrases and the shorthand list are kept in this browser, shared by all your audits, and are not part of the audit file. **Audit details > Writing aids** can download and load them to move them to another computer.
+- By default the browser keeps a working copy of the open audit and suite (without screenshots) and the list of recent files, so a reload doesn't lose typing. Recent files are pointers to the files, not their contents. Turn this off under **Audit details > This browser** on shared computers. **Close** clears the working copy.
+- Saved phrases and the shorthand list are kept in this browser, shared by all your audits, and are not part of the audit file. The Packs page (and **Audit details > Writing aids**) can download and load them to move them to another computer.
 - People's email addresses are kept in the audit file and used only to fill the To and Cc fields of the email your mail app opens. They aren't printed in the report.
-- Template packs are stored in this browser (IndexedDB) and can be removed from the Implement mode start page. The working copy of implementation answers is kept like an audit's working copy; answers files are plain JSON on your disk.
+- Template packs are stored in this browser (IndexedDB) and can be removed on the Packs page. Suite files are plain JSON on your disk.
 - Browser storage is shared by every page on the same site address. If you host this, give it its own domain or subdomain rather than a path under a site that hosts other pages.
+- The tool doesn't encrypt anything, so audit and suite files are only as safe as the disk they sit on. Keep them on an encrypted disk (BitLocker, FileVault or LUKS) and send them only through channels the client has agreed to.
 
 ## Pack format
 
-A pack is a JSON file. Download the template from the Start page or copy one of the packs in `standards/`.
+A pack is a JSON file. Download the template from the Packs page or copy one of the packs in `standards/`.
 
 ```json
 {
@@ -93,7 +128,7 @@ A pack is a JSON file. Download the template from the Start page or copy one of 
   "name": "My standard",
   "title": "Optional full title",
   "version": "1.0.0",
-  "description": "One line shown on the Start page",
+  "description": "One line shown on the Run an audit page",
   "notice": "Where the questions come from; copyright note",
   "refLabel": "Clause",
   "scopeOptions": [
@@ -119,7 +154,7 @@ A pack is a JSON file. Download the template from the Start page or copy one of 
 | `format` | yes | Always `audit-pack/1`. |
 | `id` | yes | Letters, numbers, `.`, `-`, `_`; up to 40 characters. |
 | `name` | yes | Shown everywhere, including the report title. |
-| `scopeOptions` | no | Checkboxes on the Start page. `required` options can't be turned off. |
+| `scopeOptions` | no | Checkboxes on the Run an audit page. `required` options can't be turned off. |
 | `sections` | yes | Each becomes an agenda session. `minutes` sets the default length; `group` adds a heading in the sidebar; `scope` links the section to a scope option. |
 | `questions` | yes | `id` must be unique and must not look like `X101` (reserved for questions added during an audit). `section` must match a section `id`. A question can have its own `scope`. |
 | `results` | no | Renames result grades and their reference prefixes. Keys are the built-in grades: `Conforms`, `Positive`, `OFI`, `Observation`, `Minor NC`, `Major NC`, `Not applicable`. |
@@ -217,10 +252,31 @@ Template packs aren't part of this repository. If your templates are your own or
 
 The questions are written in plain words for this tool. They summarise each requirement and don't reproduce the text of ISO standards or the AICPA criteria. To see the exact wording alongside each question, add it from your licensed copy (see above). If you publish your own packs, write them in your own words.
 
+## Bills of materials
+
+- `sbom.cdx.json` is the software bill of materials (CycloneDX 1.7 JSON). It lists every part built into `index.html`, each with a hash: the page and audit side, Home and its pages, the document engine, the document suite pages, the styles and the three built-in checklists. `index.html` bundles no third-party code. The only third-party piece listed is the `cryptography` Python package, which you need only to check signatures.
+- `cbom.cdx.json` is the cryptography bill of materials. The tool itself contains no cryptography: it doesn't encrypt, sign or hash anything, and it can't connect to the network. The CBOM records that. For signed releases, it also lists the algorithms and keys used to sign them, with their NIST quantum security levels.
+- Both files are regenerated for every release. CycloneDX is one of the formats named in CERT-In's technical guidelines on bills of materials (version 2.0).
+
+## Checking your copy
+
+A signed release includes `release.sig.json` and `release-keys.json`. It is signed twice, over the SHA-384 hash of every file: once with ML-DSA-65, a post-quantum signature (FIPS 204), and once with Ed25519. A copy is genuine only if both signatures are valid.
+
+1. Install Python 3.9 or later, then run `pip install "cryptography>=48"`.
+2. Get the two key fingerprints from a source you already trust, such as the maintainer's own website or an email from them. The copies in `release-keys.json` only prove that the files match each other.
+3. In the folder with the files, run:
+
+   ```
+   python tools/release_sig.py verify . --expect <ML-DSA-65 fingerprint> --expect <Ed25519 fingerprint>
+   ```
+
+   To check `index.html` on its own, put it in a folder with `release.sig.json`, `release-keys.json` and `tools/release_sig.py`, and add `--partial`.
+
 ## Hosting on GitHub Pages
 
-1. Create a repository and add `index.html`, the `standards` folder and this README.
-2. In the repository settings, open **Pages**, choose **Deploy from a branch**, and pick the main branch and the root folder.
-3. Optionally set a custom subdomain so the tool has its own site address.
+1. Create a repository and leave its hash algorithm on **SHA-1**, the default. SHA-256 repositories are still a preview, and GitHub Actions steps such as `actions/checkout` older than 6.0.3 can't check them out.
+2. Add every file in this folder, including `.nojekyll` and `.gitattributes`. Some file managers hide names that start with a dot. `.gitattributes` stops Git from changing line endings, which would break the hashes and signatures.
+3. In the repository settings, open **Pages**, choose **Deploy from a branch**, and pick the main branch and the root folder. You don't need a workflow file.
+4. Optionally set a custom subdomain so the tool has its own site address.
 
 GitHub Pages can't add custom response headers, so the security policy lives in a `<meta>` tag at the top of `index.html`. Keep it there if you edit the page.

@@ -265,40 +265,176 @@ table.doclist tr.na td{color:var(--muted)}
 .seedbox label{font-weight:400}
 #handoffPanel .pd{color:var(--muted);font-size:13px}
 
+/* ---------- shell: light header, menus, Home, Open a file, Packs, start pages ---------- */
+header{grid-column:1/-1;background:#fff;color:var(--ink);border-bottom:1px solid var(--line);padding:8px 20px;gap:12px}
+header .sub{font-size:12px;color:var(--muted);opacity:1}
+.app.nonav{grid-template-columns:1fr}
+.app.nonav nav{display:none}
+.brand{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:none;padding:0;border-radius:10px;flex:none}
+.brand:hover{background:#f2f4f7}
+.brand .mark{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:#15181d;color:#fff;font-size:12px;font-weight:700;letter-spacing:.3px}
+.htitle{min-width:0;flex:0 1 auto}
+.htitle h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hright{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.offline{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#f1f3f6;color:#4a5260;font-size:12px;font-weight:500}
+.hbtn{background:#fff;border:1px solid #d5d9e0;color:var(--ink);border-radius:8px;padding:0 14px;min-height:38px;font-size:13.5px;font-weight:500}
+.hbtn:hover{background:#f6f7f9}
+.hbtn.plain{border-color:transparent;background:none}
+.hbtn.plain:hover{background:#f2f4f7}
+.hbtn.menubtn::after{content:"";display:inline-block;width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(45deg);margin:0 0 3px 9px}
+.status{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 5px 0 12px;border-radius:999px;font-size:12.5px;font-weight:500;background:#fff4e2;color:#6e4300}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#b26b00;flex:none}
+.status.warn{background:#fff4e2}
+.status.good{background:var(--ok-soft);color:#17643a;padding-right:12px}
+.status.good .dot{background:var(--ok)}
+.chipbtn{min-height:26px;padding:0 10px;border-radius:999px;border:0;background:#fff;color:#6e4300;font-size:12.5px;font-weight:600}
+.chipbtn:hover{background:#fffaf0}
+.pop.menupop{width:280px;padding:6px}
+.menu{display:flex;flex-direction:column}
+.menu button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;border:0;background:none;border-radius:6px;padding:8px 10px;font-size:13.5px}
+.menu button:hover,.menu button:focus-visible{background:var(--accent-soft);outline:none}
+.menu small{font-size:11.5px;color:var(--muted)}
+.msep{height:1px;background:var(--line);margin:5px 4px}
+.navclocks{display:flex;gap:8px;padding:0 12px 6px;flex-wrap:wrap}
+.navclocks .clock{flex:1 1 100px;background:#f6f7f9;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font-size:11.5px;color:var(--muted)}
+.navclocks .clock b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.home{max-width:1050px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
+.home.narrow{max-width:820px;gap:18px}
+.lead h2{margin:0 0 6px;font-size:28px;line-height:1.2;letter-spacing:-.01em}
+.lead p{margin:0;font-size:15px;color:var(--muted);max-width:720px}
+.crumbs{font-size:13.5px;color:var(--muted);margin-bottom:-12px}
+.crumbs .linkbtn{font-size:13.5px;padding:0;font-weight:500}
+.sect{display:flex;flex-direction:column;gap:12px}
+.sh{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.shrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.shrow .grow{flex:1}
+.shrow .linkbtn{font-size:13.5px;padding:0}
+.cards{display:flex;flex-wrap:wrap;gap:16px}
+.wcard{flex:1 1 340px;display:flex;flex-direction:column;gap:12px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.wcard h3{margin:0;font-size:19px}
+.wcard .btnrow{margin-top:0}
+.wtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kind{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
+.kind.audit{background:var(--accent-soft);color:#1d43aa}
+.kind.suite{background:#f0ecfb;color:#5534b8}
+.wmeta{margin:0;font-size:13.5px;color:var(--muted)}
+.wmeta.warntext{color:#8a5300}
+.bar{height:6px;border-radius:3px;background:#eef0f3;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent)}
+.bar.suite i{background:#6a4cd0}
+.saveline{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0;font-size:13px}
+.saveline .dot{width:8px;height:8px;border-radius:50%}
+.saveline.good{color:#17643a}
+.saveline.good .dot{background:var(--ok)}
+.saveline.warn{color:#8a5300}
+.saveline.warn .dot{background:#b26b00}
+.linkbtn.strong{font-weight:600;color:inherit;font-size:13px;padding:0}
+.linkbtn.inline{padding:0;font-size:inherit}
+.btn.ghost{border-color:transparent;background:none;color:#4a5260}
+.btn.ghost:hover{background:#f2f4f7}
+.btn.small{padding:3px 10px;font-size:12.5px}
+.btn.danger{color:var(--major)}
+.home .btn{min-height:38px;padding:0 14px}
+.home .btn.small{min-height:30px;padding:0 10px}
+.home .btn.big{min-height:44px;padding:0 22px;font-size:14.5px;font-weight:600}
+.acard{flex:1 1 280px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px;background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;color:var(--ink)}
+.acard:hover{border-color:#b9c3d6;box-shadow:0 2px 10px rgba(20,30,60,.06)}
+.acard .ico{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:10px;background:var(--accent-soft);color:var(--accent)}
+.acard .ico.suite{background:#f0ecfb;color:#5534b8}
+.acard .ico.open{background:#eef0f3;color:#2b313b}
+.acard .at{font-size:17px;font-weight:600}
+.acard .ad{font-size:14px;color:var(--muted);line-height:1.5}
+.acard .am{margin-top:auto;padding-top:4px;font-size:12.5px;font-weight:600;color:var(--accent)}
+.acard .am.suite{color:#5534b8}
+.acard .am.open{color:#2b313b}
+.pcard{flex:1 1 340px;display:flex;flex-direction:column;gap:4px;padding:14px 18px;background:#fff;border:1px solid var(--line);border-radius:12px}
+.tscroll{overflow-x:auto}
+table.rt{border-collapse:separate;border-spacing:0;overflow:clip;background:#fff;border:1px solid var(--line);border-radius:12px;min-width:620px}
+table.rt th,table.rt td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:13.5px}
+table.rt thead th{background:#fafbfc;font-size:12px}
+table.rt tbody tr:last-child th,table.rt tbody tr:last-child td{border-bottom:0}
+table.rt tbody th{color:var(--ink);font-weight:600}
+.muted{color:var(--muted)}
+table.rt .acts{white-space:nowrap;text-align:right}
+table.rt .acts > *{margin-left:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.foot{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.foot .linkbtn{font-size:13px;padding:0}
+.howsave summary{cursor:pointer;color:var(--accent);text-decoration:underline}
+.howsave p{max-width:640px;margin:6px 0}
+.drop{display:flex;flex-direction:column;align-items:center;gap:10px;padding:34px 24px;background:#fff;border:2px dashed #c3cad5;border-radius:14px;text-align:center}
+body.dragging .drop{border-color:var(--accent);background:var(--accent-soft)}
+.ico.big{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:12px;background:#eef0f3;color:#2b313b}
+.drop b{font-size:16px}
+body.dragging::after{content:"Drop the file to open it";position:fixed;inset:10px;z-index:70;display:flex;align-items:center;justify-content:center;border:3px dashed var(--accent);border-radius:16px;background:rgba(232,238,252,.85);font-size:18px;font-weight:600;color:var(--accent);pointer-events:none}
+.checkcard{display:flex;flex-direction:column;gap:14px;padding:20px 22px;background:#fff;border:1px solid #c9d3ee;border-radius:12px;box-shadow:0 1px 2px rgba(21,24,29,.06)}
+.checkcard.bad{border-color:#f0b9bc}
+.checkcard .btnrow{margin-top:0}
+.chead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.chead h3{margin:0;font-size:18px}
+.fname{font-size:13.5px;color:var(--muted);word-break:break-all}
+.okmark,.badmark{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--ok-soft);color:var(--ok);flex:none}
+.badmark{background:var(--major-soft);color:var(--major)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 36px;margin:0}
+.facts dt{font-size:12px;font-weight:600;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-size:14px}
+.warnline{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:10px;background:#fff4e2;color:#6e4300;font-size:13.5px}
+.warnline .wi{flex:none;margin-top:1px}
+.errlist{margin:0 0 0 18px;padding:0;font-size:13px}
+.nsect{margin:0}
+.nsect h3{display:flex;align-items:center;gap:10px;font-size:16px;margin:0 0 12px}
+.num{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#15181d;color:#fff;font-size:13px;flex:none}
+.nsect .packs{margin-bottom:10px}
+.nsect .btnrow{align-items:center}
+.handoff{display:flex;flex-direction:column;gap:8px;padding:16px 18px;background:#f6f3fe;border:1px solid #ddd3f6;border-radius:12px}
+.handoff .hrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.handoff .kind{background:#fff}
+.handoff .btnrow{margin-top:0;align-items:center}
+.hcheck{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}
+.hcheck input{margin-top:3px}
+.saveopts{display:flex;flex-direction:column;gap:10px}
+.saveopts label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px}
+.saveopts input{margin-top:3px}
+.btnrow.big{margin-top:2px;align-items:center}
+#newOrg{max-width:420px}
+.saveline{flex-wrap:nowrap;align-items:flex-start}
+.saveline .dot{flex:none;margin-top:6px}
+#saveText{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,520px)}
+@media (max-width:640px){
+  header{padding:8px 12px;gap:8px}
+  .offline .otext{display:none}
+  .offline{padding:7px}
+  .hbtn{padding:0 10px}
+  .htitle h1{font-size:14px}
+  #saveText{max-width:38vw}
+  .home{gap:24px}
+  .lead h2{font-size:24px}
+  .wcard,.acard{padding:16px}
+}
+table.rt.two{min-width:0}
+.checkcard > p{margin:0}
+
 </style>
 </head>
 <body>
 <div class="app">
   <header>
-    <div>
+    <button type="button" class="brand" id="btnHome" title="Home" aria-label="Home"><span class="mark" aria-hidden="true">AW</span></button>
+    <div class="htitle">
       <h1 id="hTitle">Audit Workbench</h1>
-      <div class="sub" id="hSub">Offline audit tool. No network access. Your data stays in a file on this computer.</div>
+      <div class="sub hidden" id="hSub"></div>
     </div>
-    <div class="filebar">
-      <span class="barset" id="auditbar">
-      <button class="hbtn" id="btnNew" title="Start a new, empty audit">New audit</button>
-      <button class="hbtn" id="btnOpen" title="Open an existing audit file and keep saving to it">Open audit file</button>
-      <button class="hbtn" id="btnSaveAs" title="Save the audit on screen to a file on this computer and keep saving to it">Save to a file</button>
-      <button class="hbtn" id="btnExport" title="Download a snapshot copy of all data">Export backup</button>
-      <button class="hbtn" id="btnImport" title="Load a copy of a backup without saving it anywhere. To keep working in a file, use Open audit file instead.">Import backup</button>
-      <button class="hbtn" id="btnCsv" title="Download results as CSV for Excel">Export CSV</button>
-      <button class="hbtn" id="btnReport" title="Download a full audit report (HTML; opens in Word or any browser)">Export report</button>
-      <button class="hbtn" id="btnShots" title="Save every screenshot as a JPG into a folder you choose, named by question">Export screenshots</button>
-      <button class="hbtn" id="btnToImpl" title="Implement mode: write a document suite (policies, procedures, forms) from a template pack">Write documents</button>
-      </span>
-      <span class="barset hidden" id="implbar">
-      <button class="hbtn" id="btnImplNew" title="Start new answers for a template pack and choose where to save them">New answers file</button>
-      <button class="hbtn" id="btnImplOpen" title="Open an answers file and keep saving to it">Open answers file</button>
-      <button class="hbtn" id="btnImplSave" title="Choose a file on this computer and keep saving the answers to it">Save answers to a file</button>
-      <button class="hbtn" id="btnImplCopy" title="Download a copy of the answers">Download a copy</button>
-      <button class="hbtn" id="btnImplAudits" title="Back to the audit side">Audits</button>
-      </span>
-      <input type="file" id="fileImport" accept=".json,application/json" class="hidden">
-      <input type="file" id="filePack" accept=".json,application/json" class="hidden">
-      <input type="file" id="fileReq" accept=".csv,text/csv" class="hidden">
-      <span class="status" id="saveStatus">Not saved to a file</span>
+    <div class="hright">
+      <span class="offline" id="hOffline" title="This page cannot make network connections"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span class="otext">Offline: no network access</span></span>
+      <button type="button" class="hbtn plain" id="btnPacks">Packs</button>
+      <button type="button" class="hbtn" id="btnOpenFile">Open a file</button>
+      <span class="status hidden" id="saveStatus" role="status"></span>
+      <button type="button" class="hbtn menubtn hidden" id="btnExportMenu" aria-haspopup="menu" aria-expanded="false">Export</button>
+      <button type="button" class="hbtn menubtn hidden" id="btnFileMenu" aria-haspopup="menu" aria-expanded="false">File</button>
     </div>
-    <div class="clocks" id="clocks"></div>
+    <input type="file" id="filePack" accept=".json,application/json" class="hidden">
+    <input type="file" id="fileReq" accept=".csv,text/csv" class="hidden">
+    <input type="file" id="fileAny" accept=".json,.xlsx,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="hidden">
   </header>
   <nav id="nav"></nav>
   <main><div class="wrap" id="view"></div></main>
@@ -451,7 +587,7 @@ function blankState(){
 }
 let state = blankState();
 let fileHandle = null, fileName = "", saveTimer = null, lastFileSave = null, dirtySinceFile = false, restoredFromCache = false;
-let activeQ = null, startChoice = null, startErrors = [], startScope = null, lastHandleName = "";
+let activeQ = null, startChoice = null, startErrors = [], startScope = null;
 
 function item(id){ if(!state.items[id]) state.items[id] = {result:"", evidence:"", notes:"", req:"", objev:"", stmt:""}; return state.items[id]; }
 function pk(){ return state.pack; }
@@ -565,7 +701,7 @@ function persist(){ cacheLocal(); if(fileHandle) writeFile(); else renderStatus(
 // The browser copy never holds screenshots (they would overflow it). Screenshots live only in the audit file.
 function stripImages(k, v){ return (k==="data" && typeof v==="string" && v.startsWith("data:image")) ? undefined : v; }
 function cacheLocal(){ if(!prefs.cache || !pk()) return; try{ localStorage.setItem(CACHE_KEY, JSON.stringify(state, stripImages)); }catch(e){} }
-function clearCache(){ try{ localStorage.removeItem(CACHE_KEY); }catch(e){} kvDel("lastFile"); lastHandleName = ""; }
+function clearCache(){ try{ localStorage.removeItem(CACHE_KEY); }catch(e){} }
 function shotCount(){ let n=0; for(const k in state.items){ n += (state.items[k].shots||[]).length; } return n; }
 async function writeFile(){
   if(!fileHandle) return;
@@ -574,26 +710,14 @@ async function writeFile(){
     await w.write(JSON.stringify(state, null, 2));
     await w.close();
     lastFileSave = new Date(); dirtySinceFile = false;
+    if(Date.now() - recentWriteAt > 60000) rememberRecent("audit", fileHandle);
   }catch(e){
     fileHandle = null;
-    alert("Could not save to the file: " + e.message + "\nUse Export backup now so you don't lose work, then reopen the file.");
+    alert("Could not save to the file: " + e.message + "\nUse File > Download a copy now so you don't lose work, then open the file again.");
   }
   renderStatus();
 }
-function renderStatus(){
-  if(mode === "implement") return implStatus();
-  const s = document.getElementById("saveStatus");
-  s.className = "status";
-  if(!pk()){ s.classList.add("good"); s.textContent = "No audit open"; return; }
-  if(fileHandle){
-    if(dirtySinceFile){ s.classList.add("warn"); s.textContent = "Saving to " + fileName + "…"; }
-    else { s.classList.add("good"); s.textContent = "Saved to " + fileName + (lastFileSave ? " at " + lastFileSave.toLocaleTimeString() : ""); }
-  } else {
-    const n = shotCount();
-    s.textContent = n ? ("Not saved: " + n + " screenshot" + (n>1?"s":"") + " will be lost on reload. " + (fsSupported ? "Click New audit file" : "Export backup now"))
-      : (fsSupported ? "Not saved to a file. Click New audit file" : "This browser can't auto-save to a file. Use Export backup often");
-  }
-}
+function renderStatus(){ shellHeader(); shellStatus(); }
 function sanitizeState(o){
   if(!o || typeof o !== "object") return "That file is not valid JSON data.";
   if(o.app === "agilerank-iso9001-audit") return "This file comes from the AgileRank-only version of the tool. Open it in that version.";
@@ -636,60 +760,37 @@ async function openHandle(h){
   const err = sanitizeState(o);
   if(err){ alert(err); return false; }
   loadState(o);
-  if((await h.requestPermission({mode:"readwrite"})) !== "granted"){ alert("Write permission was not granted, so changes won't save to the file. Use Export backup."); fileHandle = null; }
-  else { fileHandle = h; fileName = h.name; lastFileSave = new Date(); dirtySinceFile = false; rememberHandle(h); }
+  if((await h.requestPermission({mode:"readwrite"})) !== "granted"){ alert("Write permission was not granted, so changes won't save to the file. Use File > Download a copy."); fileHandle = null; }
+  else { fileHandle = h; fileName = h.name; lastFileSave = new Date(); dirtySinceFile = false; rememberRecent("audit", h); }
   cacheLocal(); restoredFromCache = false;
   renderAll();
   return true;
 }
 async function newAuditFile(){
-  if(!fsSupported){ alert("This browser can't save directly to a file. Use Chrome or Edge, or use Export backup regularly."); return; }
+  if(!fsSupported){ alert("This browser can't save directly to a file. Use Chrome or Edge, or use File > Download a copy regularly."); return; }
   if(!pk()){ alert("Start an audit first."); return; }
-  if(restoredFromCache && !confirm("These notes came from the browser's copy and have no screenshots. If you already have an audit file, use Open audit file instead.\n\nCreate a new file anyway?")) return;
+  if(restoredFromCache && !confirm("These notes came from the browser's copy and have no screenshots. If you already have an audit file, open it from Home instead (Recent files or Open a file).\n\nSave to a new file anyway?")) return;
   try{
     const h = await window.showSaveFilePicker({suggestedName: fname((state.meta.auditee || "Audit") + " " + pk().name + " audit") + ".json",
       types:[{description:"Audit file", accept:{"application/json":[".json"]}}]});
-    restoredFromCache = false; fileHandle = h; fileName = h.name; rememberHandle(h); await writeFile(); renderAll();
+    restoredFromCache = false; fileHandle = h; fileName = h.name; await writeFile(); rememberRecent("audit", h); renderAll();
   }catch(e){ if(e.name !== "AbortError") alert(e.message); }
 }
-// "New audit" goes to the start page with the new-audit panel highlighted. Saving the audit on screen to a file is "Save to a file".
-let startFocus = false, startHandoff = null;
-function newAudit(){ startFocus = true; if(pk() && state.current !== "start") go("start"); else renderAll(); }
+let startHandoffKey = "", startHandoffUse = true, startSaveNow = true;
 // Before the audit on screen is replaced or closed: flush it to its file, or download a backup. Returns false if cancelled.
 async function releaseAudit(action){
   if(!pk() || !(Object.keys(state.items).length || state.extra.length)) return true;
   if(fileHandle){ clearTimeout(saveTimer); if(dirtySinceFile) await writeFile(); return confirm(action + "\n\n" + fileName + " stays saved as it is."); }
   if(!confirm(action + "\n\nThe audit on screen isn't saved to a file. OK downloads a backup of it first; Cancel goes back.")) return false;
-  download(base() + " audit backup " + stamp() + ".json", JSON.stringify(state, null, 2), "application/json");
+  exportBackup();
   return true;
 }
-document.getElementById("btnNew").onclick = newAudit;
-document.getElementById("btnSaveAs").onclick = newAuditFile;
-async function openAuditFile(){
-  if(!fsSupported){ alert("This browser can't open files for auto-save. Use Import backup instead."); return; }
-  try{
-    const [h] = await window.showOpenFilePicker({types:[{description:"Audit file", accept:{"application/json":[".json"]}}]});
-    if(pk() && fileHandle && !confirm("Close " + fileName + " and open " + h.name + "? " + fileName + " stays as it is.")) return;
-    clearTimeout(saveTimer); if(fileHandle && dirtySinceFile) await writeFile();
-    await openHandle(h);
-  }catch(e){ if(e.name !== "AbortError") alert("Could not open: " + e.message); }
-}
-document.getElementById("btnOpen").onclick = openAuditFile;
 
-/* Remember the last audit file (only the file handle, never its contents) so it can be reopened with one click. */
+/* Browser storage for file handles (recent files) and template packs. Handles only, never file contents. */
 function idb(){ return new Promise((res, rej)=>{ try{ const r = indexedDB.open("audit-workbench", 1); r.onupgradeneeded = ()=>r.result.createObjectStore("kv"); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); }catch(e){ rej(e); } }); }
 async function kvSet(k, v){ try{ const db = await idb(); await new Promise((res, rej)=>{ const t = db.transaction("kv","readwrite"); t.objectStore("kv").put(v, k); t.oncomplete = res; t.onerror = ()=>rej(t.error); }); db.close(); }catch(e){} }
 async function kvGet(k){ try{ const db = await idb(); const v = await new Promise((res, rej)=>{ const t = db.transaction("kv","readonly"); const r = t.objectStore("kv").get(k); r.onsuccess = ()=>res(r.result); r.onerror = ()=>rej(r.error); }); db.close(); return v; }catch(e){ return null; } }
 async function kvDel(k){ try{ const db = await idb(); await new Promise((res)=>{ const t = db.transaction("kv","readwrite"); t.objectStore("kv").delete(k); t.oncomplete = res; t.onerror = res; }); db.close(); }catch(e){} }
-function rememberHandle(h){ if(!prefs.cache) return; lastHandleName = h.name; kvSet("lastFile", h); }
-async function reopenLast(){
-  const h = await kvGet("lastFile");
-  if(!h || typeof h.requestPermission !== "function"){ alert("No recent audit file is remembered in this browser."); lastHandleName = ""; renderView(); return; }
-  try{
-    if((await h.requestPermission({mode:"readwrite"})) !== "granted"){ alert("Permission to open " + h.name + " was not given."); return; }
-    await openHandle(h);
-  }catch(e){ alert("Could not reopen " + h.name + ": " + e.message + "\nUse Open audit file instead."); }
-}
 
 function download(name, text, type){
   const blob = text instanceof Blob ? text : new Blob([text], {type});
@@ -702,25 +803,10 @@ function stamp(){ const d = new Date(); const p = n=>String(n).padStart(2,"0"); 
 function fname(s){ return String(s).replace(/[\/\\:]+/g,"-").replace(/[^\p{L}\p{N} ._-]+/gu,"").replace(/\s+/g," ").trim().slice(0,120) || "Audit"; }
 function typeShort(){ return state.meta.auditType.replace(/\s*\(.*\)\s*/g," ").trim().toLowerCase(); }
 function base(){ return fname((state.meta.auditee || "Audit") + " " + (pk() ? pk().name : "")); }
-document.getElementById("btnToImpl").onclick = ()=>setMode("implement");
-document.getElementById("btnExport").onclick = ()=>{ if(!pk()) return alert("No audit open."); download(base() + " audit backup " + stamp() + ".json", JSON.stringify(state, null, 2), "application/json"); };
-document.getElementById("btnImport").onclick = ()=> document.getElementById("fileImport").click();
-document.getElementById("fileImport").onchange = async (ev)=>{
-  const f = ev.target.files[0]; ev.target.value = ""; if(!f) return;
-  try{
-    const o = JSON.parse(await f.text());
-    if(o && o.format === PACK_FORMAT){ alert(f.name + " is a standard pack, not an audit. Load it on the Start page with Load a standard pack."); return; }
-    const err = sanitizeState(o); if(err){ alert(f.name + ": " + err); return; }
-    const msg = "Load " + f.name + "?\n\n" + (fileHandle ? "Your open audit file (" + fileName + ") will be closed first and left exactly as it is. " : "") +
-      "The loaded data is not saved to any file until you click New audit file.\n\nTo keep working in this file directly, cancel and use Open audit file instead.";
-    if(!confirm(msg)) return;
-    clearTimeout(saveTimer); fileHandle = null; fileName = ""; restoredFromCache = false;
-    loadState(o); cacheLocal(); dirtySinceFile = true; renderAll();
-  }catch(e){ alert("Could not read that file: " + e.message); }
-};
+function exportBackup(){ if(!pk()) return alert("No audit open."); download(base() + " audit copy " + stamp() + ".json", JSON.stringify(state, null, 2), "application/json"); }
 function csvCell(v){ v = v==null ? "" : String(v); if(/^[=+\-@\t\r]/.test(v)) v = "'" + v; return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
 function toCsv(rows){ return "\ufeff" + rows.map(r=>r.map(csvCell).join(",")).join("\r\n"); }
-document.getElementById("btnCsv").onclick = ()=>{
+function exportCsv(){
   if(!pk()) return alert("No audit open.");
   const refs = findingRefs();
   const head = ["ID","Ref","Section","Title","Question","Expected evidence","Requirement text","Result","Finding ref","Evidence seen","Notes","Requirement","Objective evidence","Finding statement","N/A justification","Documents","Screenshots","Evidence pending","Pending: what","Pending: from","Pending: due","Requested"];
@@ -728,28 +814,31 @@ document.getElementById("btnCsv").onclick = ()=>{
     const sh = (it.shots||[]).map((x,i)=>shotName(q.id,i) + (x.caption ? " (" + x.caption + ")" : "")).join("; ");
     return [q.id, q.ref, s ? s.name : q.section, q.title, q.text, q.evidence, q.requirement, L(it.result), refs[q.id]||"", it.evidence, it.notes, it.req, it.objev, it.stmt, it.result==="Not applicable" ? (it.naJust||"") : "", (it.docs||[]).map(id=>(state.docs.find(d=>d.id===id)||{}).ref).filter(Boolean).join("; "), sh, it.pending?"Yes":"", it.pendWhat||"", it.pendFrom||"", it.pendDue||"", it.pendAsked||""]; });
   download(base() + " audit results " + stamp() + ".csv", toCsv([head].concat(rows)), "text/csv");
-};
+}
 window.addEventListener("beforeunload", e=>{ cacheLocal(); if(suppressUnload) return; if(pk() && (dirtySinceFile || !fileHandle)){ e.preventDefault(); e.returnValue = ""; } });
 
 /* ================= Standard packs ================= */
-let packTarget = "start";
 document.getElementById("filePack").onchange = async (ev)=>{
   const f = ev.target.files[0]; ev.target.value = ""; if(!f) return;
   let p;
   try{ p = JSON.parse(await f.text()); }catch(e){ startErrors = [f.name + " is not valid JSON: " + e.message]; renderView(); return; }
-  if(p && p.app === APP){ startErrors = [f.name + " is an audit file, not a standard pack. Use Open audit file or Import backup."]; renderView(); return; }
+  if(p && p.app === APP){ startErrors = [f.name + " is an audit or suite file, not a checklist pack. Open it with Open a file."]; renderView(); return; }
   const errs = validatePack(p);
-  if(errs.length){ startErrors = [f.name + " can't be used as a standard pack:"].concat(errs); renderView(); return; }
+  if(errs.length){ startErrors = [f.name + " can't be used as a checklist pack:"].concat(errs); renderView(); return; }
+  addChecklistPack(p); renderView();
+};
+// Adds an audit checklist pack to this browser and makes it the chosen standard on the Run an audit page
+function addChecklistPack(p){
   p = cleanPack(p);
-  const clash = BUILTIN_PACKS.find(b=>b.id===p.id);
-  if(clash){ p.id = p.id.slice(0,33) + "-custom"; }
+  if(BUILTIN_PACKS.find(b=>b.id===p.id)) p.id = p.id.slice(0,33) + "-custom";
   customPacks = customPacks.filter(c=>c.id !== p.id).concat([p]);
   if(!saveJSON(PACKS_KEY, customPacks)) alert("The pack is loaded for now, but this browser couldn't remember it for next time.");
-  startErrors = []; startChoice = p.id; startScope = null; renderView();
-};
+  startErrors = []; startChoice = p.id; startScope = null;
+  return p;
+}
 function packTemplate(){
   return {format:PACK_FORMAT, id:"my-standard", name:"My standard", title:"Full title of the standard or framework", version:"1.0.0",
-    description:"One line shown on the start page.", notice:"Where the questions come from, and any copyright note.", refLabel:"Clause",
+    description:"One line shown on the Run an audit page.", notice:"Where the questions come from, and any copyright note.", refLabel:"Clause",
     scopeOptions:[{id:"core", label:"Core requirements", required:true, default:true}, {id:"optional-part", label:"Optional part", description:"Turn on if the auditee has this part in scope.", default:false}],
     results:{"Minor NC":{label:"Minor nonconformity", prefix:"MIN"}, "Major NC":{label:"Major nonconformity", prefix:"MAJ"}},
     opening:["Introductions","Scope and criteria confirmed"], closing:["Findings presented","Next steps agreed"],
@@ -896,8 +985,9 @@ function tidy(s){
 function polish(t){ return capSentences(String(t).replace(/\s+([,.;:!?])/g, "$1").replace(/([.!?;:])\s*\.(?!\.)/g, "$1").replace(/[ \t]{2,}/g, " ").trim()); }
 
 /* ---------- popovers ---------- */
-function closePop(){ const p = document.getElementById("pop"); if(p) p.remove(); document.removeEventListener("mousedown", popOutside, true); }
-function popOutside(e){ const p = document.getElementById("pop"); if(p && !p.contains(e.target)) closePop(); }
+let popAnchor = null;
+function closePop(){ const p = document.getElementById("pop"); if(p) p.remove(); document.removeEventListener("mousedown", popOutside, true); if(popAnchor){ popAnchor.setAttribute("aria-expanded","false"); popAnchor = null; } }
+function popOutside(e){ const p = document.getElementById("pop"); if(p && !p.contains(e.target) && !(popAnchor && popAnchor.contains(e.target))) closePop(); }
 function popover(anchor, ...content){
   closePop();
   const p = h("div",{class:"pop",id:"pop"}, content);
@@ -1217,6 +1307,12 @@ function peopleDatalist(){
   (state.people||[]).filter(p=>p.name.trim()).forEach(p=>dl.append(h("option",{value:p.name.trim()}, p.role || "")));
 }
 
+function importAids(o){
+  let np = 0, ns = 0;
+  (o.phrases||[]).forEach(p=>{ if(p && typeof p.text==="string" && p.text.trim() && !aids.phrases.some(x=>x.text===p.text)){ aids.phrases.push({id:uid(), text:p.text}); np++; } });
+  (o.shorthand||[]).forEach(r=>{ if(r && typeof r.from==="string" && typeof r.to==="string" && !aids.shorthand.some(x=>x.from===r.from)){ aids.shorthand.push({from:r.from, to:r.to}); ns++; } });
+  saveAids(); alert("Added " + np + " phrase" + (np===1?"":"s") + " and " + ns + " shorthand entr" + (ns===1?"y":"ies") + ".");
+}
 function aidsPanel(){
   const pl = h("div",{class:"optlist",style:"max-height:240px"});
   if(!aids.phrases.length) pl.append(h("p",{class:"note"},"No phrases yet. In any text box, click Phrases, then Save this text as phrase."));
@@ -1236,10 +1332,7 @@ function aidsPanel(){
     try{
       const o = JSON.parse(await f.text());
       if(!o || o.format !== "audit-aids/1"){ alert(f.name + " isn't a writing aids file from this tool."); return; }
-      let np = 0, ns = 0;
-      (o.phrases||[]).forEach(p=>{ if(p && typeof p.text==="string" && p.text.trim() && !aids.phrases.some(x=>x.text===p.text)){ aids.phrases.push({id:uid(), text:p.text}); np++; } });
-      (o.shorthand||[]).forEach(r=>{ if(r && typeof r.from==="string" && typeof r.to==="string" && !aids.shorthand.some(x=>x.from===r.from)){ aids.shorthand.push({from:r.from, to:r.to}); ns++; } });
-      saveAids(); alert("Added " + np + " phrase" + (np===1?"":"s") + " and " + ns + " shorthand entr" + (ns===1?"y":"ies") + "."); renderView();
+      importAids(o); renderView();
     }catch(e){ alert("Could not read " + f.name + ": " + e.message); }
   };
   return h("div",{class:"panel"}, h("h3",null,"Writing aids"),
@@ -1338,7 +1431,7 @@ function redact(qid, s, isNew){
   });
 }
 function dataToBlob(d){ const i = d.indexOf(","); const bin = atob(d.slice(i+1)); const u = new Uint8Array(bin.length); for(let j=0;j<bin.length;j++) u[j]=bin.charCodeAt(j); return new Blob([u],{type:d.slice(5,d.indexOf(";"))}); }
-document.getElementById("btnShots").onclick = async ()=>{
+async function exportShots(){
   if(!pk()) return alert("No audit open.");
   const list = [];
   allQuestions().forEach(q=>(item(q.id).shots||[]).forEach((s,i)=>list.push({q, s, name:shotName(q.id,i)})));
@@ -1356,7 +1449,7 @@ document.getElementById("btnShots").onclick = async ()=>{
     list.forEach((x,i)=>setTimeout(()=>download(x.name, dataToBlob(x.s.data)), i*300));
     setTimeout(()=>download("screenshot index.csv", index, "text/csv"), list.length*300);
   }
-};
+}
 
 /* ================= DOM helper ================= */
 function h(tag, attrs, ...kids){
@@ -1387,26 +1480,14 @@ function go(id){ state.current = id; touch(); renderAll(); document.querySelecto
 /* ================= Rendering ================= */
 function sessionQs(sid){ return allQuestions().filter(q=>q.section===sid); }
 function progress(sid){ const qs = sessionQs(sid); if(!qs.length) return null; const d = qs.filter(q=>item(q.id).result).length; return [d, qs.length]; }
-function renderHeader(){
-  if(mode === "implement") return implHeader();
-  document.getElementById("auditbar").classList.remove("hidden"); document.getElementById("implbar").classList.add("hidden");
-  const sa = document.getElementById("btnSaveAs");
-  sa.textContent = fileHandle ? "Save to a new file" : "Save to a file"; sa.classList.toggle("hidden", !fsSupported || !pk());
-  document.getElementById("hTitle").textContent = pk() ? ((state.meta.auditee || "Untitled audit") + " · " + pk().name) : "Audit Workbench";
-  document.getElementById("hSub").textContent = pk() ? (state.meta.auditType + (state.meta.date ? " · " + state.meta.date : "") + " · offline, no network access") : "Offline audit tool. No network access. Your data stays in a file on this computer.";
-  document.title = pk() ? (state.meta.auditee || "Audit") + " · " + pk().name + " · Audit Workbench" : "Audit Workbench";
-  const c = document.getElementById("clocks"); c.innerHTML = "";
-  const zones = pk() ? [[tzA(),"Auditee"],[tzB(),"Auditor"]] : [[LOCAL_TZ,"Local"]];
-  if(zones.length===2 && zones[0][0]===zones[1][0]) zones.pop();
-  zones.forEach(([z,role])=>c.append(h("div",{class:"clock",title:role+" time zone: "+tzLabel(z)}, city(z), h("b",{"data-tz":z},"--:--"))));
-  tickClocks();
-}
+function renderHeader(){ shellHeader(); }
 function renderNav(){
   if(mode === "implement") return implNav();
   const nav = document.getElementById("nav"); nav.innerHTML = "";
-  if(!pk()){ nav.append(h("div",{class:"navsep"},"Audit Workbench"), navBtn({id:"start", name:"Start"}, null),
-    h("div",{class:"navsep"},"Other"), h("button",{class:"navitem",onclick:()=>setMode("implement")}, h("div",{class:"n"},"Implement: write documents"))); return; }
+  if(mode !== "audit" || !pk()) return;
   const now = agendaNow(), ss = sessions(), multi = ss.some(s=>s.day>0);
+  const zones = [[tzA(),"Auditee"],[tzB(),"Auditor"]]; if(zones[0][0] === zones[1][0]) zones.pop();
+  nav.append(h("div",{class:"navclocks",id:"clocks"}, zones.map(([z,role])=>h("div",{class:"clock",title:role + " time zone: " + tzLabel(z)}, h("span",null, role + " · " + city(z)), h("b",{"data-tz":z},"--:--")))));
   nav.append(h("div",{class:"navsep"},"Audit"));
   nav.append(navBtn({id:"setup", name:"Audit details and scope"}, now));
   nav.append(navBtn({id:"plan", name:"Audit plan and agenda"}, now));
@@ -1423,9 +1504,7 @@ function renderNav(){
   nav.append(navBtn({id:"all", name:"All questions (" + allQuestions().length + ")"}, now));
   const pend = allQuestions().filter(q=>item(q.id).pending).length;
   nav.append(navBtn({id:"summary", name:"Findings and summary" + (pend ? " · " + pend + " pending" : "")}, now));
-  nav.append(h("div",{class:"navsep"},"Other"));
-  nav.append(navBtn({id:"start", name:"New, open or close"}, now));
-  nav.append(h("button",{class:"navitem",onclick:()=>setMode("implement")}, h("div",{class:"n"},"Implement: write documents")));
+  tickClocks();
 }
 function navBtn(s, now){
   const p = s.kind==="questions" ? progress(s.id) : null;
@@ -1440,15 +1519,17 @@ function navBtn(s, now){
 function renderAll(){ closePop(); peopleDatalist(); renderHeader(); renderNav(); renderView(); renderStatus(); }
 function saveBanner(v){
   if(!fileHandle && restoredFromCache) v.append(h("div",{class:"banner"},
-    "Notes were restored from this browser's copy, without screenshots. Click Open audit file and pick your audit file to get the screenshots back. Don't click New audit file over your existing file."));
+    "Notes were restored from this browser's copy, without screenshots. To get the screenshots back, open your audit file from Home (Recent files or Open a file). Don't save over that file from here."));
   else if(!fileHandle) v.append(h("div",{class:"banner"},
-    fsSupported ? "This audit isn't saved to a file yet, and screenshots aren't kept anywhere else. Click New audit file (or Open audit file) so everything saves to disk as you type." :
-    "This browser can't auto-save to a file. Click Export backup regularly, or open this tool in Chrome or Edge."));
+    fsSupported ? "This audit isn't saved to a file yet, and screenshots aren't kept anywhere else. Choose Save to a file at the top so everything saves to disk as you type." :
+    "This browser can't save straight to a file. Use File > Download a copy regularly, or open this tool in Chrome or Edge."));
 }
 function renderView(){
   const v = document.getElementById("view"); v.innerHTML = "";
   if(mode === "implement") return implView(v);
-  if(!pk() || state.current==="start") return renderStart(v);
+  if(mode !== "audit") return shellView(v);
+  if(!pk()){ mode = "home"; return shellView(v); }
+  if(state.current === "start") state.current = "setup";
   if(state.current==="setup") return renderSetup(v);
   if(state.current==="plan") return renderPlan(v);
   if(state.current==="docs") return renderDocs(v);
@@ -1466,104 +1547,6 @@ function renderView(){
   fillList(list, sessionQs(s.id), false);
 }
 
-/* ---------- Start page ---------- */
-function renderStart(v){
-  const wrap = h("div",{class:"hero"});
-  wrap.append(h("h2",null,"Audit Workbench"),
-    h("p",{class:"note"},"A checklist tool for running audits against any standard. It works offline: the page can't make network connections, and your notes save to a file you choose on this computer."));
-  const ho = typeof loadHandoff === "function" ? loadHandoff() : null;
-  if(ho){
-    const issued = ho.docs.filter(d=>d.status === "Issued").length, sp = allPacks().find(x=>x.pack.id === ho.standard);
-    wrap.append(h("div",{class:"panel focus",id:"handoffPanel"}, h("div",{class:"step"},"Documents from Implement"),
-      h("p",{style:"margin-top:0"}, h("b",null, ho.org || "Organization"), " · " + ho.pack + ": " + ho.docs.length + " documents" + (issued ? ", " + issued + " issued" : ", all drafts") + "."),
-      h("p",{class:"pd"}, "Use them as the Documents seen list" + (ho.scope ? " and the scope statement" : "") + " of an audit, such as the first internal audit." + (sp ? "" : " The standard isn't matched to a built-in pack, so choose it below.")),
-      h("div",{class:"btnrow",style:"margin-top:0"},
-        h("button",{class:"btn primary",onclick:()=>{ startHandoff = ho; if(sp){ startChoice = sp.pack.id; startScope = null; } startFocus = true; renderView(); }},"Use them in a new audit"),
-        pk() ? h("button",{class:"btn",onclick:()=>mergeHandoff(ho)},"Add them to " + (state.meta.auditee || "the open audit")) : null,
-        h("button",{class:"btn",onclick:()=>{ clearHandoff(); startHandoff = null; renderView(); }},"Dismiss"))));
-  }
-  const cont = h("div",{class:"panel"}, h("div",{class:"step"},"Continue an audit"));
-  const row = h("div",{class:"btnrow",style:"margin-top:0"});
-  if(pk()) row.append(h("button",{class:"btn primary",onclick:()=>go("setup")},"Back to " + (state.meta.auditee || "the current audit")), h("button",{class:"btn",onclick:closeAudit},"Close this audit"));
-  if(lastHandleName && fsSupported) row.append(h("button",{class:"btn" + (pk() ? "" : " primary"),onclick:reopenLast},"Reopen " + lastHandleName));
-  row.append(h("button",{class:"btn",onclick:openAuditFile},"Open audit file"), h("button",{class:"btn",onclick:()=>document.getElementById("fileImport").click()},"Import backup"));
-  cont.append(row);
-  if(!fsSupported) cont.append(h("p",{class:"note"},"This browser can't save straight to a file. Chrome and Edge can; in other browsers use Export backup and Import backup."));
-  wrap.append(cont);
-  wrap.append(h("div",{class:"panel"}, h("div",{class:"step"},"Write documents"),
-    h("p",{style:"margin-top:0"},"Implement mode writes a document suite, such as a quality manual, procedures and forms, as Word files from a template pack and your answers."),
-    h("div",{class:"btnrow",style:"margin-top:0"}, h("button",{class:"btn",onclick:()=>setMode("implement")},"Open Implement mode"))));
-
-  const packs = allPacks();
-  if(!startChoice || !packs.find(x=>x.pack.id===startChoice)) startChoice = packs.length ? packs[0].pack.id : null;
-  const chosen = (packs.find(x=>x.pack.id===startChoice) || {}).pack;
-  if(chosen && (!startScope || startScope._for !== chosen.id)){ startScope = {_for:chosen.id}; (chosen.scopeOptions||[]).forEach(o=>startScope[o.id] = o.required ? true : !!o.default); }
-  const np = h("div",{class:"panel" + (startFocus ? " focus" : ""),id:"auditStart"}, h("div",{class:"step"},"Start a new audit"), h("h3",null,"1. Standard"));
-  const list = h("div",{class:"packs"});
-  packs.forEach(({pack:p, builtin})=>{
-    const radio = h("input",{type:"radio",name:"pack",checked:p.id===startChoice});
-    const lab = h("label",{class:"pack"+(p.id===startChoice?" on":"")}, radio,
-      h("div",{style:"flex:1"}, h("div",{class:"pn"}, p.name, h("span",{class:"badge"}, builtin ? "built in" : "loaded"), p.version ? h("span",{class:"badge"},"v"+p.version) : null),
-        h("div",{class:"pd"}, (p.description || p.title || "") + " " + p.questions.length + " questions in " + p.sections.length + " sections.")),
-      builtin ? null : h("button",{class:"linkbtn",onclick:e=>{ e.preventDefault(); if(!confirm("Forget the loaded pack " + p.name + " in this browser?")) return; customPacks = customPacks.filter(c=>c.id!==p.id); saveJSON(PACKS_KEY, customPacks); renderView(); }},"Remove"));
-    radio.onchange = ()=>{ startChoice = p.id; startScope = null; renderView(); };
-    list.append(lab);
-  });
-  np.append(list, h("div",{class:"btnrow",style:"margin-top:0"},
-    h("button",{class:"btn",onclick:()=>document.getElementById("filePack").click()},"Load a standard pack (.json)"),
-    chosen ? h("button",{class:"btn",onclick:()=>downloadPack(chosen)},"Download this pack to edit") : null,
-    h("button",{class:"btn",onclick:()=>downloadPack(packTemplate(),"Pack template")},"Download pack template")));
-  if(startErrors.length) np.append(h("div",{class:"errs"}, startErrors[0], h("ul",null, startErrors.slice(1).map(x=>h("li",null,x)))));
-  if(chosen && (chosen.scopeOptions||[]).length){
-    np.append(h("h3",{style:"margin-top:16px"},"2. What's in scope"));
-    const box = h("div",{class:"scopebox"});
-    chosen.scopeOptions.forEach(o=>{
-      const cb = h("input",{type:"checkbox",checked:!!startScope[o.id],disabled:!!o.required});
-      cb.onchange = ()=>{ startScope[o.id] = cb.checked; renderView(); };
-      box.append(h("label",null, cb, h("span",null, o.label, o.required ? h("span",{class:"req"}," (always in scope)") : null, o.description ? h("div",{class:"note"},o.description) : null)));
-    });
-    const tmp = {pack:chosen, scope:startScope};
-    const n = chosen.questions.filter(q=>{ const s = chosen.sections.find(x=>x.id===q.section); const on = id=>!id || (chosen.scopeOptions.find(x=>x.id===id)||{}).required || !!tmp.scope[id]; return on(s.scope) && on(q.scope); }).length;
-    box.append(h("p",{class:"note"}, n + " questions selected."));
-    np.append(box);
-  }
-  const m = {auditee:"", auditType:AUDIT_TYPES[0], date:"", auditor:"", startTime:"09:00", tzAuditee:LOCAL_TZ, tzAuditor:LOCAL_TZ};
-  const fAuditee = h("input",{type:"text",placeholder:"Organization being audited",id:"fAuditee"});
-  if(startHandoff) fAuditee.value = startHandoff.org || "";
-  const fType = h("select",null, AUDIT_TYPES.map(t=>h("option",{value:t},t)));
-  const fDate = h("input",{type:"date"}); const fAuditor = h("input",{type:"text",placeholder:"Your name"});
-  const fStart = h("input",{type:"time",value:"09:00"});
-  const fTzA = tzSelect(LOCAL_TZ, z=>m.tzAuditee=z), fTzB = tzSelect(LOCAL_TZ, z=>m.tzAuditor=z);
-  np.append(h("h3",{style:"margin-top:16px"}, (chosen && (chosen.scopeOptions||[]).length ? "3" : "2") + ". Audit details"),
-    h("div",{class:"form2"},
-      h("div",null,h("label",null,"Auditee"),fAuditee), h("div",null,h("label",null,"Type of audit"),fType),
-      h("div",null,h("label",null,"Audit date (first day, auditee's date)"),fDate), h("div",null,h("label",null,"Auditor"),fAuditor),
-      h("div",null,h("label",null,"Start time (auditee's time)"),fStart), h("div",null),
-      h("div",null,h("label",null,"Auditee's time zone"),fTzA), h("div",null,h("label",null,"Your time zone"),fTzB)),
-    h("p",{class:"note"},"You can change all of this later, except the standard."));
-  if(startHandoff) np.append(h("p",{class:"good-note"},"The " + startHandoff.docs.length + " documents from Implement" + (startHandoff.scope ? " and the scope statement" : "") + " will be added to this audit."));
-  const create = h("button",{class:"btn primary",onclick:async ()=>{
-    if(!chosen){ alert("Choose a standard first."); return; }
-    if(!(await releaseAudit("Start the new audit? It replaces " + (state.meta.auditee || "the audit") + " on screen."))) return;
-    clearTimeout(saveTimer); if(fileHandle && dirtySinceFile) await writeFile();
-    fileHandle = null; fileName = ""; restoredFromCache = false;
-    state = blankState(); state.pack = cleanPack(chosen);
-    (state.pack.scopeOptions||[]).forEach(o=>state.scope[o.id] = !!startScope[o.id]);
-    Object.assign(state.meta, {auditee:fAuditee.value.trim(), auditType:fType.value, date:fDate.value, auditor:fAuditor.value.trim(), startTime:fStart.value||"09:00", tzAuditee:fTzA.value, tzAuditor:fTzB.value});
-    if(startHandoff){ if(startHandoff.scope) state.meta.scopeStatement = startHandoff.scope; state.docs = startHandoff.docs.map(d=>Object.assign({id:uid()}, d)); clearHandoff(); startHandoff = null; }
-    state.created = new Date().toISOString(); autoPlan(); state.current = "plan"; dirtySinceFile = true;
-    cacheLocal(); renderAll();
-    if(fsSupported) await newAuditFile();
-  }}, fsSupported ? "Create audit and choose where to save it" : "Create audit");
-  np.append(h("div",{class:"btnrow"}, create));
-  wrap.append(np);
-  wrap.append(h("div",{class:"panel"}, h("h3",null,"Adding other standards"),
-    h("p",null,"Each standard is a pack: a JSON file listing its sections, questions and scope options. Download the template or any built-in pack, edit it in a text editor, then load it with Load a standard pack. Loaded packs are remembered in this browser. Every audit file keeps a copy of its pack, so it opens anywhere even without the pack file."),
-    h("p",{class:"note"},"If you publish a pack, write the questions in your own words. Most standards are copyrighted, so don't paste their requirement text.")));
-  v.append(wrap);
-  if(startFocus){ startFocus = false; setTimeout(()=>{ const el = document.getElementById("auditStart"); if(el) el.scrollIntoView({block:"start"}); }, 0); }
-}
-
 function mergeHandoff(ho){
   let added = 0, updated = 0;
   ho.docs.forEach(d=>{
@@ -1572,7 +1555,7 @@ function mergeHandoff(ho){
     else { state.docs.push(Object.assign({id:uid()}, d)); added++; }
   });
   if(!state.meta.scopeStatement && ho.scope) state.meta.scopeStatement = ho.scope;
-  clearHandoff(); startHandoff = null; go("docs");
+  clearHandoff(); go("docs");
   alert(added + " document" + (added === 1 ? "" : "s") + " added to Documents seen" + (updated ? "; " + updated + " updated with the new version or status" : "") + ".");
 }
 
@@ -1879,9 +1862,9 @@ function renderSetup(v){
   v.append(rmPanel);
   // browser copy
   const cc = h("input",{type:"checkbox",checked:!!prefs.cache});
-  cc.onchange = ()=>{ prefs.cache = cc.checked; savePrefs(); if(!prefs.cache) clearCache(); else { cacheLocal(); if(fileHandle) rememberHandle(fileHandle); } };
+  cc.onchange = ()=>{ prefs.cache = cc.checked; savePrefs(); if(!prefs.cache){ clearCache(); clearRecent(); } else { cacheLocal(); if(fileHandle) rememberRecent("audit", fileHandle); } };
   v.append(h("div",{class:"panel"}, h("h3",null,"This browser"),
-    h("label",{style:"display:flex;gap:8px;align-items:flex-start"}, cc, h("span",null,"Keep a working copy of the notes in this browser (no screenshots) and remember the last audit file, so a reload doesn't lose typing. ",
+    h("label",{style:"display:flex;gap:8px;align-items:flex-start"}, cc, h("span",null,"Keep a working copy of the notes in this browser (no screenshots) and list recent files on the Home page, so a reload doesn't lose typing. ",
       h("span",{class:"note"},"Turn this off on a shared or borrowed computer. On a hosted copy, the browser storage is shared with other pages on the same site address."))),
     h("div",{class:"btnrow"}, h("button",{class:"btn",onclick:closeAudit},"Close this audit and clear the browser copy"))));
   v.append(aidsPanel());
@@ -1892,14 +1875,14 @@ function renderSetup(v){
       h("li",null,h("span",{class:"kbd"},"J")," / ",h("span",{class:"kbd"},"K")," next / previous question"))));
   v.append(h("div",{class:"panel"}, h("h3",null,"How saving works"),
     h("p",null,"This page makes no network connections: a content security policy in the page blocks them, even when it's opened from a website. Your notes save to a JSON file you pick on this computer, about one second after each change."),
-    h("p",null,"Audit file and backup are the same format. The audit file is the one the tool keeps saving into. A backup is a snapshot copy downloaded at one moment. Open audit file works on a backup too, and from then on the tool keeps saving into that file. Import backup only loads a copy onto the screen and saves it nowhere until you click New audit file."),
+    h("p",null,"An audit file and a downloaded copy are the same format. The audit file is the one the tool keeps saving into; a copy is a snapshot taken at one moment. Open a file works on either. In Chrome and Edge it can keep saving into the file you opened; otherwise the audit is kept in this browser until you choose Save to a file."),
     h("p",null,"Each audit file carries its own copy of the standard pack, so it opens on any computer with this tool, even if that computer doesn't have the pack.")));
 }
 async function closeAudit(){
-  if(!(await releaseAudit("Close this audit? The browser copy and the remembered file are cleared."))) return;
+  if(!(await releaseAudit("Close this audit? This browser's working copy is cleared. The file itself isn't changed and stays in Recent files."))) return;
   clearTimeout(saveTimer); if(fileHandle && dirtySinceFile) await writeFile();
   fileHandle = null; fileName = ""; restoredFromCache = false; clearCache();
-  state = blankState(); dirtySinceFile = false; renderAll();
+  state = blankState(); dirtySinceFile = false; setMode("home");
 }
 
 /* ---------- Audit plan ---------- */
@@ -2161,11 +2144,10 @@ function exportReport(){
   H.push('</body></html>');
   download(base() + " audit report " + stamp() + ".html", H.join("\n"), "text/html");
 }
-document.getElementById("btnReport").onclick = ()=>exportReport();
 
 /* ================= Keyboard ================= */
 document.addEventListener("keydown", e=>{
-  if(mode === "implement" || document.getElementById("overlay") || !pk()) return;
+  if(mode !== "audit" || document.getElementById("overlay") || document.getElementById("pop") || !pk()) return;
   const tag = (document.activeElement||{}).tagName;
   if(["INPUT","TEXTAREA","SELECT"].includes(tag) || e.ctrlKey || e.metaKey || e.altKey) return;
   const cards = [...document.querySelectorAll(".card[data-q]")];
@@ -2957,9 +2939,9 @@ const DOCX = (()=>{
 /* ================= Implement mode: write a document suite from a template pack ================= */
 const IMPL_KEY = "audit-workbench-impl-v1", DOC_FORMAT = "doc-pack/1";
 const Q_TYPES = ["text", "longtext", "date", "yesno", "choice", "multi", "list"];
-let mode = prefs.mode === "implement" ? "implement" : "audit";
+let mode = prefs.mode === "implement" || prefs.mode === "audit" ? prefs.mode : "home";   // home, open, packs, new-audit, new-suite, audit, implement
 let docPacks = [];            // template packs, kept in this browser (IndexedDB), never in the tool itself
-let implPackChoice = null, implLastRun = null, implBusy = false, implFocusStart = false;
+let implPackChoice = null, implLastRun = null, implBusy = false, suiteSaveNow = true, suiteOrg = null;
 let impl = blankImpl();
 let implHandle = null, implFileName = "", implDirty = false, implSaveTimer = null, implLastSave = null;
 
@@ -2975,13 +2957,13 @@ function ipk(){
   return ipkMemo.val;
 }
 function setMode(m){ mode = m; prefs.mode = m; saveJSON(PREFS_KEY, prefs); renderAll(); document.querySelector("main").scrollTop = 0; }
-function igo(id){ impl.current = id; saveImplLocal(); renderAll(); document.querySelector("main").scrollTop = 0; }
+function igo(id){ impl.current = id; saveImplLocal(); if(mode !== "implement"){ mode = "implement"; prefs.mode = mode; saveJSON(PREFS_KEY, prefs); } renderAll(); document.querySelector("main").scrollTop = 0; }
 
 /* ---------- template packs ---------- */
 function validateDocPack(p){
   const e = [];
   if(!p || typeof p !== "object" || Array.isArray(p)) return ["The file is not a template pack."];
-  if(p.format !== DOC_FORMAT) e.push('"format" must be "' + DOC_FORMAT + '". (Audit question packs are loaded on the audit Start page.)');
+  if(p.format !== DOC_FORMAT) e.push('"format" must be "' + DOC_FORMAT + '". (Audit checklist packs are added under Audit checklists on the Packs page.)');
   if(!isStr(p.id, 40) || !ID_RE.test(p.id)) e.push('"id" must be letters, numbers, dot, dash or underscore, up to 40 characters.');
   if(!isStr(p.name, 120)) e.push('"name" is required.');
   if(!Array.isArray(p.groups) || !p.groups.length) e.push('"groups" must list the question groups.');
@@ -3014,12 +2996,18 @@ async function saveDocPacks(){ await kvSet("docpacks", docPacks); }
 async function addDocPackFile(file){
   let p;
   try{ p = JSON.parse(await file.text()); }catch(e){ alert(file.name + " is not valid JSON: " + e.message); return; }
+  if(p && p.format === PACK_FORMAT){ alert(file.name + " is an audit checklist pack. Add it under Audit checklists on the Packs page, or with Open a file."); return; }
   const errs = validateDocPack(p);
   if(errs.length){ alert("Can't use " + file.name + ":\n\n- " + errs.slice(0, 12).join("\n- ") + (errs.length > 12 ? "\n…and " + (errs.length - 12) + " more" : "")); return; }
+  await addDocPack(p, true);
+}
+// Client templates added to a loaded pack are carried over when a newer version replaces it
+function keptCustom(p){ const old = docPacks.find(x=>x.id === p.id); return old ? old.documents.filter(d=>d.custom && !p.documents.some(x=>x.id === d.id || x.code === d.code)) : []; }
+async function addDocPack(p, ask){
   const old = docPacks.find(x=>x.id === p.id);
-  const keepD = old ? old.documents.filter(d=>d.custom && !p.documents.some(x=>x.id === d.id || x.code === d.code)) : [];
-  if(old && !confirm("A template pack with the id " + p.id + " is already loaded (" + old.name + (old.version ? " v" + old.version : "") + "). Replace it with " + p.name + (p.version ? " v" + p.version : "") + "?"
-    + (keepD.length ? "\n\nThe " + keepD.length + " client template" + (keepD.length === 1 ? "" : "s") + " added to the loaded pack " + (keepD.length === 1 ? "is" : "are") + " kept." : ""))) return;
+  const keepD = keptCustom(p);
+  if(old && ask && !confirm("A template pack with the id " + p.id + " is already loaded (" + old.name + (old.version ? " v" + old.version : "") + "). Replace it with " + p.name + (p.version ? " v" + p.version : "") + "?"
+    + (keepD.length ? "\n\nThe " + keepD.length + " client template" + (keepD.length === 1 ? "" : "s") + " added to the loaded pack " + (keepD.length === 1 ? "is" : "are") + " kept." : ""))) return false;
   if(keepD.length){
     const keepQ = old.questions.filter(q=>q.custom && !p.questions.some(x=>x.id === q.id));
     p.documents = p.documents.concat(keepD); p.questions = p.questions.concat(keepQ);
@@ -3031,6 +3019,7 @@ async function addDocPackFile(file){
   await saveDocPacks();
   implPackChoice = p.id;
   renderAll();
+  return true;
 }
 
 /* ---------- answers ---------- */
@@ -3193,22 +3182,26 @@ function touchImpl(){
   renderStatus();
 }
 function saveImplLocal(){ if(!prefs.cache || !impl.packId) return; try{ localStorage.setItem(IMPL_KEY, JSON.stringify(impl)); }catch(e){} }
+let implRecentAt = 0;
 async function writeImpl(){
   if(!implHandle) return;
-  try{ const w = await implHandle.createWritable(); await w.write(JSON.stringify(impl, null, 2)); await w.close(); implLastSave = new Date(); implDirty = false; }
-  catch(e){ implHandle = null; alert("Could not save the answers file: " + e.message + "\nUse Download a copy so you don't lose your answers."); }
+  try{ const w = await implHandle.createWritable(); await w.write(JSON.stringify(impl, null, 2)); await w.close(); implLastSave = new Date(); implDirty = false;
+    if(Date.now() - implRecentAt > 60000){ implRecentAt = Date.now(); rememberRecent("suite", implHandle); } }
+  catch(e){ implHandle = null; alert("Could not save the suite file: " + e.message + "\nUse File > Download a copy so you don't lose your answers."); }
   renderStatus();
 }
 function implBase(){ return fname((impl.answers.ORG_NAME || "Implementation") + " " + (impl.packName || "")); }
+// Suite files: "Acme ISO 9001 QMS suite.json", not "… document suite suite.json"
+function suiteBase(){ return fname((impl.answers.ORG_NAME || "Organization") + " " + (impl.packName || "").replace(/\s+(document\s+)?suite$/i, "") + " suite"); }
 async function newImplFile(){
-  if(!impl.packId){ alert("Start an implementation first."); return; }
+  if(!impl.packId){ alert("Start a document suite first."); return; }
   if(!fsSupported){ downloadImpl(); return; }
   try{
-    const hd = await window.showSaveFilePicker({suggestedName: implBase() + " answers.json", types: [{description: "Implementation answers", accept: {"application/json": [".json"]}}]});
-    implHandle = hd; implFileName = hd.name; await writeImpl(); renderAll();
+    const hd = await window.showSaveFilePicker({suggestedName: suiteBase() + ".json", types: [{description: "Document suite", accept: {"application/json": [".json"]}}]});
+    implHandle = hd; implFileName = hd.name; await writeImpl(); implRecentAt = Date.now(); rememberRecent("suite", hd); renderAll();
   }catch(e){ if(e.name !== "AbortError") alert(e.message); }
 }
-function downloadImpl(){ if(!impl.packId) return alert("Nothing to save yet."); download(implBase() + " answers " + stamp() + ".json", JSON.stringify(impl, null, 2), "application/json"); }
+function downloadImpl(){ if(!impl.packId) return alert("Nothing to save yet."); download(suiteBase() + " copy " + stamp() + ".json", JSON.stringify(impl, null, 2), "application/json"); }
 function cleanImpl(o){
   if(!o || typeof o !== "object" || o.app !== APP || o.kind !== "implementation") return null;
   const b = blankImpl(), str = v=>typeof v === "string" ? v : "";
@@ -3247,27 +3240,6 @@ function cleanImpl(o){
   b.current = typeof o.current === "string" && o.current.startsWith("impl-") ? o.current : "impl-home";
   return b;
 }
-async function openImplFile(){
-  if(!(await releaseImpl("Open another answers file?", true))) return;
-  const take = async (text, hd)=>{
-    let o; try{ o = JSON.parse(text); }catch(e){ alert("That file is not valid JSON."); return; }
-    const c = cleanImpl(o);
-    if(!c){ alert(o && o.app === APP && o.pack ? "That is an audit file. Open it on the audit side." : "That file isn't an implementation answers file from this tool."); return; }
-    if(implHandle && implDirty) await writeImpl();
-    impl = c; implHandle = null; implFileName = ""; implDirty = false;
-    if(hd){ try{ if((await hd.requestPermission({mode: "readwrite"})) === "granted"){ implHandle = hd; implFileName = hd.name; implLastSave = new Date(); } }catch(e){} }
-    if(!ipk()) impl.current = "impl-home"; else if(impl.current === "impl-home") impl.current = "impl-g-" + ipk().groups[0].id;
-    saveImplLocal(); renderAll();
-  };
-  if(fsSupported && typeof window.showOpenFilePicker === "function"){
-    try{ const [hd] = await window.showOpenFilePicker({types: [{description: "Implementation answers", accept: {"application/json": [".json"]}}]}); await take(await (await hd.getFile()).text(), hd); }
-    catch(e){ if(e.name !== "AbortError") alert("Could not open: " + e.message); }
-  } else {
-    const fi = h("input", {type: "file", accept: ".json,application/json", class: "hidden"});
-    fi.onchange = async ()=>{ const f = fi.files[0]; fi.remove(); if(f) await take(await f.text(), null); };
-    document.body.append(fi); fi.click();
-  }
-}
 // Before the current answers are replaced or closed: flush them to their file, or offer a downloaded copy.
 // Returns false if the person cancels.
 async function releaseImpl(action, quiet){
@@ -3275,10 +3247,10 @@ async function releaseImpl(action, quiet){
   const who = impl.answers.ORG_NAME || "the current organization";
   if(implHandle){
     if(implDirty) await writeImpl();
-    return quiet || confirm(action + "\n\nThe answers for " + who + " stay saved in " + implFileName + ".");
+    return quiet || confirm(action + "\n\nThe suite for " + who + " stays saved in " + implFileName + ".");
   }
   if(!Object.keys(impl.answers).length) return true;
-  if(!confirm(action + "\n\nThe answers for " + who + " are only in this browser. OK downloads a copy of them first; Cancel goes back.")) return false;
+  if(!confirm(action + "\n\nThe suite for " + who + " is only kept in this browser. OK downloads a copy of it first; Cancel goes back.")) return false;
   downloadImpl();
   return true;
 }
@@ -3287,19 +3259,13 @@ function clearImpl(){
   try{ localStorage.removeItem(IMPL_KEY); }catch(e){}
 }
 async function closeImpl(){
-  if(!(await releaseImpl("Close these answers?"))) return;
-  clearImpl(); renderAll(); document.querySelector("main").scrollTop = 0;
+  if(!(await releaseImpl("Close the suite for " + (impl.answers.ORG_NAME || "this organization") + "? This browser's working copy is cleared."))) return;
+  clearImpl(); setMode("home");
 }
-// "New answers file": start at once when only one pack is loaded; otherwise ask which pack on the start page
-function newAnswers(){
-  if(docPacks.length === 1) return startImpl(docPacks[0]);
-  impl.current = "impl-home"; implFocusStart = true; renderAll();
-  if(!docPacks.length) alert("Load a template pack first (the .json file of the suite), then start new answers.");
-}
-async function startImpl(p){
+async function startImpl(p, saveNow, org){
   const src = implSeedChoice === "open" && impl.packId ? JSON.parse(JSON.stringify(impl)) : implSeedChoice === "file" && implSeedFile ? implSeedFile.data : null;
   const srcName = !src ? "" : implSeedChoice === "open" ? (impl.answers.ORG_NAME || "the open answers") + " · " + impl.packName : implSeedFile.name;
-  if(!(await releaseImpl("Start new answers for " + p.name + "?"))) return;
+  if(!(await releaseImpl("Start a new " + p.name + "? It replaces the suite open now."))) return;
   clearImpl(); implDirty = true;
   impl.packId = p.id; impl.packName = p.name; impl.packVersion = String(p.version || ""); impl.created = new Date().toISOString();
   for(const q of p.questions){
@@ -3307,10 +3273,11 @@ async function startImpl(p){
     impl.answers[q.id] = q.default === "today" ? todayISO() : (q.type === "multi" ? (Array.isArray(q.default) ? q.default : [q.default]) : String(q.default));
   }
   if(src){ impl.seed = {from: srcName, n: seedFrom(p, src, false)}; if(!impl.seed.n) impl.seed = null; }
-  implSeedChoice = "none"; implSeedFile = null;
+  if(org && org.trim()) impl.answers.ORG_NAME = org.trim();
+  implSeedChoice = "none"; implSeedFile = null; suiteOrg = null;
   impl.current = "impl-g-" + p.groups[0].id;
-  saveImplLocal(); renderAll();
-  if(fsSupported) newImplFile();
+  saveImplLocal(); setMode("implement");
+  if(fsSupported && saveNow !== false) newImplFile();
 }
 
 /* ---------- logo ---------- */
@@ -3516,29 +3483,9 @@ function revisionsPanel(p, raw, chosen){
 }
 
 /* ---------- rendering ---------- */
-function implHeader(){
-  const p = ipk();
-  document.getElementById("hTitle").textContent = "Implement" + (impl.packId ? " · " + (impl.answers.ORG_NAME || "New organization") + " · " + (p ? p.name : impl.packName) : "");
-  document.getElementById("hSub").textContent = "Writes a document suite from a template pack. Works offline; answers save to a file on this computer.";
-  document.title = "Implement · Audit Workbench";
-  document.getElementById("auditbar").classList.add("hidden"); document.getElementById("implbar").classList.remove("hidden");
-  const sv = document.getElementById("btnImplSave");
-  sv.textContent = implHandle ? "Save to a different file" : "Save answers to a file"; sv.classList.toggle("hidden", !fsSupported);
-  const c = document.getElementById("clocks"); c.innerHTML = "";
-  c.append(h("div",{class:"clock",title:"Local time"}, city(LOCAL_TZ), h("b",{"data-tz":LOCAL_TZ},"--:--"))); tickClocks();
-}
-function implStatus(){
-  const s = document.getElementById("saveStatus"); s.className = "status";
-  if(!impl.packId){ s.classList.add("good"); s.textContent = "No implementation open"; return; }
-  if(implHandle){
-    if(implDirty){ s.classList.add("warn"); s.textContent = "Saving to " + implFileName + "…"; }
-    else { s.classList.add("good"); s.textContent = "Saved to " + implFileName + (implLastSave ? " at " + implLastSave.toLocaleTimeString() : ""); }
-  } else s.textContent = "Answers are kept in this browser only. " + (fsSupported ? "Save them to a file" : "Download a copy") + " to keep them safe.";
-}
 function implNav(){
   const nav = document.getElementById("nav"); nav.innerHTML = "";
   const btn = (id, name, sub)=>h("button",{class:"navitem" + (impl.current === id ? " active" : ""), onclick:()=>igo(id)}, h("div",{class:"n"}, name), sub ? h("div",{class:"t"}, sub) : null);
-  nav.append(h("div",{class:"navsep"},"Implement"), btn("impl-home", "New, open or close", impl.packId ? null : "No answers open"));
   const p = ipk();
   if(p){
     const raw = rawValues();
@@ -3556,7 +3503,6 @@ function implNav(){
       implImport ? btn("impl-import", "Vendor's replies (" + implImport.rows.length + ")", "Not applied yet") : null,
       btn("impl-check", "After generating", done + " of " + n + " done")].filter(Boolean));
   }
-  nav.append(h("div",{class:"navsep"},"Other"), h("button",{class:"navitem", onclick:()=>setMode("audit")}, h("div",{class:"n"},"Audits")));
 }
 function implView(v){
   const p = ipk();
@@ -3566,67 +3512,8 @@ function implView(v){
   if(impl.current === "impl-import" && p) return implImportView(v, p);
   if(impl.current === "impl-custom" && p) return implCustomView(v, p);
   if(impl.current.startsWith("impl-g-") && p){ const g = p.groups.find(x=>"impl-g-" + x.id === impl.current); if(g) return implGroup(v, p, g); }
-  implHome(v);
-}
-function implHome(v){
-  const wrap = h("div",{class:"hero"});
-  wrap.append(h("h2",null,"Implement: write a document suite"),
-    h("p",{class:"note"},"Answer the questions once and the tool writes every document in the suite as a Word file: policies, procedures and forms, with your organization's details, roles and choices filled in. Everything happens in this browser; nothing is uploaded."));
-  // 1. the answers that are open now
-  if(impl.packId){
-    const p = ipk();
-    const where = implHandle ? "Saved to " + implFileName : "Kept in this browser only. " + (fsSupported ? "Use Save answers to a file" : "Use Download a copy") + " to keep them.";
-    const cur = h("div",{class:"panel"}, h("div",{class:"step"},"Open now"),
-      h("p",{style:"margin:0 0 4px"}, h("b",null, impl.answers.ORG_NAME || "New organization"), " · " + (p ? p.name : impl.packName) + (impl.packVersion ? " v" + impl.packVersion : "")),
-      h("p",{class:"note",style:"margin-top:0"}, where));
-    if(p) cur.append(h("div",{class:"btnrow",style:"margin-top:0"},
-      h("button",{class:"btn primary",onclick:()=>igo("impl-g-" + p.groups[0].id)},"Continue"),
-      h("button",{class:"btn",onclick:()=>igo("impl-docs")},"Documents"),
-      h("button",{class:"btn",onclick:fillGapsFromFile},"Fill empty answers from another file"),
-      h("button",{class:"btn",onclick:closeImpl},"Close these answers")));
-    else cur.append(h("p",{class:"errs"},"These answers were made with the template pack “" + impl.packName + "”" + (impl.packVersion ? " v" + impl.packVersion : "") + ", which isn't loaded in this browser. Load that pack below to continue."),
-      h("div",{class:"btnrow",style:"margin-top:0"}, h("button",{class:"btn",onclick:closeImpl},"Close these answers")));
-    wrap.append(cur);
-  }
-  // 2. start new answers or open a file
-  if(!implPackChoice || !docPacks.find(x=>x.id === implPackChoice)) implPackChoice = docPacks.length ? (impl.packId && docPacks.find(x=>x.id === impl.packId) ? impl.packId : docPacks[0].id) : null;
-  const start = h("div",{class:"panel" + (implFocusStart ? " focus" : ""),id:"implStart"}, h("div",{class:"step"},"New answers"));
-  if(docPacks.length){
-    if(docPacks.length > 1) start.append(h("p",{class:"note",style:"margin-top:-4px"},"Choose the template pack for the new answers."));
-    const list = h("div",{class:"packs"});
-    docPacks.forEach(pk2=>{
-      const radio = h("input",{type:"radio",name:"dpack",checked:pk2.id === implPackChoice});
-      radio.onchange = ()=>{ implPackChoice = pk2.id; renderView(); };
-      const groups = pk2.docGroups || [...new Set(pk2.documents.map(d=>d.group || "Documents"))];
-      list.append(h("label",{class:"pack" + (pk2.id === implPackChoice ? " on" : "")}, radio,
-        h("div",{style:"flex:1"}, h("div",{class:"pn"}, pk2.name, pk2.version ? h("span",{class:"badge"},"v" + pk2.version) : null),
-          h("div",{class:"pd"}, groups.map(g=>[g, pk2.documents.filter(d=>(d.group || "Documents") === g).length]).filter(x=>x[1]).map((x,i)=>(i ? "; " : "") + x[0] + " (" + x[1] + ")").join(""), ". " + pk2.questions.length + " questions."))));
-    });
-    const chosen = docPacks.find(x=>x.id === implPackChoice);
-    start.append(list, seedChooser(), h("div",{class:"btnrow"},
-      h("button",{class:"btn primary",onclick:()=>startImpl(chosen)}, fsSupported ? "Start new answers and choose where to save them" : "Start new answers"),
-      h("button",{class:"btn",onclick:openImplFile},"Open an answers file")));
-    if(!fsSupported) start.append(h("p",{class:"note"},"This browser can’t keep saving to a file on its own. Use Download a copy to save the answers, and Open an answers file to carry on later. Chrome and Edge can save to one file automatically."));
-  } else start.append(h("p",{class:"note",style:"margin-top:-4px"},"Load a template pack below first. You can still open an answers file."),
-    h("div",{class:"btnrow",style:"margin-top:0"}, h("button",{class:"btn",onclick:openImplFile},"Open an answers file")));
-  wrap.append(start);
-  // 3. template packs
-  const packs = h("div",{class:"panel"}, h("div",{class:"step"},"Template packs"),
-    h("p",{class:"note",style:"margin-top:-4px"},"A template pack holds the Word templates and the questions that fill them. Packs you load are kept in this browser only. They are not part of this tool, so they stay private even if the tool itself is hosted on the web."));
-  const plist = h("div",{class:"packlist"});
-  docPacks.forEach(pk2=>plist.append(h("div",{class:"packrow"}, h("span",null, pk2.name, pk2.version ? " v" + pk2.version : "", " · " + pk2.documents.length + " documents",
-      (nc=>nc ? " (" + nc + " client template" + (nc === 1 ? "" : "s") + ")" : "")(pk2.documents.filter(d=>d.custom).length)),
-    h("span",null, h("button",{class:"linkbtn",onclick:()=>{ const nc = pk2.documents.filter(d=>d.custom).length;
-      if(nc && !confirm("This pack includes " + nc + " client template" + (nc === 1 ? "" : "s") + ". Keep the downloaded file private.")) return;
-      download(fname(pk2.name + (pk2.version ? " v" + pk2.version : "") + (nc ? " with client templates" : "")) + ".json", JSON.stringify(pk2), "application/json"); }},"Download"), " ",
-    h("button",{class:"linkbtn",onclick:async ()=>{ if(!confirm("Remove the template pack " + pk2.name + " from this browser? Answers files are not affected; you can load the pack again later.")) return; docPacks = docPacks.filter(x=>x.id !== pk2.id); await saveDocPacks(); renderAll(); }},"Remove")))));
-  if(!docPacks.length) plist.append(h("p",{class:"note"},"No template pack is loaded yet. Load the pack file (for example “ISO 9001 QMS suite pack.json”) to begin."));
-  const fi = h("input",{type:"file",accept:".json,application/json",class:"hidden",id:"fileDocPack"});
-  fi.onchange = ()=>{ const f = fi.files[0]; fi.value = ""; if(f) addDocPackFile(f); };
-  packs.append(plist, h("div",{class:"btnrow",style:"margin-top:0"}, h("button",{class:"btn",onclick:()=>fi.click()},"Load a template pack (.json)"), fi));
-  wrap.append(packs);
-  v.append(wrap);
-  if(implFocusStart){ implFocusStart = false; setTimeout(()=>{ const el = document.getElementById("implStart"); if(el) el.scrollIntoView({block:"center"}); }, 0); }
+  if(p){ impl.current = "impl-g-" + p.groups[0].id; return implGroup(v, p, p.groups[0]); }
+  mode = "home"; shellView(v);
 }
 function implField(q, raw){
   const a = impl.answers, t = q.type || "text", id = "q_" + q.id;
@@ -3752,7 +3639,7 @@ function implDocs(v, p){
     h("div",{class:"btnrow",style:"margin-top:0"},
       h("button",{class:"btn primary",disabled:implBusy || !chosen.length,onclick:()=>runGenerate(chosen, true)}, "Download " + chosen.length + " document" + (chosen.length === 1 ? "" : "s") + " as a .zip"),
       h("button",{class:"btn",disabled:implBusy || !chosen.length,onclick:()=>runGenerate(chosen, false)},"Download as separate files"),
-      h("button",{class:"btn",disabled:implBusy || !chosen.length,onclick:sendToAudit,title:"Opens the audit side with these documents ready for the Documents seen list"},"Send the list to an audit")),
+      h("button",{class:"btn",disabled:implBusy || !chosen.length,onclick:sendToAudit,title:"Opens Run an audit with these documents ready for the Documents seen list"},"Send the list to an audit")),
     h("p",{class:"note"},"Word may ask to update fields when you open a document with a table of contents; choose Yes to add the page numbers. Check each document before issuing it: the templates give a sound starting point, but they need to match how the organization really works."));
   if(implLastRun){
     if(implLastRun.working) run.append(h("p",{class:"note"},"Writing " + implLastRun.count + " document" + (implLastRun.count === 1 ? "" : "s") + "…"));
@@ -3868,7 +3755,7 @@ async function qnWorkbook(scope){
       {header: "Correct?", width: 10, edit: true}, {header: "Your answer", width: 40, edit: true}, {header: "Comments", width: 32, edit: true}, {header: "Question ID", width: 18, hidden: true}], rows}];
   if(lists.length) sheets.push({name: "Lists", hidden: true, cols: lists.map(l=>({header: l.id, width: 30})), rows: Array.from({length: longest}, (_, r)=>lists.map(l=>l.opts[r] || ""))});
   sheets.push({name: "About", hidden: true, cols: [{header: "Item", width: 22}, {header: "Value", width: 60}], rows: [["Template pack", p.name], ["Pack id", p.id], ["Pack version", String(p.version || "")],
-    ["Organization", raw.ORG_NAME || ""], ["Prepared on", docDate(todayISO())], ["Questions", qs.length], ["Made with", "Audit Workbench, Implement mode"]]});
+    ["Organization", raw.ORG_NAME || ""], ["Prepared on", docDate(todayISO())], ["Questions", qs.length], ["Made with", "Audit Workbench"]]});
   return DOCX.xlsx(sheets);
 }
 async function qnDownload(scope){
@@ -4022,7 +3909,7 @@ function seedFrom(p, src, onlyEmpty){
 async function readAnswersFile(f){
   let o; try{ o = JSON.parse(await f.text()); }catch(e){ alert("That file is not valid JSON."); return null; }
   const c = cleanImpl(o);
-  if(!c){ alert("That file isn't an implementation answers file from this tool."); return null; }
+  if(!c){ alert("That file isn't a suite file from this tool."); return null; }
   return c;
 }
 function fillGapsFromFile(){
@@ -4033,23 +3920,25 @@ function fillGapsFromFile(){
     const n = seedFrom(ipk(), c, true);
     if(n) touchImpl();
     renderAll();
-    alert(n ? "Filled " + n + " empty answer" + (n === 1 ? "" : "s") + " from " + (c.answers.ORG_NAME || f.name) + " (" + (c.packName || "answers file") + "). Check them: wording can differ between suites." : "None of the empty answers could be filled from that file.");
+    alert(n ? "Filled " + n + " empty answer" + (n === 1 ? "" : "s") + " from " + (c.answers.ORG_NAME || f.name) + " (" + (c.packName || "suite file") + "). Check them: wording can differ between suites." : "None of the empty answers could be filled from that file.");
   };
   document.body.append(fi); fi.click();
 }
 function seedChooser(){
-  const box = h("div",{class:"seedbox"}, h("div",{class:"note",style:"margin-bottom:4px"},"Start with"));
+  const box = h("div",{class:"packs",id:"seedList"});
   const sfi = h("input",{type:"file",accept:".json,application/json",class:"hidden",id:"fileSeed"});
   sfi.onchange = async ()=>{ const f = sfi.files[0]; sfi.value = ""; if(!f) return; const c = await readAnswersFile(f); if(!c) return;
-    implSeedFile = {name: (c.answers.ORG_NAME || f.name) + " · " + (c.packName || "answers file"), data: c}; implSeedChoice = "file"; renderView(); };
-  const opt = (val, label)=>{ const r = h("input",{type:"radio",name:"seed",value:val,checked:implSeedChoice === val});
-    r.onchange = ()=>{ implSeedChoice = val; if(val === "file" && !implSeedFile) sfi.click(); renderView(); };
-    return h("label",{style:"display:block;margin:2px 0"}, r, " " + label); };
-  box.append(opt("none", "Empty answers"));
-  if(impl.packId && Object.keys(impl.answers).length) box.append(opt("open", "The shared answers of " + (impl.answers.ORG_NAME || "the answers open now") + " (" + impl.packName + ")"));
+    implSeedFile = {name: (c.answers.ORG_NAME || f.name) + " · " + (c.packName || "suite file"), data: c}; implSeedChoice = "file"; suiteOrg = null; renderView(); };
+  const opt = (val, title, desc, extra)=>{ const on = implSeedChoice === val; const r = h("input",{type:"radio",name:"seed",value:val,checked:on});
+    r.onchange = ()=>{ implSeedChoice = val; suiteOrg = null; if(val === "file" && !implSeedFile) sfi.click(); renderView(); };
+    return h("label",{class:"pack" + (on ? " on" : "")}, r, h("div",{style:"flex:1"}, h("div",{class:"pn"}, title), h("div",{class:"pd"}, desc), extra || null)); };
+  if(impl.packId && Object.keys(impl.answers).length) box.append(opt("open", (impl.answers.ORG_NAME || "The suite") + "'s " + impl.packName + ", open now",
+    "Copies the answers the suites share: organization, sites, roles, systems and frequencies. Versions and dates start fresh, and a banner lists what was copied so you can check it."));
   else if(implSeedChoice === "open") implSeedChoice = "none";
-  box.append(opt("file", implSeedFile ? "The shared answers of " + implSeedFile.name : "The shared answers of another answers file…"), sfi);
-  box.append(h("p",{class:"note",style:"margin:4px 0 0"},"Answers to questions the suites share, such as the organization, sites, roles and systems, are copied so you don't ask twice. Versions and dates start fresh."));
+  box.append(opt("file", implSeedFile ? "The suite file of " + implSeedFile.name : "Another suite file",
+    implSeedFile ? "Its shared answers are copied when the suite starts." : "Choose a saved suite file for the same organization.",
+    implSeedFile ? h("button",{type:"button",class:"linkbtn",style:"padding:0",onclick:e=>{ e.preventDefault(); sfi.click(); }},"Choose a different file") : null), sfi);
+  box.append(opt("none", "Blank answers", "Start every question from its default."));
   return box;
 }
 
@@ -4162,7 +4051,7 @@ function implCustomView(v, p){
     h("div",null, h("label",null,"Group"), gsel), h("div",null, h("label",null,"Type"), ksel),
     h("div",null, h("label",null,"Owner (optional; a role, or a marker such as {{QMS_LEAD}})"), inp(c.owner, x=>{ c.owner = x; }, {id: "cusOwner"})),
     h("div",null, h("label",null,"Keep it with"), where)),
-    h("p",{class:"note"}, c.where === "pack" ? "Every organization that uses this template pack will get it. The pack stays in this browser; download it from the start page to keep a copy." : "Only these answers get it. It is saved in the answers file, so it travels with this organization's answers.")));
+    h("p",{class:"note"}, c.where === "pack" ? "Every organization that uses this template pack will get it. The pack stays in this browser; download it from the Packs page to keep a copy." : "Only these answers get it. It is saved in the answers file, so it travels with this organization's answers.")));
   const keys = Object.keys(c.use).sort(), tb = h("tbody");
   keys.forEach(k=>{
     const q = p.questions.find(x=>x.id === k), nq = c.newQs[k], u = c.use[k];
@@ -4221,29 +4110,593 @@ function sendToAudit(){
     return {ref: pre + d.code, title: d.title, version: dv.DOC_VERSION || "", status: impl.issued && curIssue(d.id) ? "Issued" : "Draft", date: dv.APPROVAL_DATE || "", kind: docKind(d) === "register" ? "Record" : "Document"}; });
   pendingHandoff = cleanHandoff({at: new Date().toISOString(), org: v.ORG_NAME || "", scope: scopeQ ? String(v[scopeQ] || "") : "", standard: p.auditPack || "", pack: p.name, docs});
   if(prefs.cache){ try{ localStorage.setItem(HANDOFF_KEY, JSON.stringify(pendingHandoff)); }catch(e){} }
-  setMode("audit"); state.current = "start"; renderAll(); document.querySelector("main").scrollTop = 0;
+  startHandoffKey = ""; startDraft = null; setMode("new-audit");
 }
 
-document.getElementById("btnImplNew").onclick = newAnswers;
-document.getElementById("btnImplOpen").onclick = openImplFile;
-document.getElementById("btnImplSave").onclick = ()=>{ if(!impl.packId) return alert("Start an implementation first."); if(fsSupported) newImplFile(); else downloadImpl(); };
-document.getElementById("btnImplCopy").onclick = downloadImpl;
-document.getElementById("btnImplAudits").onclick = ()=>setMode("audit");
 async function initImpl(){
   await loadDocPacks();
   if(prefs.cache){ try{ const c = localStorage.getItem(IMPL_KEY); if(c){ const o = cleanImpl(JSON.parse(c)); if(o) impl = o; } }catch(e){} }
-  if(impl.packId && !ipk()) impl.current = "impl-home";
 }
 window.addEventListener("beforeunload", ()=>{ if(impl.packId){ clearTimeout(implSaveTimer); saveImplLocal(); } });
+
+/* ================= Shell: header, Home, Open a file, Packs, and the two start pages ================= */
+const WORK_MODES = ["audit", "implement"];
+let recentFiles = [], recentWriteAt = 0, openCheck = null, statusKey = "", startDraft = null, dragDepth = 0;
+const ICONS = {
+  audit: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"></rect><path d="M9 4.5V3.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1"></path><path d="M9 13l2 2 4-4"></path></svg>',
+  suite: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6l4 4v10a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"></path><path d="M15 3v4h4"></path><path d="M5 7v12a2 2 0 0 0 2 2h8"></path></svg>',
+  open: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2h8.5A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"></path><path d="M12 10.5v5"></path><path d="M9.5 13l2.5-2.5 2.5 2.5"></path></svg>',
+  up: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"></path><path d="M7.5 8.5L12 4l4.5 4.5"></path><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"></path></svg>',
+  check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>',
+  stop: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l10 10M17 7L7 17"></path></svg>',
+  info: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5"></path><path d="M12 16.5v.5"></path></svg>'
+};
+function icon(name, cls){ const s = h("span",{class:cls || "ico","aria-hidden":"true"}); s.innerHTML = ICONS[name]; return s; }
+function hm(d){ return String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); }
+function whenText(iso){
+  const d = new Date(iso); if(!iso || isNaN(d)) return "";
+  const now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1);
+  const same = (a, b)=>a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+  if(same(d, now)) return "Today, " + hm(d);
+  if(same(d, y)) return "Yesterday, " + hm(d);
+  return d.getDate() + " " + MONTHS[d.getMonth()] + (d.getFullYear() !== now.getFullYear() ? " " + d.getFullYear() : "") + ", " + hm(d);
+}
+const plural = (n, one, many)=>n + " " + (n === 1 ? one : (many || one + "s"));
+
+/* ---------- header, save status and menus ---------- */
+function shellHeader(){
+  const work = WORK_MODES.includes(mode);
+  document.querySelector(".app").classList.toggle("nonav", !work);
+  let title = "Audit Workbench", sub = "", doc = "Audit Workbench";
+  if(mode === "audit" && pk()){
+    title = state.meta.auditee || "Untitled audit";
+    sub = "Audit · " + pk().name + " · " + typeShort() + (state.meta.date ? " · " + niceDate(state.meta.date) : "");
+    doc = title + " · " + pk().name + " · Audit Workbench";
+  } else if(mode === "implement" && impl.packId){
+    const p = ipk();
+    title = impl.answers.ORG_NAME || "New organization";
+    sub = "Document suite · " + (p ? p.name : impl.packName) + (impl.packVersion ? " " + impl.packVersion : "");
+    doc = title + " · " + (p ? p.name : impl.packName) + " · Audit Workbench";
+  }
+  document.getElementById("hTitle").textContent = title;
+  const s = document.getElementById("hSub"); s.textContent = sub; s.classList.toggle("hidden", !sub);
+  document.title = doc;
+  ["hOffline", "btnPacks", "btnOpenFile"].forEach(id=>document.getElementById(id).classList.toggle("hidden", work));
+  document.getElementById("btnFileMenu").classList.toggle("hidden", !work);
+  document.getElementById("btnExportMenu").classList.toggle("hidden", mode !== "audit");
+}
+function shellStatus(){
+  const s = document.getElementById("saveStatus");
+  let cls = "", text = "", btn = null;
+  if(mode === "audit" && pk()){
+    if(fileHandle){ cls = dirtySinceFile ? "warn" : "good"; text = dirtySinceFile ? "Saving to " + fileName + "…" : "Saved to " + fileName + (lastFileSave ? " at " + hm(lastFileSave) : ""); }
+    else { const n = shotCount(); cls = "warn"; text = n ? "Not saved: " + plural(n, "screenshot") + " would be lost on reload" : "Kept in this browser only";
+      btn = fsSupported ? ["Save to a file", newAuditFile] : ["Download a copy", exportBackup]; }
+  } else if(mode === "implement" && impl.packId){
+    if(implHandle){ cls = implDirty ? "warn" : "good"; text = implDirty ? "Saving to " + implFileName + "…" : "Saved to " + implFileName + (implLastSave ? " at " + hm(implLastSave) : ""); }
+    else { cls = "warn"; text = "Kept in this browser only"; btn = fsSupported ? ["Save to a file", newImplFile] : ["Download a copy", downloadImpl]; }
+  }
+  const key = mode + "|" + cls + "|" + text + "|" + (btn ? btn[0] : "");
+  if(key === statusKey) return;
+  statusKey = key;
+  s.className = "status" + (cls ? " " + cls : "") + (text ? "" : " hidden");
+  s.innerHTML = "";
+  if(!text) return;
+  s.append(h("span",{class:"dot","aria-hidden":"true"}), h("span",{id:"saveText",title:text}, text));
+  if(btn) s.append(h("button",{type:"button",class:"chipbtn",id:"btnSaveNow",onclick:btn[1]}, btn[0]));
+}
+function openMenu(anchor, items){
+  if(document.getElementById("pop") && popAnchor === anchor){ closePop(); return; }
+  const list = h("div",{class:"menu",role:"menu"}, items.filter(Boolean).map(it=>it === "-" ? h("div",{class:"msep",role:"separator"}) :
+    h("button",{type:"button",role:"menuitem",id:it.id,onclick:()=>{ closePop(); it.run(); }}, h("span",null,it.label), it.hint ? h("small",null,it.hint) : null)));
+  const p = popover(anchor, list);
+  p.classList.add("menupop");
+  const r = anchor.getBoundingClientRect();
+  p.style.left = Math.max(8, Math.min(r.right - p.offsetWidth, document.documentElement.clientWidth - p.offsetWidth - 8)) + "px";
+  p.style.top = (r.bottom + 6) + "px";
+  popAnchor = anchor; anchor.setAttribute("aria-expanded", "true");
+  const btns = [...p.querySelectorAll("button")];
+  list.addEventListener("keydown", e=>{
+    const i = btns.indexOf(document.activeElement);
+    if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); btns[(i + (e.key === "ArrowDown" ? 1 : btns.length - 1)) % btns.length].focus(); }
+    else if(e.key === "Home" || e.key === "End"){ e.preventDefault(); btns[e.key === "Home" ? 0 : btns.length - 1].focus(); }
+    else if(e.key === "Escape" || e.key === "Tab"){ closePop(); anchor.focus(); }
+  });
+  if(btns[0]) btns[0].focus();
+}
+function fileMenu(){
+  if(mode === "audit") return [
+    fsSupported ? {id:"btnSaveAs", label: fileHandle ? "Save to a new file" : "Save to a file", hint:"Keeps saving to a file on this computer", run:newAuditFile} : null,
+    {id:"btnExport", label:"Download a copy", hint:"A snapshot of the audit as it is now", run:exportBackup},
+    {id:"btnMenuOpen", label:"Open a file", run:()=>setMode("open")},
+    "-",
+    {id:"btnCloseWork", label:"Close " + (state.meta.auditee || "this audit"), run:closeAudit}];
+  return [
+    fsSupported ? {id:"btnImplSave", label: implHandle ? "Save to a new file" : "Save to a file", hint:"Keeps saving to a file on this computer", run:newImplFile} : null,
+    {id:"btnImplCopy", label:"Download a copy", hint:"A snapshot of the answers as they are now", run:downloadImpl},
+    ipk() ? {id:"btnFillGaps", label:"Fill empty answers from another file", hint:"Copies the answers suites share from a suite file", run:fillGapsFromFile} : null,
+    {id:"btnMenuOpen", label:"Open a file", run:()=>setMode("open")},
+    "-",
+    {id:"btnCloseWork", label:"Close " + (impl.answers.ORG_NAME || "this suite"), run:closeImpl}];
+}
+function exportMenu(){ return [
+  {id:"btnReport", label:"Report", hint:"HTML that opens in Word or a browser", run:exportReport},
+  {id:"btnCsv", label:"Results as CSV", hint:"For Excel", run:exportCsv},
+  {id:"btnShots", label:"Screenshots", hint:"Each one as a JPG, named by question", run:exportShots}]; }
+document.getElementById("btnHome").onclick = ()=>{ closePop(); setMode("home"); };
+document.getElementById("btnPacks").onclick = ()=>setMode("packs");
+document.getElementById("btnOpenFile").onclick = ()=>setMode("open");
+document.getElementById("btnFileMenu").onclick = e=>openMenu(e.currentTarget, fileMenu());
+document.getElementById("btnExportMenu").onclick = e=>openMenu(e.currentTarget, exportMenu());
+
+function shellView(v){
+  if(mode === "open") return renderOpen(v);
+  if(mode === "packs") return renderPacks(v);
+  if(mode === "new-audit") return renderNewAudit(v);
+  if(mode === "new-suite") return renderNewSuite(v);
+  mode = "home"; renderHome(v);
+}
+function crumbs(here){ return h("div",{class:"crumbs",role:"navigation","aria-label":"Breadcrumb"}, h("button",{type:"button",class:"linkbtn",onclick:()=>setMode("home")},"Home"), h("span",{"aria-hidden":"true"}," / "), here); }
+function lead(title, text){ return h("div",{class:"lead"}, h("h2",null,title), text ? h("p",null,text) : null); }
+function sect(title, ...kids){ return h("section",{class:"sect"}, h("h3",{class:"sh"}, title), kids); }
+function numbered(n, title, ...kids){ return h("section",{class:"panel nsect"}, h("h3",null, h("span",{class:"num","aria-hidden":"true"}, String(n)), title), kids); }
+function packsLink(text){ return h("button",{type:"button",class:"linkbtn inline",onclick:()=>setMode("packs")}, text || "Packs"); }
+function saveLine(hasFile, name, last, onSave){
+  if(hasFile) return h("p",{class:"saveline good"}, h("span",{class:"dot","aria-hidden":"true"}), h("span",null,"Saved to " + name + (last ? " at " + hm(last) : "")));
+  return h("p",{class:"saveline warn"}, h("span",{class:"dot","aria-hidden":"true"}), h("span",null,"Kept in this browser only. ",
+    h("button",{type:"button",class:"linkbtn strong",onclick:onSave}, fsSupported ? "Save to a file" : "Download a copy")));
+}
+
+/* ---------- Home ---------- */
+function auditCard(){
+  const qs = allQuestions(), done = qs.filter(q=>item(q.id).result).length, fnd = qs.filter(q=>FINDINGS.includes(item(q.id).result)).length;
+  return h("article",{class:"wcard",id:"homeAudit"},
+    h("div",{class:"wtop"}, h("span",{class:"kind audit"},"Audit"), h("span",{class:"wmeta"}, pk().name + " · " + typeShort())),
+    h("h3",null, state.meta.auditee || "Untitled audit"),
+    h("p",{class:"wmeta"}, done + " of " + plural(qs.length, "question") + " answered · " + plural(fnd, "finding") + (state.meta.date ? " · " + niceDate(state.meta.date) : "")),
+    h("div",{class:"bar"}, h("i",{style:"width:" + (qs.length ? Math.round(done / qs.length * 100) : 0) + "%"})),
+    saveLine(!!fileHandle, fileName, lastFileSave, ()=>fsSupported ? newAuditFile() : exportBackup()),
+    restoredFromCache && !fileHandle ? h("p",{class:"note"},"Restored from this browser's copy, without screenshots. Reopen the audit file below to get them back.") : null,
+    h("div",{class:"btnrow"},
+      h("button",{type:"button",class:"btn primary",id:"btnContinueAudit",onclick:()=>{ if(state.current === "start") state.current = "setup"; setMode("audit"); }},"Continue"),
+      h("button",{type:"button",class:"btn ghost",onclick:closeAudit},"Close")));
+}
+function suiteCard(){
+  const p = ipk();
+  let line = "Its template pack, " + impl.packName + (impl.packVersion ? " " + impl.packVersion : "") + ", isn't in this browser. Add it on the Packs page to carry on.";
+  if(p){
+    const raw = rawValues(), qs = p.questions.filter(q=>shownQ(q, raw)), ans = qs.filter(q=>!isEmptyAns(raw[q.id])).length, t = tbcQuestions().length;
+    const n = p.documents.filter(d=>docApplies(d, raw) && !impl.skip[d.id]).length;
+    line = ans + " of " + plural(qs.length, "question") + " answered" + (t ? " · " + t + " to confirm with the vendor" : "") + " · " + plural(n, "document");
+  }
+  return h("article",{class:"wcard",id:"homeSuite"},
+    h("div",{class:"wtop"}, h("span",{class:"kind suite"},"Document suite"), h("span",{class:"wmeta"}, (p ? p.name : impl.packName) + (impl.packVersion ? " " + impl.packVersion : ""))),
+    h("h3",null, impl.answers.ORG_NAME || "New organization"),
+    h("p",{class:p ? "wmeta" : "wmeta warntext"}, line),
+    p ? h("div",{class:"bar suite"}, h("i",{style:"width:" + (()=>{ const raw = rawValues(), qs = p.questions.filter(q=>shownQ(q, raw)); return qs.length ? Math.round(qs.filter(q=>!isEmptyAns(raw[q.id])).length / qs.length * 100) : 0; })() + "%"})) : null,
+    saveLine(!!implHandle, implFileName, implLastSave, ()=>fsSupported ? newImplFile() : downloadImpl()),
+    h("div",{class:"btnrow"},
+      p ? h("button",{type:"button",class:"btn primary",id:"btnContinueSuite",onclick:()=>{ if(!impl.current.startsWith("impl-") || impl.current === "impl-home") impl.current = "impl-g-" + p.groups[0].id; setMode("implement"); }},"Continue")
+        : h("button",{type:"button",class:"btn primary",onclick:()=>setMode("packs")},"Add the template pack"),
+      h("button",{type:"button",class:"btn ghost",onclick:closeImpl},"Close")));
+}
+function actionCard(id, ic, title, desc, meta, run){
+  return h("button",{type:"button",class:"acard",id, onclick:run}, icon(ic, "ico " + ic), h("span",{class:"at"}, title), h("span",{class:"ad"}, desc), h("span",{class:"am " + ic}, meta));
+}
+function recentSection(){
+  const rows = recentFiles.map(r=>h("tr",null,
+    h("th",{scope:"row"}, r.name),
+    h("td",{class:"muted"}, (r.kind === "audit" ? "Audit" : "Document suite") + (r.what ? " · " + r.what : "")),
+    h("td",null, r.org || ""),
+    h("td",{class:"muted"}, whenText(r.saved)),
+    h("td",{class:"acts"}, h("button",{type:"button",class:"btn small",onclick:()=>reopenRecent(r)},"Reopen"),
+      h("button",{type:"button",class:"linkbtn",title:"Take it off this list. The file isn't changed.",onclick:()=>forgetRecent(r)},"Forget"))));
+  return h("section",{class:"sect",id:"recentFiles"},
+    h("div",{class:"shrow"}, h("h3",{class:"sh"},"Recent files"), h("button",{type:"button",class:"linkbtn",onclick:async ()=>{ if(confirm("Clear the list of recent files? The files themselves aren't changed.")){ await clearRecent(); renderView(); } }},"Clear the list")),
+    h("div",{class:"tscroll"}, h("table",{class:"rt"},
+      h("thead",null, h("tr",null, h("th",{scope:"col",style:"width:34%"},"File"), h("th",{scope:"col",style:"width:26%"},"What it is"), h("th",{scope:"col",style:"width:16%"},"Organization"), h("th",{scope:"col",style:"width:12%"},"Last saved"), h("th",{scope:"col",style:"width:12%"}, h("span",{class:"sr"},"Actions")))),
+      h("tbody",null, rows))),
+    h("p",{class:"note"},"Reopen asks once to allow editing, then keeps saving to the file. The list stays in this browser."));
+}
+function renderHome(v){
+  const w = h("div",{class:"home",id:"home"});
+  w.append(lead("Your work", "Pick up where you left off, or start something new. Audits and document suites save to files on this computer."));
+  const open = [pk() ? auditCard() : null, impl.packId ? suiteCard() : null].filter(Boolean);
+  if(open.length) w.append(sect("Open in this browser", h("div",{class:"cards"}, open)));
+  const ac = allPacks();
+  w.append(sect("Start something new", h("div",{class:"cards"},
+    actionCard("cardNewAudit", "audit", "Run an audit", "Choose a standard, set the scope and agenda, then record evidence and findings as you go.", ac.map(x=>x.pack.name.replace(/:\d{4}.*$/, "").replace(/ \(.*\)$/, "")).join(" · "), ()=>setMode("new-audit")),
+    actionCard("cardNewSuite", "suite", "Write a document suite", "Answer one set of questions and get every policy, procedure and register as Word and Excel files.", docPacks.length ? plural(docPacks.length, "template pack") + " in this browser" : "Add a template pack to begin", ()=>setMode("new-suite")),
+    actionCard("cardOpen", "open", "Open a file", "An audit, a document suite, a downloaded copy or a pack. The tool says what the file is before anything opens.", "You can also drop a file anywhere on this page", ()=>setMode("open")))));
+  if(fsSupported && prefs.cache && recentFiles.length) w.append(recentSection());
+  w.append(h("section",{class:"sect"},
+    h("div",{class:"shrow"}, h("h3",{class:"sh"},"Packs in this browser"), packsLink("Manage packs")),
+    h("div",{class:"cards"},
+      h("div",{class:"pcard"}, h("b",null,"Audit checklists"), h("span",{class:"wmeta"}, ac.map(x=>x.pack.name).join(", ") + (customPacks.length ? "" : ", built in"))),
+      h("div",{class:"pcard"}, h("b",null,"Document templates"), h("span",{class:"wmeta"}, docPacks.length ? docPacks.map(p=>p.name + (p.version ? " " + p.version : "")).join(" · ") : "None yet. Add a template pack to write document suites.")))));
+  w.append(h("footer",{class:"foot"},
+    h("button",{type:"button",class:"linkbtn",onclick:()=>{ setMode("packs"); setTimeout(()=>{ const el = document.getElementById("aidsSection"); if(el) el.scrollIntoView({block:"start"}); }, 0); }},"Writing aids"),
+    h("details",{class:"howsave"}, h("summary",null,"How saving works"),
+      h("p",null,"Each audit and each document suite is a JSON file on this computer. In Chrome and Edge the tool keeps saving into that file as you type; the header shows where. In other browsers, or before you choose a file, the work is kept in this browser and File > Download a copy saves a snapshot."),
+      h("p",null,"Packs and writing aids stay in this browser, never in the tool itself. Audit files carry their own copy of the checklist, so they open on any computer.")),
+    h("span",null,"The page can't make network connections, even when it's hosted.")));
+  v.append(w);
+}
+
+/* ---------- recent files: handles kept in this browser, never the files' contents ---------- */
+async function loadRecent(){
+  recentFiles = [];
+  if(!fsSupported || !prefs.cache) return;
+  let list = await kvGet("recent");
+  list = Array.isArray(list) ? list.filter(r=>r && r.handle && typeof r.handle.requestPermission === "function" && typeof r.name === "string") : [];
+  if(!list.length){ const old = await kvGet("lastFile"); if(old && typeof old.requestPermission === "function") list = [{kind:"audit", name:old.name, org:"", what:"", saved:"", handle:old}]; }
+  recentFiles = list.slice(0, 6);
+}
+async function rememberRecent(kind, hd){
+  if(!fsSupported || !prefs.cache || !hd) return;
+  if(kind === "audit") recentWriteAt = Date.now();
+  const info = kind === "audit" ? {org: state.meta.auditee || "", what: pk() ? pk().name : ""} : {org: impl.answers.ORG_NAME || "", what: impl.packName || ""};
+  const keep = [];
+  for(const r of recentFiles){
+    let same = false;
+    try{ same = typeof r.handle.isSameEntry === "function" ? await r.handle.isSameEntry(hd) : r.name === hd.name; }catch(e){ same = r.name === hd.name; }
+    if(!same) keep.push(r);
+  }
+  recentFiles = [Object.assign({kind, name: hd.name, saved: new Date().toISOString(), handle: hd}, info)].concat(keep).slice(0, 6);
+  await kvSet("recent", recentFiles);
+}
+async function forgetRecent(r){ recentFiles = recentFiles.filter(x=>x !== r); await kvSet("recent", recentFiles); renderView(); }
+async function clearRecent(){ recentFiles = []; await kvDel("recent"); await kvDel("lastFile"); }
+async function reopenRecent(r){
+  const hd = r.handle;
+  try{
+    if((await hd.requestPermission({mode: "readwrite"})) !== "granted"){ alert("Permission to open " + hd.name + " was not given."); return; }
+    const c = await inspectFile(await hd.getFile(), hd);
+    if(c.kind === "audit") return openAuditFromCheck(c, true);
+    if(c.kind === "suite") return openSuiteFromCheck(c, true);
+    alert(hd.name + " can't be opened as an audit or suite: " + (c.why || "it has changed since it was saved."));
+  }catch(e){ alert("Could not reopen " + hd.name + ": " + e.message + "\nIt may have been moved, renamed or deleted. Use Open a file instead."); }
+}
+
+/* ---------- Open a file ---------- */
+async function chooseAnyFile(){
+  if(fsSupported && typeof window.showOpenFilePicker === "function"){
+    try{
+      const [hd] = await window.showOpenFilePicker({types: [{description: "Audit Workbench files", accept: {"application/json": [".json"], "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [".xlsx"]}}]});
+      await inspectAndShow(await hd.getFile(), hd);
+    }catch(e){ if(e.name !== "AbortError") alert("Could not open: " + e.message); }
+  } else document.getElementById("fileAny").click();
+}
+document.getElementById("fileAny").onchange = async ev=>{ const f = ev.target.files[0]; ev.target.value = ""; if(f) await inspectAndShow(f, null); };
+async function inspectAndShow(file, hd){
+  openCheck = await inspectFile(file, hd);
+  if(mode !== "open") setMode("open"); else renderView();
+  const el = document.getElementById("fileCheck"); if(el) el.scrollIntoView({block: "nearest"});
+}
+// Reads a file and works out what it is. Nothing is opened or stored here.
+async function inspectFile(file, hd){
+  const base = {name: file.name, file, handle: hd || null};
+  const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+  if(/\.xlsx$/i.test(file.name) || (head[0] === 0x50 && head[1] === 0x4b)) return Object.assign(base, {kind: "xlsx"});
+  let o;
+  try{ o = JSON.parse(await readText(file)); }catch(e){ return Object.assign(base, {kind: "bad", why: "It isn't a JSON file or an Excel workbook."}); }
+  if(o && o.app === APP && o.kind === "implementation"){
+    const c = cleanImpl(o);
+    return c ? Object.assign(base, {kind: "suite", data: c}) : Object.assign(base, {kind: "bad", why: "It looks like a suite file, but parts of it can't be read."});
+  }
+  if(o && o.app){ const err = sanitizeState(o); return err ? Object.assign(base, {kind: "bad", why: err}) : Object.assign(base, {kind: "audit", data: o}); }
+  if(o && o.format === PACK_FORMAT){ const errs = validatePack(o); return errs.length ? Object.assign(base, {kind: "bad", why: "It's an audit checklist pack with problems:", errs}) : Object.assign(base, {kind: "checklist", data: o}); }
+  if(o && o.format === DOC_FORMAT){ const errs = validateDocPack(o); return errs.length ? Object.assign(base, {kind: "bad", why: "It's a document template pack with problems:", errs}) : Object.assign(base, {kind: "templates", data: o}); }
+  if(o && o.format === "audit-aids/1") return Object.assign(base, {kind: "aids", data: o});
+  return Object.assign(base, {kind: "bad", why: "It doesn't look like a file from this tool."});
+}
+function facts(pairs){ return h("dl",{class:"facts"}, pairs.filter(Boolean).map(([k, val])=>h("div",null, h("dt",null,k), h("dd",null,val)))); }
+function noteLine(text){ return h("p",{class:"warnline"}, icon("info", "wi"), h("span",null,text)); }
+function checkCard(c){
+  const box = h("section",{class:"checkcard " + c.kind,id:"fileCheck","aria-label":"File check"});
+  const head = (ok, title)=>h("div",{class:"chead"}, icon(ok ? "check" : "stop", ok ? "okmark" : "badmark"), h("h3",null,title), h("span",{class:"fname"}, c.name));
+  const btn = (label, run, primary, id)=>h("button",{type:"button",class:"btn" + (primary ? " primary" : ""),id, onclick:run}, label);
+  const cancel = ()=>btn("Cancel", ()=>{ openCheck = null; renderView(); }, false, "btnCheckCancel");
+  const keep = c.handle && fsSupported;
+  if(c.kind === "audit"){
+    const o = c.data, items = o.items || {}, sc = o.scope || {}, opts = o.pack.scopeOptions || [];
+    const on = id=>!id || (opts.find(x=>x.id === id) || {}).required || !!sc[id];
+    const inScope = o.pack.questions.filter(q=>{ const s = o.pack.sections.find(x=>x.id === q.section) || {}; return on(s.scope) && on(q.scope); });
+    const done = inScope.filter(q=>items[q.id] && items[q.id].result).length + (o.extra || []).filter(x=>x && items[x.id] && items[x.id].result).length;
+    box.append(head(true, "This is an audit file"), facts([["Organization", (o.meta && o.meta.auditee) || "Not named"], ["Standard", o.pack.name + (o.pack.version ? " (pack " + o.pack.version + ")" : "")],
+      ["Progress", done + " of " + plural(inScope.length + (o.extra || []).length, "question") + " answered"], ["Last changed", whenText(o.updated || o.created) || "Not recorded"]]));
+    if(pk()) box.append(noteLine((state.meta.auditee || "An audit") + " is open in this browser. Opening this file closes it" + (fileHandle ? "; it stays saved in " + fileName + "." : ", so the tool first offers to download a copy of it.")));
+    if(!keep) box.append(h("p",{class:"note"}, fsSupported ? "Opened this way, the audit is kept in this browser. Choose Save to a file to keep saving it, or use Choose a file to open it for saving." : "This browser can't keep saving to the file, so the audit is kept in this browser. Use File > Download a copy to save it."));
+    box.append(h("div",{class:"btnrow"}, keep ? btn("Open and keep saving to this file", ()=>openAuditFromCheck(c, true), true, "btnOpenKeep") : null,
+      btn(keep ? "Open as a copy" : "Open it", ()=>openAuditFromCheck(c, false), !keep, "btnOpenCopy"), cancel()));
+  } else if(c.kind === "suite"){
+    const o = c.data, loaded = docPacks.find(p=>p.id === o.packId), nt = Object.keys(o.confirm || {}).length;
+    box.append(head(true, "This is a suite file"), facts([["Organization", o.answers.ORG_NAME || "Not named"], ["Template pack", (o.packName || o.packId) + (o.packVersion ? " " + o.packVersion : "") + (loaded ? ", in this browser" : ", not in this browser")],
+      ["Progress", plural(Object.keys(o.answers).length, "answer") + (nt ? ", " + nt + " to confirm with the vendor" : "")], ["Last changed", whenText(o.updated || o.created) || "Not recorded"]]));
+    if(!loaded) box.append(noteLine("Its template pack isn't in this browser. The suite opens, but you'll need to add the pack on the Packs page before you can carry on."));
+    if(impl.packId) box.append(noteLine("The suite for " + (impl.answers.ORG_NAME || "another organization") + " is open in this browser. Opening this file closes it" + (implHandle ? "; it stays saved in " + implFileName + "." : ", so the tool first offers to download a copy of it.")));
+    box.append(h("div",{class:"btnrow"}, keep ? btn("Open and keep saving to this file", ()=>openSuiteFromCheck(c, true), true, "btnOpenKeep") : null,
+      btn(keep ? "Open as a copy" : "Open it", ()=>openSuiteFromCheck(c, false), !keep, "btnOpenCopy"), cancel()));
+  } else if(c.kind === "checklist"){
+    const p = c.data, clash = BUILTIN_PACKS.some(b=>b.id === p.id), same = customPacks.find(x=>x.id === p.id);
+    box.append(head(true, "This is an audit checklist pack"), facts([["Name", p.name], ["Version", p.version || "Not given"], ["Questions", String(p.questions.length) + " in " + plural(p.sections.length, "section")]]));
+    if(clash) box.append(noteLine("A built-in checklist has the same id, so this one is added as " + p.id.slice(0, 33) + "-custom."));
+    else if(same) box.append(noteLine("It replaces the checklist with the same id that's in this browser (" + same.name + (same.version ? " " + same.version : "") + ")."));
+    box.append(h("div",{class:"btnrow"}, btn("Add it and run an audit with it", ()=>{ addChecklistPack(p); openCheck = null; setMode("new-audit"); }, true, "btnCheckUse"),
+      btn("Just add it to Packs", ()=>{ addChecklistPack(p); openCheck = null; setMode("packs"); }, false, "btnCheckAdd"), cancel()));
+  } else if(c.kind === "templates"){
+    const p = c.data, old = docPacks.find(x=>x.id === p.id), kept = keptCustom(p).length, nx = p.documents.filter(d=>d.format === "xlsx").length;
+    box.append(head(true, "This is a document template pack"), facts([["Name", p.name], ["Version", p.version || "Not given"], ["Documents", p.documents.length + (nx ? " (" + nx + " in Excel)" : "")], ["Questions", String(p.questions.length)]]));
+    if(old) box.append(noteLine("It replaces " + old.name + (old.version ? " " + old.version : "") + ", which is in this browser now." + (kept ? " The " + plural(kept, "client template") + " added to it " + (kept === 1 ? "is" : "are") + " kept." : "")));
+    box.append(h("div",{class:"btnrow"}, btn("Add it and write a suite with it", async ()=>{ await addDocPack(p, false); openCheck = null; setMode("new-suite"); }, true, "btnCheckUse"),
+      btn("Just add it to Packs", async ()=>{ await addDocPack(p, false); openCheck = null; setMode("packs"); }, false, "btnCheckAdd"), cancel()));
+  } else if(c.kind === "aids"){
+    const o = c.data;
+    box.append(head(true, "This is a writing aids file"), facts([["Phrases", String((o.phrases || []).length)], ["Shorthand", String((o.shorthand || []).length)]]),
+      h("p",{class:"note"},"Phrases and shorthand already in this browser are kept; only new ones are added."),
+      h("div",{class:"btnrow"}, btn("Add them to this browser", ()=>{ importAids(o); openCheck = null; renderView(); }, true, "btnCheckUse"), cancel()));
+  } else if(c.kind === "xlsx"){
+    const p = impl.packId ? ipk() : null;
+    box.append(head(true, "This is an Excel workbook"), facts([["Size", Math.max(1, Math.round(c.file.size / 1024)) + " KB"]]),
+      h("p",{class:"note"},"If it's a vendor questionnaire that has come back, its replies can be reviewed in the suite it was made from. Nothing changes until you apply them."));
+    if(!p) box.append(noteLine("Open the suite it belongs to first, then open this file again."));
+    box.append(h("div",{class:"btnrow"}, p ? btn("Review it as vendor replies for " + (impl.answers.ORG_NAME || "the open suite"), async ()=>{ const before = implImport; await qnImport(c.file); if(implImport && implImport !== before){ openCheck = null; setMode("implement"); } }, true, "btnCheckUse") : null, cancel()));
+  } else {
+    box.append(head(false, "This file can't be opened here"), h("p",null, c.why),
+      c.errs ? h("ul",{class:"errlist"}, c.errs.slice(0, 8).map(e=>h("li",null,e))) : null,
+      h("p",{class:"note"},"Nothing was opened or changed."), h("div",{class:"btnrow"}, btn("Choose another file", ()=>{ openCheck = null; chooseAnyFile(); }, true, "btnCheckAgain"), cancel()));
+  }
+  return box;
+}
+async function openAuditFromCheck(c, keep){
+  if(!(await releaseAudit("Open " + c.name + "? It replaces " + (state.meta.auditee || "the audit") + " that's open now."))) return;
+  clearTimeout(saveTimer); if(fileHandle && dirtySinceFile) await writeFile();
+  fileHandle = null; fileName = ""; restoredFromCache = false;
+  if(keep && c.handle){ mode = "audit"; if(!(await openHandle(c.handle))){ setMode("open"); return; } }
+  else { loadState(c.data); cacheLocal(); dirtySinceFile = true; }
+  openCheck = null;
+  if(state.current === "start") state.current = "setup";
+  setMode("audit");
+}
+async function openSuiteFromCheck(c, keep){
+  if(!(await releaseImpl("Open " + c.name + "?", true))) return;
+  if(implHandle && implDirty) await writeImpl();
+  impl = c.data; implHandle = null; implFileName = ""; implDirty = !keep; implLastSave = null; implLastRun = null; implImport = null;
+  if(keep && c.handle){
+    try{ if((await c.handle.requestPermission({mode: "readwrite"})) === "granted"){ implHandle = c.handle; implFileName = c.handle.name; implLastSave = new Date(); implDirty = false; implRecentAt = Date.now(); rememberRecent("suite", c.handle); }
+      else alert("Write permission was not given, so changes won't save to the file. Use File > Download a copy."); }catch(e){}
+  }
+  const p = ipk();
+  if(p && !impl.current.startsWith("impl-g-") && !["impl-docs","impl-tbc","impl-check","impl-custom"].includes(impl.current)) impl.current = "impl-g-" + p.groups[0].id;
+  saveImplLocal(); openCheck = null;
+  setMode(p ? "implement" : "home");
+  if(!p) alert("This suite uses the template pack " + impl.packName + (impl.packVersion ? " " + impl.packVersion : "") + ", which isn't in this browser. Add it on the Packs page, then choose Continue on Home.");
+}
+function renderOpen(v){
+  const w = h("div",{class:"home",id:"openPage"});
+  w.append(crumbs("Open a file"), lead("Open a file", "One place for every file the tool makes or uses. It reads the file first and says what it is; nothing opens or changes until you choose."));
+  w.append(h("div",{class:"drop",id:"dropZone"}, icon("up", "ico big"), h("b",null,"Drop a file here"),
+    h("button",{type:"button",class:"btn",id:"btnChooseFile",onclick:chooseAnyFile},"Choose a file"),
+    h("span",{class:"note"},"A .json file from this tool, or a vendor questionnaire (.xlsx) that has come back")));
+  if(openCheck) w.append(checkCard(openCheck));
+  const row = (what, ext, does)=>h("tr",null, h("th",{scope:"row"}, what, " ", h("span",{class:"muted"}, ext)), h("td",null, does));
+  w.append(sect("What the tool recognises",
+    h("div",{class:"tscroll"}, h("table",{class:"rt two"},
+      h("thead",null, h("tr",null, h("th",{scope:"col",style:"width:32%"},"File"), h("th",{scope:"col",style:"width:68%"},"What happens"))),
+      h("tbody",null,
+        row("Audit file", ".json", "Opens the audit. In Chrome and Edge it can keep saving to the same file."),
+        row("Suite file", ".json", "Opens the document suite the same way. Earlier versions called this an answers file."),
+        row("Downloaded copy of either", ".json", "Opens as a copy, kept in this browser until you choose Save to a file. This replaces Import backup."),
+        row("Audit checklist pack", ".json", "Adds it to Packs and offers to start an audit with it."),
+        row("Document template pack", ".json", "Adds it to Packs and offers to start a suite with it. A newer version replaces the old one and keeps its client templates."),
+        row("Vendor questionnaire with replies", ".xlsx", "Opens the replies for review in the suite they belong to. Nothing changes until you apply them."),
+        row("Writing aids", ".json", "Adds the saved phrases and shorthand to this browser.")))),
+    h("p",{class:"note"},"Any other file gets a plain message saying what it seems to be, and nothing is opened or changed.")));
+  v.append(w);
+}
+// Drag and drop a file anywhere on Home or Open a file
+const dropMode = ()=>mode === "home" || mode === "open";
+const hasFiles = e=>!!(e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files"));
+document.addEventListener("dragenter", e=>{ if(!dropMode() || !hasFiles(e)) return; dragDepth++; document.body.classList.add("dragging"); });
+document.addEventListener("dragleave", ()=>{ if(!dropMode()) return; dragDepth = Math.max(0, dragDepth - 1); if(!dragDepth) document.body.classList.remove("dragging"); });
+document.addEventListener("dragover", e=>{ if(dropMode() && hasFiles(e)) e.preventDefault(); });
+document.addEventListener("drop", e=>{
+  if(!dropMode()) return;
+  e.preventDefault(); dragDepth = 0; document.body.classList.remove("dragging");
+  const it = e.dataTransfer.items && e.dataTransfer.items[0], f = e.dataTransfer.files && e.dataTransfer.files[0];
+  if(!f) return;
+  const hp = it && typeof it.getAsFileSystemHandle === "function" ? it.getAsFileSystemHandle().catch(()=>null) : Promise.resolve(null);
+  hp.then(hd=>inspectAndShow(f, hd && hd.kind === "file" ? hd : null));
+});
+
+/* ---------- Packs ---------- */
+function renderPacks(v){
+  const w = h("div",{class:"home",id:"packsPage"});
+  w.append(crumbs("Packs"), lead("Packs", "Checklists for audits and templates for document suites, all in one place. Packs you add live in this browser only, so your templates stay private even when the tool is hosted on the web."));
+  const small = (label, run, cls)=>h("button",{type:"button",class:"btn small" + (cls ? " " + cls : ""),onclick:run}, label);
+  const cl = h("tbody",null, allPacks().map(({pack:p, builtin})=>h("tr",null,
+    h("th",{scope:"row"}, p.name), h("td",null, p.version || ""), h("td",{class:"muted"}, builtin ? "Built in" : "Added"), h("td",null, String(p.questions.length)),
+    h("td",{class:"acts"}, small("Download to edit", ()=>downloadPack(p)),
+      builtin ? null : small("Remove", ()=>{ if(!confirm("Remove the checklist " + p.name + " from this browser? Audit files made with it keep their own copy.")) return; customPacks = customPacks.filter(c=>c.id !== p.id); saveJSON(PACKS_KEY, customPacks); renderView(); }, "danger")))));
+  w.append(h("section",{class:"sect",id:"checklistPacks"},
+    h("div",{class:"shrow"}, h("h3",{class:"sh"},"Audit checklists"),
+      h("span",{class:"grow"}),
+      h("button",{type:"button",class:"linkbtn",onclick:()=>downloadPack(packTemplate(), "Pack template")},"Download the pack template"),
+      h("button",{type:"button",class:"btn",id:"btnAddChecklist",onclick:()=>document.getElementById("filePack").click()},"Add a checklist pack")),
+    startErrors.length ? h("div",{class:"errs"}, startErrors[0], h("ul",null, startErrors.slice(1).map(x=>h("li",null,x)))) : null,
+    h("div",{class:"tscroll"}, h("table",{class:"rt"},
+      h("thead",null, h("tr",null, h("th",{scope:"col",style:"width:34%"},"Checklist"), h("th",{scope:"col",style:"width:12%"},"Version"), h("th",{scope:"col",style:"width:14%"},"Source"), h("th",{scope:"col",style:"width:12%"},"Questions"), h("th",{scope:"col",style:"width:28%"}, h("span",{class:"sr"},"Actions")))), cl)),
+    h("p",{class:"note"},"Edit a downloaded checklist in a text editor and add it back, or start from the pack template. If you publish a checklist, write the questions in your own words.")));
+  const fi = h("input",{type:"file",accept:".json,application/json",class:"hidden",id:"fileDocPack"});
+  fi.onchange = ()=>{ const f = fi.files[0]; fi.value = ""; if(f) addDocPackFile(f); };
+  const tl = h("tbody",null, docPacks.map(p=>{ const nc = p.documents.filter(d=>d.custom).length;
+    return h("tr",null, h("th",{scope:"row"}, p.name), h("td",null, p.version || ""), h("td",null, String(p.documents.length)), h("td",{class:nc ? "" : "muted"}, nc ? String(nc) : "None"),
+      h("td",{class:"acts"}, small("Download", ()=>{ if(nc && !confirm("This pack includes " + plural(nc, "client template") + ". Keep the downloaded file private.")) return;
+          download(fname(p.name + (p.version ? " v" + p.version : "") + (nc ? " with client templates" : "")) + ".json", JSON.stringify(p), "application/json"); }),
+        small("Remove", async ()=>{ if(!confirm("Remove the template pack " + p.name + " from this browser? Suite files made with it aren't affected; you can add the pack again later.")) return; docPacks = docPacks.filter(x=>x.id !== p.id); await saveDocPacks(); renderAll(); }, "danger"))); }));
+  w.append(h("section",{class:"sect",id:"templatePacks"},
+    h("div",{class:"shrow"}, h("h3",{class:"sh"},"Document templates"), h("span",{class:"grow"}),
+      h("button",{type:"button",class:"btn",id:"btnAddTemplates",onclick:()=>fi.click()},"Add a template pack"), fi),
+    docPacks.length ? h("div",{class:"tscroll"}, h("table",{class:"rt"},
+      h("thead",null, h("tr",null, h("th",{scope:"col",style:"width:34%"},"Template pack"), h("th",{scope:"col",style:"width:12%"},"Version"), h("th",{scope:"col",style:"width:14%"},"Documents"), h("th",{scope:"col",style:"width:12%"},"Client templates"), h("th",{scope:"col",style:"width:28%"}, h("span",{class:"sr"},"Actions")))), tl))
+      : h("p",{class:"empty"},"No template pack yet. Add the pack file you were given, such as “ISO 9001 QMS suite pack.json”."),
+    h("p",{class:"note"},"Download saves the pack with its client templates. Removing a pack never touches the suite files made with it.")));
+  w.append(h("div",{id:"aidsSection"}, aidsPanel()));
+  v.append(w);
+}
+
+/* ---------- Run an audit ---------- */
+function saveChoice(kind){
+  const what = kind === "audit" ? "audit" : "suite";
+  if(!fsSupported) return h("p",{class:"note"},"This browser can't save straight to a file, so the " + what + " is kept in this browser. Use File > Download a copy to keep it safe, or use Chrome or Edge.");
+  const cur = kind === "audit" ? startSaveNow : suiteSaveNow;
+  const set = val=>{ if(kind === "audit") startSaveNow = val; else suiteSaveNow = val; };
+  const r1 = h("input",{type:"radio",name:"save-" + kind,id:"saveNow-" + kind,checked:cur}), r2 = h("input",{type:"radio",name:"save-" + kind,id:"saveLater-" + kind,checked:!cur});
+  r1.onchange = ()=>set(true); r2.onchange = ()=>set(false);
+  return h("div",{class:"saveopts"},
+    h("label",null, r1, h("span",null, h("b",null,"Choose the " + what + " file now"), " (recommended). Every change is saved to it as you type.")),
+    h("label",null, r2, h("span",null, h("b",null,"Keep it in this browser for now."), " The header shows “Kept in this browser only” until you save.")));
+}
+function renderNewAudit(v){
+  const w = h("div",{class:"home narrow",id:"auditStart"});
+  w.append(crumbs("Run an audit"), lead("Run an audit", "A few short steps on one page. Everything except the standard can be changed later under Audit details."));
+  const packs = allPacks(), ho = loadHandoff();
+  const sp = ho ? packs.find(x=>x.pack.id === ho.standard) : null;
+  if(!startDraft) startDraft = {auditee:"", type:AUDIT_TYPES[0], date:"", auditor:"", start:"09:00", tzA:LOCAL_TZ, tzB:LOCAL_TZ, scope:""};
+  const d = startDraft;
+  if(ho && startHandoffKey !== ho.at){
+    startHandoffKey = ho.at; startHandoffUse = true;
+    if(sp){ startChoice = sp.pack.id; startScope = null; }
+    if(!d.auditee) d.auditee = ho.org || ""; if(!d.scope) d.scope = ho.scope || "";
+  }
+  if(ho){
+    const issued = ho.docs.filter(x=>x.status === "Issued").length;
+    const cb = h("input",{type:"checkbox",id:"useHandoff",checked:startHandoffUse});
+    cb.onchange = ()=>{ startHandoffUse = cb.checked;
+      if(cb.checked){ if(!d.auditee) d.auditee = ho.org || ""; if(!d.scope) d.scope = ho.scope || ""; }
+      else { if(d.auditee === ho.org) d.auditee = ""; if(d.scope === ho.scope) d.scope = ""; }
+      renderView(); };
+    w.append(h("div",{class:"handoff",id:"handoffPanel"},
+      h("div",{class:"hrow"}, h("span",{class:"kind suite"},"From a document suite"),
+        h("b",null, (ho.org || "Organization") + " · " + ho.pack + " · " + plural(ho.docs.length, "document") + (issued ? ", " + issued + " issued" : ", all drafts"))),
+      h("label",{class:"hcheck"}, cb, h("span",null, "Add them to Documents seen, and use the suite's organization name" + (ho.scope ? " and scope statement" : "") + " below")),
+      sp ? null : h("p",{class:"note"},"The tool has no built-in checklist for the suite's standard, so choose one below."),
+      h("div",{class:"btnrow"},
+        pk() ? h("button",{type:"button",class:"btn",onclick:()=>{ setMode("audit"); mergeHandoff(ho); }},"Add them to " + (state.meta.auditee || "the open audit") + " instead") : null,
+        h("button",{type:"button",class:"linkbtn",onclick:()=>{ clearHandoff(); renderView(); }},"Dismiss"))));
+  }
+  if(!startChoice || !packs.find(x=>x.pack.id === startChoice)) startChoice = packs.length ? packs[0].pack.id : null;
+  const chosen = (packs.find(x=>x.pack.id === startChoice) || {}).pack;
+  if(chosen && (!startScope || startScope._for !== chosen.id)){ startScope = {_for: chosen.id}; (chosen.scopeOptions || []).forEach(o=>startScope[o.id] = o.required ? true : !!o.default); }
+  const list = h("div",{class:"packs"});
+  packs.forEach(({pack:p, builtin})=>{
+    const radio = h("input",{type:"radio",name:"pack",checked:p.id === startChoice});
+    radio.onchange = ()=>{ startChoice = p.id; startScope = null; renderView(); };
+    list.append(h("label",{class:"pack" + (p.id === startChoice ? " on" : "")}, radio,
+      h("div",{style:"flex:1"}, h("div",{class:"pn"}, p.name, h("span",{class:"badge"}, sp && sp.pack.id === p.id ? "matches the suite" : builtin ? "built in" : "added"), p.version ? h("span",{class:"badge"},"v" + p.version) : null),
+        h("div",{class:"pd"}, (p.description || p.title || "") + " " + p.questions.length + " questions in " + p.sections.length + " sections."))));
+  });
+  w.append(numbered(1, "Standard", list,
+    startErrors.length ? h("div",{class:"errs"}, startErrors[0], h("ul",null, startErrors.slice(1).map(x=>h("li",null,x)))) : null,
+    h("div",{class:"btnrow"}, h("button",{type:"button",class:"btn",id:"btnUseChecklist",onclick:()=>document.getElementById("filePack").click()},"Use a checklist pack file"),
+      h("span",{class:"note"},"Added checklists are kept in ", packsLink(), "."))));
+  let n = 2;
+  if(chosen && (chosen.scopeOptions || []).length){
+    const box = h("div",{class:"scopebox"});
+    chosen.scopeOptions.forEach(o=>{
+      const cb = h("input",{type:"checkbox",checked:!!startScope[o.id],disabled:!!o.required});
+      cb.onchange = ()=>{ startScope[o.id] = cb.checked; renderView(); };
+      box.append(h("label",null, cb, h("span",null, o.label, o.required ? h("span",{class:"req"}," (always in scope)") : null, o.description ? h("div",{class:"note"},o.description) : null)));
+    });
+    const on = id=>!id || (chosen.scopeOptions.find(x=>x.id === id) || {}).required || !!startScope[id];
+    const cnt = chosen.questions.filter(q=>{ const s = chosen.sections.find(x=>x.id === q.section); return on(s.scope) && on(q.scope); }).length;
+    box.append(h("p",{class:"note"}, cnt + " questions selected."));
+    w.append(numbered(n++, "Scope", box));
+  }
+  const bind = (el, key)=>{ el.value = d[key]; el.oninput = el.onchange = ()=>{ d[key] = el.value; }; return el; };
+  const fAuditee = bind(h("input",{type:"text",placeholder:"Organization being audited",id:"fAuditee"}), "auditee");
+  const fType = bind(h("select",{id:"fType"}, AUDIT_TYPES.map(t=>h("option",{value:t},t))), "type");
+  const fDate = bind(h("input",{type:"date",id:"fDate"}), "date"), fAuditor = bind(h("input",{type:"text",placeholder:"Your name",id:"fAuditor"}), "auditor");
+  const fStart = bind(h("input",{type:"time",id:"fStart"}), "start");
+  const fTzA = tzSelect(d.tzA, z=>d.tzA = z), fTzB = tzSelect(d.tzB, z=>d.tzB = z);
+  const fScope = bind(h("textarea",{rows:3,id:"fScope",placeholder:"What the audit covers: services, sites, functions (optional)"}), "scope");
+  w.append(numbered(n++, "Audit details",
+    h("div",{class:"form2"},
+      h("div",null, h("label",{for:"fAuditee"},"Auditee"), fAuditee), h("div",null, h("label",{for:"fType"},"Type of audit"), fType),
+      h("div",null, h("label",{for:"fDate"},"Audit date (first day, auditee's date)"), fDate), h("div",null, h("label",{for:"fAuditor"},"Auditor"), fAuditor),
+      h("div",null, h("label",{for:"fStart"},"Start time (auditee's time)"), fStart), h("div",null),
+      h("div",null, h("label",null,"Auditee's time zone"), fTzA), h("div",null, h("label",null,"Your time zone"), fTzB)),
+    h("div",{style:"margin-top:10px"}, h("label",{class:"lbl",for:"fScope"},"Scope statement", ho && startHandoffUse && ho.scope ? h("span",{class:"note"}," · from the suite. Edit it if the audit covers less.") : null), fScope)));
+  w.append(numbered(n++, "Where to save", saveChoice("audit")));
+  w.append(h("div",{class:"btnrow big"},
+    h("button",{type:"button",class:"btn primary big",id:"btnStartAudit",disabled:!chosen,onclick:()=>createAudit(chosen)},"Start the audit"),
+    h("button",{type:"button",class:"btn ghost",onclick:()=>{ startDraft = null; setMode("home"); }},"Cancel")));
+  v.append(w);
+}
+async function createAudit(chosen){
+  if(!chosen){ alert("Choose a standard first."); return; }
+  if(!(await releaseAudit("Start the new audit? It replaces " + (state.meta.auditee || "the audit") + " that's open now."))) return;
+  clearTimeout(saveTimer); if(fileHandle && dirtySinceFile) await writeFile();
+  const d = startDraft || {auditee:"", type:AUDIT_TYPES[0], date:"", auditor:"", start:"09:00", tzA:LOCAL_TZ, tzB:LOCAL_TZ, scope:""}, ho = loadHandoff();
+  fileHandle = null; fileName = ""; restoredFromCache = false;
+  state = blankState(); state.pack = cleanPack(chosen);
+  (state.pack.scopeOptions || []).forEach(o=>state.scope[o.id] = !!startScope[o.id]);
+  Object.assign(state.meta, {auditee: d.auditee.trim(), auditType: d.type, date: d.date, auditor: d.auditor.trim(), startTime: d.start || "09:00", tzAuditee: d.tzA, tzAuditor: d.tzB});
+  if(d.scope.trim()) state.meta.scopeStatement = d.scope.trim();
+  if(ho && startHandoffUse){ state.docs = ho.docs.map(x=>Object.assign({id: uid()}, x)); clearHandoff(); }
+  state.created = new Date().toISOString(); autoPlan(); state.current = "plan"; dirtySinceFile = true;
+  startDraft = null; cacheLocal(); setMode("audit");
+  if(fsSupported && startSaveNow) await newAuditFile();
+}
+
+/* ---------- Write a document suite ---------- */
+function renderNewSuite(v){
+  const w = h("div",{class:"home narrow",id:"implStart"});
+  w.append(crumbs("Write a document suite"), lead("Write a document suite", "Pick the templates, say who the suite is for, and choose what to start from. The questions come next."));
+  if(!implPackChoice || !docPacks.find(x=>x.id === implPackChoice)) implPackChoice = docPacks.length ? docPacks[0].id : null;
+  const chosen = docPacks.find(x=>x.id === implPackChoice);
+  const fi = h("input",{type:"file",accept:".json,application/json",class:"hidden",id:"fileDocPack"});
+  fi.onchange = ()=>{ const f = fi.files[0]; fi.value = ""; if(f) addDocPackFile(f); };
+  const s1 = numbered(1, "Template pack");
+  if(docPacks.length){
+    const list = h("div",{class:"packs"});
+    docPacks.forEach(p=>{
+      const radio = h("input",{type:"radio",name:"dpack",checked:p.id === implPackChoice});
+      radio.onchange = ()=>{ implPackChoice = p.id; renderView(); };
+      const groups = p.docGroups || [...new Set(p.documents.map(x=>x.group || "Documents"))];
+      const nx = p.documents.filter(x=>x.format === "xlsx").length;
+      list.append(h("label",{class:"pack" + (p.id === implPackChoice ? " on" : "")}, radio,
+        h("div",{style:"flex:1"}, h("div",{class:"pn"}, p.name, p.version ? h("span",{class:"badge"},"v" + p.version) : null),
+          h("div",{class:"pd"}, plural(p.documents.length, "document") + (nx ? ", " + nx + " of them Excel registers" : "") + ". " + groups.map(g=>[g, p.documents.filter(x=>(x.group || "Documents") === g).length]).filter(x=>x[1]).map(x=>x[0] + " (" + x[1] + ")").join("; ") + "."))));
+    });
+    s1.append(list);
+  } else s1.append(h("p",{class:"empty"},"No template pack is in this browser yet. Add the pack file you were given, such as “ISO 9001 QMS suite pack.json”."));
+  s1.append(h("div",{class:"btnrow"}, h("button",{type:"button",class:"btn",id:"btnUseTemplates",onclick:()=>fi.click()},"Use a template pack file"), fi,
+    h("span",{class:"note"},"Template packs stay private in this browser. See ", packsLink(), ".")));
+  w.append(s1);
+  const defOrg = implSeedChoice === "open" ? (impl.answers.ORG_NAME || "") : implSeedChoice === "file" && implSeedFile ? (implSeedFile.data.answers.ORG_NAME || "") : "";
+  const org = h("input",{type:"text",id:"newOrg",placeholder:"Organization name"});
+  org.value = suiteOrg != null ? suiteOrg : defOrg; org.oninput = ()=>{ suiteOrg = org.value; };
+  w.append(numbered(2, "Organization", h("label",{class:"lbl",for:"newOrg"},"Short name used in the documents"), org));
+  w.append(numbered(3, "Start from", seedChooser()));
+  w.append(numbered(4, "Where to save", saveChoice("suite")));
+  w.append(h("div",{class:"btnrow big"},
+    h("button",{type:"button",class:"btn primary big",id:"btnStartSuite",disabled:!chosen,onclick:()=>{ if(chosen) startImpl(chosen, suiteSaveNow, org.value); }},"Start the suite"),
+    h("button",{type:"button",class:"btn ghost",onclick:()=>{ suiteOrg = null; setMode("home"); }},"Cancel")));
+  v.append(w);
+}
 
 /* ================= Start ================= */
 (async function init(){
   await initImpl();
   if(prefs.cache){
     try{ const c = localStorage.getItem(CACHE_KEY); if(c){ const o = JSON.parse(c); if(!sanitizeState(o)){ loadState(o); restoredFromCache = true; } } }catch(e){}
-    if(fsSupported){ const hd = await kvGet("lastFile"); if(hd && hd.name) lastHandleName = hd.name; }
   }
-  if(!pk()) state.current = "start";
+  await loadRecent();
+  if(mode === "audit" && !pk()) mode = "home";
+  if(mode === "implement" && !(impl.packId && ipk())) mode = "home";
+  if(mode !== "audit" && mode !== "implement") mode = "home";
+  if(mode === "implement" && !impl.current.startsWith("impl-g-") && !["impl-docs","impl-tbc","impl-check","impl-custom"].includes(impl.current)) impl.current = "impl-g-" + ipk().groups[0].id;
   renderAll();
 })();
 </script>
