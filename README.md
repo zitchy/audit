@@ -2,7 +2,7 @@
 
 A single-page tool for two jobs: running audits against any standard (ISO 9001, ISO/IEC 27001, SOC 2, or anything you describe in a JSON "pack"), and writing a document suite from Word and Excel templates.
 
-It runs entirely in the browser and can't make network connections. Audits and document suites save to files you choose on your own computer.
+It runs entirely in the browser and makes no network connections, so nothing you enter leaves your computer (the header badge says **Your work stays on this computer**). Audits and document suites save to files you choose on your own computer.
 
 ## Use it
 
@@ -18,7 +18,7 @@ The tool opens on **Home**. It shows:
 - **Open in this browser:** the audit and the document suite you were working on, with their progress, where each is saved, **Continue** and **Close**.
 - **Start something new:** **Run an audit**, **Write a document suite** and **Open a file**.
 - **Recent files** (Chrome and Edge): the last few audit and suite files, with **Reopen** and **Forget**. Reopen asks once to allow editing, then keeps saving to the file. The list stays in this browser; turning off **Audit details > This browser** clears it.
-- **Packs in this browser**, with a link to the Packs page.
+- **Packs in this browser:** the audit checklists and the document template packs. Click either card to open its part of the Packs page.
 
 The **AW** mark at the top left always goes back to Home. While an audit or suite is open, the header shows where it is saved, an **Export** menu (audits only) and a **File** menu.
 
@@ -81,7 +81,7 @@ Everything except the standard can be changed later under **Audit details**. Sta
 
 A document suite is a set of Word and Excel documents filled with one organization's details: policies, procedures, forms and registers, as editable .docx and .xlsx files.
 
-1. **Add a template pack.** A template pack holds the templates and the questions that fill them. Add one on the Packs page, with Open a file, or with **Use a template pack file** on the start page. Packs are kept in this browser only and are not part of this tool, so your templates stay private even if the tool is hosted on the web.
+1. **Add a template pack.** A template pack is one .json file that holds the Word and Excel templates and the questions that fill them. Add one on the Packs page, with Open a file, or with **Use a template pack file** on the start page. Packs are kept in this browser only and are not part of this tool, so your templates stay private even if the tool is hosted on the web. New to template packs? **What is a template pack?** on the Packs page explains the markers, and the built-in **starter template pack** (one example policy and one example register) lets you try the whole flow; **Download an example Word template** shows the markers in place.
 2. On Home, click **Write a document suite**. Choose the template pack, enter the organization's short name, choose what to **Start from** (see below) and where to save, then click **Start the suite**.
 3. Work through the question groups. Questions appear and disappear as answers change; for example, the design questions appear only when the organization designs its products or services. Add a logo (PNG or JPEG) on the first group if you want one in the headers.
 4. On **Documents**, untick anything you don't need, then download everything as a .zip or as separate files, or download one document at a time. Documents that don't apply because of the answers are left out, and the page lists any required answers still empty. The .zip also holds a **document register** in Excel: every generated document with its type, owner, version, dates and what it needs next.
@@ -94,7 +94,9 @@ A document suite is a set of Word and Excel documents filled with one organizati
 
 **Questionnaire for the vendor.** On the same page, download an Excel questionnaire for the marked questions, for the marked and unanswered ones, or for every question. Each row shows the question, guidance and current answer, with a Correct? dropdown and space for the vendor's answer and comments; choice questions get a dropdown of their options, and everything except the answer columns is locked. When it comes back, **Import the vendor's replies** (or Open a file) shows each reply next to the current answer. Nothing changes until you tick the replies to use and apply them; replies the tool can't read, and any comments, stay on the To confirm list as notes.
 
-**Versions and revision history.** While you draft, every download uses the version on Document details. Once the documents have gone to the vendor, click **Mark as issued** on the Documents page. From then on, a document that changes gets a new version (minor or major, as you choose) and a new row in its revision history the next time you download it, with a note naming the answers that changed (or your own note). Documents that haven't changed keep their version. **Check what changed** lists what will change before you download, and **Back to draft** clears the history.
+**Document layout.** Policies, procedures, manuals and plans open with a document control page (logo, title, a document control table with Prepared by, Reviewed by and Approved by, and the revision history), then a contents page, with the content starting on page 3. They use formal wording with "shall" for requirements, and include **Abbreviations and definitions** (only the terms the document uses), **Reference documents** (related documents of the suite and the clauses of the standard) and, for policies, **Enforcement**. A short document note at the end covers ownership, the controlled copy and uncontrolled printouts. Forms and one-page policy statements keep a compact header. Every Excel register opens with a **Document control** sheet that carries the same details and its own revision history, and the master list of documented information has a **Distribution** column.
+
+**Versions and revision history.** While you draft, every download uses the version on Document details. Once the documents have gone to the vendor, click **Mark as issued** on the Documents page. From then on, a document that changes gets a new version (minor or major, as you choose) and a new row in its revision history the next time you download it, with a note naming the answers that changed (or your own note). Documents that haven't changed keep their version. **Check what changed** lists what will change before you download, and **Back to draft** clears the history. The revision history has the columns Date, Version, Description of change, Prepared by, Reviewed by and Approved by; the names come from Document details.
 
 **Client templates.** At the bottom of the Documents page, **Add a client template** takes the organization's own Word or Excel file with markers such as `{{ORG_NAME}}` in it. The tool lists the markers it finds, matches the ones the pack already asks about, and turns the rest into new questions (it guesses yes/no for markers used only in conditions and a list for `{{LIST:…}}`). A template check fills it once to catch broken markers. Keep it with this suite only (it is saved in the suite file) or add it to the template pack for every organization; a pack's client templates are kept when you add a newer version of the pack, and **Download** on the Packs page saves the pack with them.
 
@@ -189,7 +191,7 @@ The tool checks a pack when you load it and lists any problems.
 
 ## Template pack format
 
-A template pack is a JSON file with the Word templates embedded as base64:
+A template pack is a JSON file with the Word and Excel templates embedded as base64. The quickest way to see a working one is the starter template pack: **Download the starter pack file** on the Packs page. You don't have to write the JSON by hand: start a suite with the starter pack (or any pack), add your own templates with **Add a client template** and choose to add them to the pack, then **Download** the pack on the Packs page. The format is:
 
 ```json
 {
@@ -218,6 +220,8 @@ A document's optional `kind` (`manual`, `policy`, `procedure`, `plan`, `register
 
 A document's `format` is `docx` (the default) or `xlsx`. Optional pack fields: `auditPack`, the id of the audit pack the suite is audited against (such as `iso-9001-2015`), and `scopeQuestion`, the question that holds the scope statement; Send the list to an audit uses both. Documents and questions with `"custom": true` are client templates added in the tool.
 
+**File names and dates.** Generated files are named `<prefix>-<code> <title>`. A document can set its own pattern in `fileId`, filled from the answers and the document's own version, for organizations whose document IDs work differently: for example `"Quality Policy_POL_{{DOC_PREFIX}}_QAD_QP_{{DOC_VERSION}}"`. Dates are written as 08-Jun-2026. A pack that needs another style adds a `choice` question with the id `DATE_FORMAT` and the values `DD/MM/YYYY`, `MM/DD/YYYY` and `DD-Mon-YYYY`, or sets `dateFormat` to one of them for every suite.
+
 ### Accent colour (optional)
 
 The ISO 9001, ISO 27001 and ISO 42001 packs use a plain black style and don't ask for a colour. A pack can still offer one: if the answers include `ACCENT_COLOUR` as a six-digit hex code, or `custom` together with a hex code in `ACCENT_COLOUR_CUSTOM`, the tool recolours three placeholder colours in every template: `3A3F45` (rules, bars and borders), `3A3F46` (accent text such as headings) and `EBECED` (light fills such as table headers). The fill becomes 10% of the chosen colour on white, and the text colour is darkened automatically when the chosen colour is too light to read on white. Templates that don't use these three values are left as they are.
@@ -233,12 +237,15 @@ Type markers straight into the Word template. The inserted text takes the format
 | `{{IF:condition}}` … `{{END}}` | On paragraphs of their own, keep or remove everything between, tables included. Inside a sentence, keep or remove just the words between. |
 | `{{ROWIF:condition}}` | Anywhere in a table row: keeps or removes the row. |
 | `{{LOGO}}` | The logo, 1 cm high in headers and footers and 2.5 cm elsewhere. |
-| `{{ROWLIST:REVISIONS}}` | In a table row: repeats the row once per revision, oldest first. Inside it use `{{REV_DATE}}`, `{{REV_VERSION}}`, `{{REV_NOTE}}`, `{{REV_AUTHOR}}`, `{{REV_APPROVER}}` and `{{REV_APPROVAL_DATE}}`. In draft there is one row, from Document details. |
+| `{{ROWLIST:REVISIONS}}` | In a table row: repeats the row once per revision, oldest first. Inside it use `{{REV_DATE}}`, `{{REV_VERSION}}`, `{{REV_NOTE}}`, `{{REV_AUTHOR}}` (prepared by), `{{REV_REVIEWER}}`, `{{REV_APPROVER}}` and `{{REV_APPROVAL_DATE}}`. In draft there is one row, from Document details. |
 | `{{DOCVER_ID}}`, `{{DOCDATE_ID}}` | The current version and approval date of the pack's document with that id, such as `{{DOCVER_POL}}`, for master lists. |
+| `{{DOC_CREATED}}` | The date of the document's first issue (in draft, the issue date). |
+
+A table of contents gets the document's numbered headings as its content when the document is generated, down to the level its field asks for (`\o "1-2"` or `\o "1-3"`), so it is never blank; Word adds the page numbers when it updates the field.
 
 A condition is `NAME` (has an answer other than no, false, 0, none or n/a), `!NAME`, `NAME=value` or `NAME!=value`, joined with `&&` and `||` (`&&` binds tighter). For a list, `NAME=value` means the list includes the value. Anything inside `{{IF:GUIDE}}` … `{{END}}` is removed from every generated document, so templates can carry notes for whoever edits them.
 
-**Excel templates** use the same markers in cells and in the page header and footer. In a cell, `{{LIST:NAME}}` puts the items on separate lines of the same cell, and `{{ROWIF:condition}}` anywhere in a row removes the whole row when the condition is false; the rows below move up, and formulas, merged cells, dropdowns, conditional formats and the filter move with them. A sheet named **Template guide** is removed from every generated workbook. A cell that is only a marker becomes text, so formulas that read it as a number should use `VALUE()`.
+**Excel templates** use the same markers in cells and in the page header and footer. In a cell, `{{LIST:NAME}}` puts the items on separate lines of the same cell, and `{{ROWIF:condition}}` anywhere in a row removes the whole row when the condition is false; the rows below move up, and formulas, merged cells, dropdowns, conditional formats and the filter move with them. `{{ROWLIST:REVISIONS}}` in a row repeats the row once per revision, as in Word. A sheet named **Template guide** is removed from every generated workbook. A cell that is only a marker becomes text, so formulas that read it as a number should use `VALUE()`.
 
 Template packs aren't part of this repository. If your templates are your own or your firm's work, keep the packs private.
 
