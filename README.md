@@ -218,6 +218,10 @@ Question types are `text` (the default), `longtext`, `list` (one item per line),
 
 A document's optional `kind` (`manual`, `policy`, `procedure`, `plan`, `register`, `statement`, `form` or `record`), `owner` and `followUp` feed the After generating checklist and the document register; markers such as `{{QMS_LEAD}}` in them are filled from the answers. Without them, the tool guesses the kind from the title.
 
+A document with a `showIf` can also give `when`, a few words on who it is for, such as `"providers of high-risk AI systems"`; the document list then shows "Not applicable: only for providers of high-risk AI systems." instead of the condition itself.
+
+The tool decides which documents apply from the answers as given, including answers to questions that are now hidden, and fills the documents with those answers left out. A condition that reads a question shown only under another condition should therefore repeat that condition, for example `EU_AI_ACT=yes && EU_FRIA=yes` rather than `EU_FRIA=yes`.
+
 A document's `format` is `docx` (the default) or `xlsx`. Optional pack fields: `auditPack`, the id of the audit pack the suite is audited against (such as `iso-9001-2015`), and `scopeQuestion`, the question that holds the scope statement; Send the list to an audit uses both. Documents and questions with `"custom": true` are client templates added in the tool.
 
 **File names and dates.** Generated files are named `<prefix>-<code> <title>`. A document can set its own pattern in `fileId`, filled from the answers and the document's own version, for organizations whose document IDs work differently: for example `"Quality Policy_POL_{{DOC_PREFIX}}_QAD_QP_{{DOC_VERSION}}"`. Dates are written as 08-Jun-2026. A pack that needs another style adds a `choice` question with the id `DATE_FORMAT` and the values `DD/MM/YYYY`, `MM/DD/YYYY` and `DD-Mon-YYYY`, or sets `dateFormat` to one of them for every suite.
@@ -232,7 +236,7 @@ Type markers straight into the Word template. The inserted text takes the format
 
 | Marker | Effect |
 |---|---|
-| `{{NAME}}` | Inserts the answer. A list is joined as "A and B" or "A, B and C" (with semicolons if an item has a comma). |
+| `{{NAME}}` | Inserts the answer. A list is joined as "A and B" or "A, B and C" (with semicolons if an item has a comma). An answer that ends with a full stop, such as "Acme Pvt. Ltd.", gives one full stop where the template has one straight after the marker. |
 | `{{LIST:NAME}}` | Repeats the paragraph, such as a bullet, once per list item. `{{LIST:NAME\|lower}}` starts each item with a small letter; `\|asis` keeps it as typed. |
 | `{{IF:condition}}` … `{{END}}` | On paragraphs of their own, keep or remove everything between, tables included. Inside a sentence, keep or remove just the words between. |
 | `{{ROWIF:condition}}` | Anywhere in a table row: keeps or removes the row. |
